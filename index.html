@@ -916,6 +916,14 @@ button:active { transform: scale(.97); }
 .fcats.all .xtra { display: flex; animation: fin .35s cubic-bezier(.2, .8, .2, 1) both; }
 .fcats .fmore { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
 .fcats.all .fmore { order: 99; }
+/* sem estouro lateral nas transições; blocos do painel não encolhem */
+html, body { overflow-x: clip; }
+#main { overflow-x: clip; }
+.sheet > *, #f > * { flex-shrink: 0; }
+.sheet .hero .two { padding-bottom: 0; }
+.sheet .hero { padding-bottom: 20px; }
+.catrow.volta .nm { white-space: normal; overflow: visible; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.catrow.volta .nm small { color: var(--muted); font-size: 12px; font-weight: 600; }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1836,7 +1844,7 @@ function debtsHtml() {
       (pc ? '<div class="track"><i style="width:' + pc + '%"></i></div><div class="dsm">' + g.paid + ' de ' + (g.paid + g.n) + ' já pagas</div>' : '') + '</div>';
   }).join('') + '</div>';
   html += '<h3 class="dh3">Quando o dinheiro volta</h3><div class="panel">' + gs.map(function (g) {
-    return '<div class="catrow" style="cursor:default"><span class="nm">' + mesAno(g.last) + ' · acaba ' + esc(g.nome) + '</span><span class="vl num">+ ' + money(g.next) + '<em>por mês</em></span></div>';
+    return '<div class="catrow volta" style="cursor:default"><span class="nm"><small>' + mesAno(g.last) + '</small>Acaba ' + esc(g.nome) + '</span><span class="vl num">+ ' + money(g.next) + '<em>por mês</em></span></div>';
   }).join('') + '</div><p class="note">Cada dívida que termina libera esse valor todo mês. Use o dinheiro liberado para antecipar a próxima parcela mais cara e não para gastar de novo. Para ver a distribuição do salário, abra a aba Plano.</p>';
   html += '<button class="btn primary" data-a="close" style="width:100%">Entendi</button>';
   return html;
