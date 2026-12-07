@@ -14,13 +14,36 @@
   /* ---------- estilo da camada ---------- */
   var st = document.createElement('style');
   st.textContent = [
-    '.cfp-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;color:#fff;background:linear-gradient(160deg,#173a24,#2f6a3d 60%,#5b9250);font-family:Manrope,system-ui,sans-serif}',
-    '.cfp-ov h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}',
-    '.cfp-ov p{margin:0;max-width:300px;color:rgba(255,255,255,.8);font:500 15px/1.45 Inter,system-ui,sans-serif}',
-    '.cfp-ov img{width:92px;height:92px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.35)}',
-    '.cfp-btn{border:0;border-radius:999px;padding:15px 28px;font:700 16px Manrope,system-ui,sans-serif;background:#f2b23a;color:#2a1d00;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.28)}',
-    '.cfp-btn.alt{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}',
-    '.cfp-ov small{color:rgba(255,255,255,.7);min-height:18px}',
+    '.cfp-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 56px) 28px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center;color:#fff;background:#0f1d15;font-family:Manrope,system-ui,sans-serif;overflow:hidden;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .45s}',
+    '.cfp-ov::before,.cfp-ov::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:cfpdrift 14s ease-in-out infinite alternate}',
+    '.cfp-ov::before{background:radial-gradient(circle,#2f7a45,transparent 65%);left:-220px;top:-160px}',
+    '.cfp-ov::after{background:radial-gradient(circle,#c98a1c,transparent 65%);right:-260px;bottom:-200px;opacity:.35;animation-delay:-7s}',
+    '@keyframes cfpdrift{to{transform:translate(60px,40px) scale(1.1)}}',
+    '.cfp-ov.bye{transform:translateY(-100%);opacity:.6}',
+    '.cfp-t{display:flex;flex-direction:column;gap:6px}',
+    '.cfp-clock{font:800 64px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}',
+    '.cfp-date{font:500 15px Inter,system-ui,sans-serif;color:rgba(255,255,255,.72)}',
+    '.cfp-mid{display:flex;flex-direction:column;align-items:center;gap:10px}',
+    '.cfp-ov img{width:72px;height:72px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.4)}',
+    '.cfp-ov h2{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}',
+    '.cfp-ov p{margin:0;max-width:290px;color:rgba(255,255,255,.72);font:500 15px/1.45 Inter,system-ui,sans-serif}',
+    '.cfp-fp{position:relative;width:92px;height:92px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,transform .2s}',
+    '.cfp-fp:active{transform:scale(.94)}',
+    '.cfp-fp svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}',
+    '.cfp-fp::before,.cfp-fp::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(123,216,143,.55);animation:cfpring 2.4s ease-out infinite}',
+    '.cfp-fp::after{animation-delay:1.2s}',
+    '@keyframes cfpring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}',
+    '.cfp-fp .ok{display:none}',
+    '.cfp-ov.cfp-yes .cfp-fp{background:#3f8a4d}.cfp-ov.cfp-yes .cfp-fp .fp{display:none}.cfp-ov.cfp-yes .cfp-fp .ok{display:block;stroke-width:2.6;stroke-dasharray:30;stroke-dashoffset:30;animation:cfpck .35s forwards}',
+    '.cfp-ov.cfp-yes .cfp-fp::before,.cfp-ov.cfp-yes .cfp-fp::after{animation:none;opacity:0}',
+    '@keyframes cfpck{to{stroke-dashoffset:0}}',
+    '.cfp-ov.cfp-no .cfp-fp{animation:cfpshake .45s;background:rgba(226,85,63,.35)}',
+    '@keyframes cfpshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}',
+    '.cfp-bot{display:flex;flex-direction:column;align-items:center;gap:14px}',
+    '.cfp-btn{border:0;border-radius:999px;padding:15px 28px;font:700 16px Manrope,system-ui,sans-serif;background:#fff;color:#0f1d15;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:10px}',
+    '.cfp-btn.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;padding:11px 20px;font-size:14px}',
+    '.cfp-ov small{color:rgba(255,255,255,.75);min-height:18px;font:500 13px Inter,system-ui,sans-serif}',
+    '@media (prefers-reduced-motion:reduce){.cfp-ov,.cfp-ov::before,.cfp-ov::after,.cfp-fp::before,.cfp-fp::after{animation:none!important;transition:none!important}}',
     '.cfp-gear{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:5}',
     '.cfp-sheet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}',
     '.cfp-card{width:100%;max-width:520px;background:var(--surface,#fff);color:var(--ink,#111);border-radius:30px 30px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;font-family:Inter,system-ui,sans-serif}',
@@ -34,6 +57,15 @@
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   var ICON = 'icons/icon-192.png';
+  var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  function clockHtml() { return '<div class="cfp-t"><div class="cfp-clock">--:--</div><div class="cfp-date"></div></div>'; }
+  function tickClock(ov) {
+    function upd() { var d = new Date(), c = ov.querySelector('.cfp-clock'), t = ov.querySelector('.cfp-date'); if (!c) return; c.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); var w = DIAS[d.getDay()]; t.textContent = w.charAt(0).toUpperCase() + w.slice(1) + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+    upd(); var iv = setInterval(function () { if (!ov.isConnected) return clearInterval(iv); upd(); }, 5000);
+  }
+  function greet() { var h = new Date().getHours(); return h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+  function leave(ov) { ov.classList.add('bye'); setTimeout(function () { ov.remove(); }, 560); }
+  var FP = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="fp"><path d="M7.5 5.6A7.5 7.5 0 0 1 19.5 11v1.5"/><path d="M4.5 9.5A7.6 7.6 0 0 1 5.6 7"/><path d="M4.5 13.5v-2a7.5 7.5 0 0 1 .2-1.8"/><path d="M8.5 19.5c-.9-1.6-1.5-3.6-1.5-6.5a5 5 0 0 1 10 0v1"/><path d="M12 12.5v1.5c0 2.6.8 4.6 2 6"/><path d="M9.5 13a2.5 2.5 0 0 1 5 0c0 2.8.6 4.8 1.6 6.4"/><path d="M17 16.5c.1 1 .4 1.9.8 2.7"/></g><path class="ok" d="M6 12.5l4 4 8-9"/></svg>';
 
   /* ---------- login Google ---------- */
   var tok = null, tokExp = 0, tc = null, gisP = null;
@@ -67,12 +99,13 @@
   function needLogin(msg, firstTime) {
     if (inflight) return inflight;
     inflight = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov"><img src="' + ICON + '" alt=""><h2>Controle Financeiro</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'A sessão expirou. Toque para reconectar.') + '</p><button class="cfp-btn" type="button">Entrar com Google</button><small></small></div>');
+      var ov = el('<div class="cfp-ov">' + clockHtml() + '<div class="cfp-mid"><img src="' + ICON + '" alt=""><h2>' + (firstTime ? 'Controle Financeiro' : greet()) + '</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'A sessão do Google expirou. Entre de novo para continuar.') + '</p></div><div class="cfp-bot"><button class="cfp-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7 9 5 12 5z"/></svg>Entrar com Google</button><small></small></div></div>');
+      tickClock(ov);
       var b = ov.querySelector('button'), sm = ov.querySelector('small');
       if (msg) sm.textContent = msg;
       b.onclick = function () {
         sm.textContent = '';
-        askToken(firstTime ? 'select_account' : '').then(function (t) { ov.remove(); inflight = null; res(t); }).catch(function (e) { sm.textContent = e.message; });
+        askToken(firstTime ? 'select_account' : '').then(function (t) { leave(ov); inflight = null; res(t); }).catch(function (e) { sm.textContent = e.message; });
       };
       document.body.appendChild(ov);
     });
@@ -121,17 +154,22 @@
   function showLock() {
     if (!lockOn() || locking) return locking;
     locking = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov" style="z-index:10000"><img src="' + ICON + '" alt=""><h2>Bloqueado</h2><p>Use sua digital ou o desbloqueio do celular para abrir.</p><button class="cfp-btn" type="button">Desbloquear</button><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button><small></small></div>');
-      var b = ov.querySelector('.cfp-btn'), off = ov.querySelector('.alt'), sm = ov.querySelector('small'), fails = 0;
+      var ov = el('<div class="cfp-ov" style="z-index:10000">' + clockHtml() + '<div class="cfp-mid"><img src="' + ICON + '" alt=""><h2>' + greet() + '</h2><p>Use a digital para abrir suas finanças.</p></div><div class="cfp-bot"><button class="cfp-fp" type="button" aria-label="Desbloquear com digital">' + FP + '</button><small>Toque para desbloquear</small><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button></div></div>');
+      tickClock(ov);
+      var b = ov.querySelector('.cfp-fp'), off = ov.querySelector('.alt'), sm = ov.querySelector('small'), fails = 0;
       function go() {
-        sm.textContent = '';
-        verify().then(function () { ov.remove(); locking = null; res(); }).catch(function () {
-          fails++; sm.textContent = 'Não consegui validar. Tente de novo.';
+        sm.textContent = 'Aguardando a digital…'; ov.classList.remove('cfp-no');
+        verify().then(function () {
+          sm.textContent = 'Desbloqueado'; ov.classList.add('cfp-yes');
+          try { navigator.vibrate && navigator.vibrate(18); } catch (e) { /* */ }
+          setTimeout(function () { leave(ov); locking = null; res(); }, 520);
+        }).catch(function () {
+          fails++; void ov.offsetWidth; ov.classList.add('cfp-no'); sm.textContent = 'Não consegui validar. Toque para tentar de novo.';
           if (fails >= 2) { off.hidden = false; }
         });
       }
       b.onclick = go;
-      off.onclick = function () { if (confirm('Desativar o bloqueio por digital neste aparelho?')) { ls.del('lockid'); ov.remove(); locking = null; res(); } };
+      off.onclick = function () { if (confirm('Desativar o bloqueio por digital neste aparelho?')) { ls.del('lockid'); leave(ov); locking = null; res(); } };
       document.body.appendChild(ov);
       setTimeout(go, 250);
     });
