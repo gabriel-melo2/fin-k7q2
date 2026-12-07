@@ -244,5 +244,9 @@
     });
   } };
 
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { /* */ });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.register('sw.js').then(function (r) { try { r.update(); } catch (e) { /* */ } }).catch(function () { /* */ });
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } });
+  }
 })();
