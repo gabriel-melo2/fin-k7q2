@@ -24,6 +24,7 @@
     '.cfp-clock{font:800 64px/1 Manrope,system-ui,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#1c1b22}',
     '.cfp-date{font:500 15px Inter,system-ui,sans-serif;color:#6e6b7b}',
     '.cfp-mid{display:flex;flex-direction:column;align-items:center;gap:10px}',
+    '.cfp-ov .lgo{width:150px;height:150px;margin:-20px 0 -24px}',
     '.cfp-ov img{width:76px;height:76px;border-radius:24px;box-shadow:0 14px 34px rgba(60,50,120,.18)}',
     '.cfp-ov h2{margin:8px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}',
     '.cfp-ov p{margin:0;max-width:290px;color:#6e6b7b;font:500 15px/1.45 Inter,system-ui,sans-serif}',
@@ -58,6 +59,7 @@
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   var ICON = 'icons/icon-192.png';
+  var LOGO_SVG = '<svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg>';
   var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   function clockHtml() { return '<div class="cfp-t"><div class="cfp-clock">--:--</div><div class="cfp-date"></div></div>'; }
   function tickClock(ov) {
@@ -100,7 +102,7 @@
   function needLogin(msg, firstTime) {
     if (inflight) return inflight;
     inflight = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov">' + clockHtml() + '<div class="cfp-mid"><img src="' + ICON + '" alt=""><h2>' + (firstTime ? 'Controle Financeiro' : greet()) + '</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'A sessão do Google expirou. Entre de novo para continuar.') + '</p></div><div class="cfp-bot"><button class="cfp-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7 9 5 12 5z"/></svg>Entrar com Google</button><small></small></div></div>');
+      var ov = el('<div class="cfp-ov">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + (firstTime ? 'Controle Financeiro' : greet()) + '</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'A sessão do Google expirou. Entre de novo para continuar.') + '</p></div><div class="cfp-bot"><button class="cfp-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7 9 5 12 5z"/></svg>Entrar com Google</button><small></small></div></div>');
       tickClock(ov);
       var b = ov.querySelector('button'), sm = ov.querySelector('small');
       if (msg) sm.textContent = msg;
@@ -152,10 +154,17 @@
     await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ id: unb64(ls.get('lockid')), type: 'public-key', transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
   }
   var locking = null, hiddenAt = 0;
+  var GRACE_OPTS = [1, 5, 15, 30, 60];
+  function graceMin() { var g = +ls.get('grace'); return GRACE_OPTS.indexOf(g) >= 0 ? g : 5; }
+  function seen() { ls.set('seen', String(Date.now())); }
+  function awayTooLong() { var t = +ls.get('seen') || 0; return Date.now() - t > graceMin() * 60000; }
+  setInterval(function () { if (!document.hidden && !locking) seen(); }, 10000);
+  window.addEventListener('pagehide', function () { if (!locking) seen(); });
   function showLock() {
     if (!lockOn() || locking) return locking;
+    if (!awayTooLong()) { seen(); return Promise.resolve(); }
     locking = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov" style="z-index:10000">' + clockHtml() + '<div class="cfp-mid"><img src="' + ICON + '" alt=""><h2>' + greet() + '</h2><p>Use a digital para abrir suas finanças.</p></div><div class="cfp-bot"><button class="cfp-fp" type="button" aria-label="Desbloquear com digital">' + FP + '</button><small>Toque para desbloquear</small><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button></div></div>');
+      var ov = el('<div class="cfp-ov" style="z-index:10000">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + greet() + '</h2><p>Use a digital para abrir suas finanças.</p></div><div class="cfp-bot"><button class="cfp-fp" type="button" aria-label="Desbloquear com digital">' + FP + '</button><small>Toque para desbloquear</small><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button></div></div>');
       tickClock(ov);
       var b = ov.querySelector('.cfp-fp'), off = ov.querySelector('.alt'), sm = ov.querySelector('small'), fails = 0;
       function go() {
@@ -163,7 +172,7 @@
         verify().then(function () {
           sm.textContent = 'Desbloqueado'; ov.classList.add('cfp-yes');
           try { navigator.vibrate && navigator.vibrate(18); } catch (e) { /* */ }
-          setTimeout(function () { leave(ov); locking = null; res(); }, 520);
+          seen(); setTimeout(function () { leave(ov); locking = null; res(); }, 520);
         }).catch(function () {
           fails++; void ov.offsetWidth; ov.classList.add('cfp-no'); sm.textContent = 'Não consegui validar. Toque para tentar de novo.';
           if (fails >= 2) { off.hidden = false; }
@@ -177,15 +186,16 @@
     return locking;
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) hiddenAt = Date.now();
-    else if (lockOn() && hiddenAt && Date.now() - hiddenAt > 30000) showLock();
+    if (document.hidden) { hiddenAt = Date.now(); if (!locking) seen(); }
+    else if (lockOn() && hiddenAt) showLock();
   });
 
   /* ---------- engrenagem e ajustes ---------- */
   function openSettings() {
     var sup = lockSupported;
     var sh = el('<div class="cfp-sheet"><div class="cfp-card" role="dialog" aria-modal="true"><h3>Ajustes do app</h3>' +
-      '<button class="cfp-row" data-k="lock"><span>Bloqueio por digital<small>' + (sup ? 'Pede a digital ao abrir e ao voltar depois de 30 s.' : 'Este navegador não oferece desbloqueio.') + '</small></span><span class="cfp-pill' + (lockOn() ? ' on' : '') + '">' + (lockOn() ? 'Ativado' : 'Desativado') + '</span></button>' +
+      '<button class="cfp-row" data-k="lock"><span>Bloqueio por digital<small>' + (sup ? 'Pede a digital só quando o app ficou fechado ou em segundo plano por mais de ' + graceMin() + ' min.' : 'Este navegador não oferece desbloqueio.') + '</small></span><span class="cfp-pill' + (lockOn() ? ' on' : '') + '">' + (lockOn() ? 'Ativado' : 'Desativado') + '</span></button>' +
+      (lockOn() ? '<button class="cfp-row" data-k="grace"><span>Pedir a digital depois de<small>Tempo longe do app antes de pedir de novo.</small></span><span class="cfp-pill on">' + graceMin() + ' min</span></button>' : '') +
       '<button class="cfp-row" data-k="out"><span>Sair do Google<small>Pede o login de novo na próxima abertura.</small></span></button>' +
       '<button class="cfp-row" data-k="upd"><span>Atualizar o app<small>Baixa a versão mais recente agora.</small></span></button>' +
       '<button class="cfp-row" data-k="x"><span>Fechar</span></button><small id="cfp-msg" style="text-align:center;color:var(--muted,#777)"></small></div></div>');
@@ -194,6 +204,7 @@
       if (e.target === sh) return sh.remove();
       var b = e.target.closest('[data-k]'); if (!b) return; var k = b.dataset.k;
       if (k === 'x') return sh.remove();
+      if (k === 'grace') { var i = GRACE_OPTS.indexOf(graceMin()); ls.set('grace', String(GRACE_OPTS[(i + 1) % GRACE_OPTS.length])); sh.remove(); return openSettings(); }
       if (k === 'lock') {
         if (!sup) return;
         try {
