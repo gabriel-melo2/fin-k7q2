@@ -4,7 +4,7 @@
   window.CF_PWA = true;
   var CFG = window.CF_CONFIG || {};
   var SHEET = CFG.sheetId, CLIENT = CFG.clientId;
-  var SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
+  var SCOPE = 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid';
   var ls = {
     get: function (k) { try { return localStorage.getItem('cfp_' + k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem('cfp_' + k, v); } catch (e) { /* */ } },
@@ -212,7 +212,7 @@
           sh.remove(); openSettings();
         } catch (er) { msg.textContent = 'Não foi possível alterar o bloqueio. Confira se o celular tem digital ou PIN configurado.'; }
       }
-      if (k === 'out') { try { if (tok && window.google) google.accounts.oauth2.revoke(tok, function () { }); } catch (er) { /* */ } tok = null; tokExp = 0; ls.del('tok'); ls.del('signed'); location.reload(); }
+      if (k === 'out') { try { if (tok && window.google) google.accounts.oauth2.revoke(tok, function () { }); } catch (er) { /* */ } tok = null; tokExp = 0; ls.del('tok'); ls.del('signed'); ls.del('email'); ls.del('gname'); location.reload(); }
       if (k === 'upd') {
         try { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.unregister(); })); var ks = await caches.keys(); await Promise.all(ks.map(function (x) { return caches.delete(x); })); } catch (er) { /* */ }
         location.reload();
@@ -234,11 +234,24 @@
     await new Promise(function (r) { if (document.readyState !== 'loading') r(); else document.addEventListener('DOMContentLoaded', r); });
     await showLock();
     await getToken();
+    await whoAmI();
   })();
+  async function whoAmI() {
+    if (ls.get('email')) return ls.get('email');
+    for (var i = 0; i < 2; i++) {
+      var t = await getToken();
+      try {
+        var r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + t } });
+        if (r.ok) { var j = await r.json(); ls.set('email', String(j.email || '').toLowerCase()); ls.set('gname', j.name || ''); return ls.get('email'); }
+      } catch (e) { /* */ }
+      tok = null; tokExp = 0; ls.del('tok');
+    }
+    return '';
+  }
   window.claude = { use: function (n) {
     return ready.then(function () {
       if (n === 'db') return legacy;
-      if (n === 'user') return { isOwner: function () { return true; } };
+      if (n === 'user') return { isOwner: function () { return true; }, email: ls.get('email') || '', name: ls.get('gname') || '' };
       if (n === 'mcp') return mcp;
       return null;
     });

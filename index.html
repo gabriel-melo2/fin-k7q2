@@ -924,6 +924,64 @@ html, body { overflow-x: clip; }
 .sheet .hero { padding-bottom: 20px; }
 .catrow.volta .nm { white-space: normal; overflow: visible; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
 .catrow.volta .nm small { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* ===== perfis ===== */
+.av { --s: 36px; width: var(--s); height: var(--s); border-radius: 50%; flex: none; display: inline-grid; place-items: center; overflow: hidden; background: linear-gradient(140deg, var(--a), var(--b)); color: #fff; box-shadow: 0 0 0 2px var(--surface); vertical-align: middle; }
+.av b { font: 800 calc(var(--s) * .38) var(--f-display); letter-spacing: -.02em; }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av.pop { animation: avpop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes avpop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.avduo { display: inline-flex; align-items: center; height: var(--s); }
+.avduo .av + .av { margin-left: calc(var(--s) * -.32); }
+.pav { position: absolute; right: 16px; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 6; border: 0; background: none; padding: 3px; border-radius: 999px; cursor: pointer; }
+.top:has(.cfp-gear) .pav { right: 66px; }
+.pav:active { transform: scale(.9); }
+.ownr, .mby { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; color: var(--muted); font-weight: 600; font-size: 11.5px; vertical-align: -3px; }
+.mby { opacity: .8; }
+.row.ro .chk.ro { border-style: dashed; opacity: .45; }
+.row.ro .rbody { cursor: default; }
+body.viewother .addb { transform: scale(0) !important; pointer-events: none; }
+.robanner { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: linear-gradient(140deg, #f3f0ff, #fff3e8); font-size: 13px; color: var(--ink2); }
+.robanner b { display: block; color: var(--ink); font-size: 14px; }
+.panel.plro .stepper, .panel.plro .basein, .panel.plro [data-a="pbaseauto"] { display: none !important; }
+.hcasal { background: var(--surface); border-radius: 24px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 4px; }
+.hcasal .hc-h { margin-bottom: 6px; }
+.hcp { border: 0; background: none; font: inherit; color: var(--ink); display: flex; align-items: center; gap: 12px; padding: 9px 2px; text-align: left; cursor: pointer; border-top: 1px solid var(--line); }
+.hcp-n { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hcp-n small { color: var(--muted); font-size: 12px; }
+.hcp-v { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink2); }
+.hcp-v .in { color: var(--good); font-weight: 700; }
+.pcards { display: flex; flex-direction: column; gap: 10px; }
+.pcard { border: 0; font: inherit; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 4%, transparent); cursor: pointer; position: relative; animation: fin .45s calc(var(--i) * .07s) cubic-bezier(.2, .8, .2, 1) both; transition: background .25s, box-shadow .25s, transform .18s; }
+.pcard.on { background: linear-gradient(140deg, #f3f0ff, #fff4ea); box-shadow: inset 0 0 0 1.5px #b3a8ff; }
+.pc-n { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pc-n b { font: 700 16px var(--f-display); }
+.pc-n small { color: var(--muted); font-size: 12.5px; }
+.pc-v { display: flex; flex-direction: column; align-items: flex-end; }
+.pc-v small { color: var(--muted); font-size: 11px; }
+.pc-v b { font-size: 14px; } .pc-v b.neg { color: var(--crit); }
+.pc-ck { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; background: #7b6cf6; color: #fff; display: grid; place-items: center; transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.pc-ck .i { width: 12px; height: 12px; stroke-width: 3; }
+.pcard.on .pc-ck { transform: scale(1); }
+.pme h3 { margin: 6px 0 10px; font: 700 16px var(--f-display); }
+.pme-r { display: flex; align-items: center; gap: 16px; }
+.pme-av { position: relative; cursor: pointer; flex: none; }
+.pme-cam { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--surface); }
+.pme-cam .i { width: 15px; height: 15px; }
+.pme-f { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pme .actions { margin-top: 14px; }
+.pswitch { position: fixed; inset: 0; z-index: 9400; display: grid; place-items: center; background: linear-gradient(150deg, var(--a), var(--b)); clip-path: circle(0 at var(--x) var(--y)); animation: pswin .55s cubic-bezier(.7, 0, .3, 1) forwards; }
+.pswitch.out { animation: pswout .55s cubic-bezier(.7, 0, .3, 1) forwards; }
+@keyframes pswin { to { clip-path: circle(150% at var(--x) var(--y)); } }
+@keyframes pswout { from { clip-path: circle(150% at 50% 50%); opacity: 1; } to { clip-path: circle(0 at 50% 50%); opacity: .6; } }
+.psw-in { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; animation: pswt .5s .3s cubic-bezier(.3, 1.5, .5, 1) both; }
+.psw-in b { font: 800 22px var(--f-display); letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+.psw-in .av { box-shadow: 0 0 0 4px rgba(255, 255, 255, .7), 0 18px 40px rgba(0, 0, 0, .18); }
+@keyframes pswt { from { opacity: 0; transform: scale(.7) translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .pcard, .pswitch, .psw-in { animation: none !important; } }
+body.planro .stepper button { display: none; }
+body.planro .stepper input, body.planro .stepper .pcti { pointer-events: none; background: transparent !important; border-color: transparent !important; }
+body.planro .sh .sub { visibility: hidden; }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1008,12 +1066,59 @@ function ico(n) {
 /* ---------- estado ---------- */
 var db = null, items = [], meta = { changes: 0, lastExportAt: null };
 var loading = true, locked = false, T = todayStr(), gsErr = '', needMig = false, migMsg = '', legacy = null;
-var S = { tab: lsGet('tab', 'inicio'), month: ym(T), filter: 'todos', q: '', period: 'plano', cstat: 'abertas', chartM: null, openCat: null, day: lsGet('day', 'todos'), cscope: 'mes', pyear: 2027, pvar: lsGet('pvar', 'com') };
+var S = { view: 'gabrielryota@gmail.com', tab: lsGet('tab', 'inicio'), month: ym(T), filter: 'todos', q: '', period: 'plano', cstat: 'abertas', chartM: null, openCat: null, day: lsGet('day', 'todos'), cscope: 'mes', pyear: 2027, pvar: lsGet('pvar', 'com') };
 if (['todos', '5', '20'].indexOf(S.day) < 0) S.day = 'todos';
 if (['inicio', 'contas', 'lanc', 'relatorio', 'mercado'].indexOf(S.tab) < 0) S.tab = 'inicio';
 var sheet = null, lastFocus = null, toastTimer = null, delTimer = null;
 var byId = {}, lastByDesc = {}, descNames = [];
 var CARRY_FROM = '2026-11';
+/* ---------- perfis ---------- */
+var GAB = 'gabrielryota@gmail.com', MAR = 'lastelabarros@gmail.com';
+var PEOPLE = [
+  { email: GAB, nome: 'Gabriel Melo', art: 'do', cor: ['#9d8fff', '#6a5ae0'] },
+  { email: MAR, nome: 'Maristela', art: 'da', cor: ['#ffc48e', '#ff8a5b'] }
+];
+var ME = GAB, RAW = [], PROFILE = {}, PLANS = {};
+function person(e) { return PEOPLE.filter(function (p) { return p.email === e; })[0] || { email: e, nome: String(e || '?').split('@')[0], art: 'de', cor: ['#c6c4d0', '#77748a'] }; }
+function ownerOf(l) { return String((l && l.dono) || GAB).toLowerCase(); }
+function canEdit(l) { return !!l && !l.virtual && ownerOf(l) === ME; }
+function pName(e) { return (PROFILE[e] && PROFILE[e].nome) || person(e).nome; }
+function pShort(e) { return pName(e).split(' ')[0]; }
+function initials(e) { var w = pName(e).split(' ').filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
+function avatar(e, sz, cls) {
+  var c = person(e).cor, f = PROFILE[e] && PROFILE[e].foto;
+  return '<span class="av' + (cls ? ' ' + cls : '') + '" style="--s:' + sz + 'px;--a:' + c[0] + ';--b:' + c[1] + '">' + (f ? '<img src="' + f + '" alt="">' : '<b>' + esc(initials(e)) + '</b>') + '</span>';
+}
+function avatarView(v, sz) { return v === 'casal' ? '<span class="avduo" style="--s:' + sz + 'px">' + avatar(GAB, Math.round(sz * .78)) + avatar(MAR, Math.round(sz * .78)) + '</span>' : avatar(v, sz); }
+function viewName(v) { return v === 'casal' ? 'Casal' : pShort(v); }
+function viewOwn(l) { return S.view === 'casal' || ownerOf(l) === S.view; }
+function roToast(l) { var o = ownerOf(l); toast('Lançamento ' + person(o).art + ' ' + pShort(o) + '. Só ' + (o === MAR ? 'ela' : 'ele') + ' pode alterar.'); }
+function salaryOf(e, m) { var t = 0; RAW.forEach(function (l) { if (ownerOf(l) === e && l.tipo === 'Receita' && ym(l.data) === m && /sal[aá]rio/i.test((l.sub || '') + ' ' + (l.desc || ''))) t += l.receita || 0; }); return Math.round(t * 100) / 100; }
+function baseFor(e) { var pl = PLANS[e]; return pl && pl.base > 0 ? pl.base : e === GAB ? PLAN_BASE : salaryOf(e, S.month); }
+function planForView() {
+  if (S.view !== 'casal') { var pl = PLANS[S.view] || { pct: {}, base: null }; return S.view === GAB ? pl : { pct: pl.pct, base: pl.base > 0 ? pl.base : baseFor(S.view) }; }
+  var bases = PEOPLE.map(function (p) { return baseFor(p.email); }), tot = bases.reduce(function (a, b) { return a + b; }, 0), pct = {};
+  PLAN_DEF.forEach(function (b) {
+    var v = 0; PEOPLE.forEach(function (p, i) { var pl = PLANS[p.email] || { pct: {} }; v += bases[i] * (pl.pct[b.id] != null ? pl.pct[b.id] : b.pct); });
+    pct[b.id] = tot > 0 ? Math.round(v / tot * 10) / 10 : b.pct;
+  });
+  return { pct: pct, base: tot, ro: true };
+}
+function planRO() { return S.view !== ME; }
+function applyView() {
+  var base = RAW.filter(viewOwn);
+  items = base.concat(withCarry(base));
+  byId = {}; lastByDesc = {};
+  var freq = {};
+  RAW.forEach(function (l) { byId[l.id] = l; });
+  items.forEach(function (l) { if (l.virtual) byId[l.id] = l; });
+  RAW.filter(function (l) { return ownerOf(l) === ME; }).sort(cmpDate).forEach(function (l) {
+    var k = (l.desc || '').trim().toLowerCase(); if (!k) return;
+    lastByDesc[k] = l; freq[k] = (freq[k] || { n: 0, name: l.desc }); freq[k].n++;
+  });
+  descNames = Object.keys(freq).sort(function (a, b) { return freq[b].n - freq[a].n; }).slice(0, 200).map(function (k) { return freq[k].name; });
+  if (typeof PLAN_DEF !== 'undefined') PLAN = planForView();
+}
 function withCarry(list) {
   var by = {}, last = CARRY_FROM;
   list.forEach(function (l) { var m = ym(l.data); if (m < CARRY_FROM) return; var b = by[m] = by[m] || { rec: 0, des: 0 }; b.rec += l.receita || 0; b.des += l.despesa || 0; if (m > last) last = m; });
@@ -1062,20 +1167,8 @@ function cmpDate(a, b) { return a.data < b.data ? -1 : a.data > b.data ? 1 : (a.
 
 /* ---------- dados ---------- */
 function onItems(snap) {
-  items = snap.docs.map(function (d) { var o = Object.assign({}, d.data()); o.id = d.id; return o; });
-  items = items.concat(withCarry(items));
-  byId = {}; lastByDesc = {};
-  var freq = {};
-  items.slice().sort(cmpDate).forEach(function (l) {
-    byId[l.id] = l;
-    if (l.virtual) return;
-    var k = (l.desc || '').trim().toLowerCase();
-    if (!k) return;
-    lastByDesc[k] = l;
-    freq[k] = (freq[k] || { n: 0, name: l.desc }); freq[k].n++;
-  });
-  var names = Object.keys(freq).sort(function (a, b) { return freq[b].n - freq[a].n; }).slice(0, 200);
-  descNames = names.map(function (k) { return freq[k].name; });
+  RAW = snap.docs.map(function (d) { var o = Object.assign({}, d.data()); o.id = d.id; return o; });
+  applyView();
   loading = false;
   render();
   tryOnb();
@@ -1094,6 +1187,9 @@ function touchMeta(extra) {
   return db.doc('meta/sync').set(meta);
 }
 function writeDoc(id, data, isNew) {
+  var o = byId[id];
+  if (!isNew && o && !canEdit(o)) { roToast(o); return Promise.resolve(); }
+  if (isNew && !data.dono) data = Object.assign({}, data, { dono: ME });
   var ref = db.collection(COLL).doc(id);
   return isNew ? ref.set(data) : ref.update(data);
 }
@@ -1101,6 +1197,7 @@ function bump() { return Promise.resolve(); }
 
 function setStatus(id, status) {
   var l = byId[id]; if (!l || l.status === status) return;
+  if (!canEdit(l)) { roToast(l); render(); return; }
   var before = l.status || null;
   enqueue(function () { return writeDoc(id, { status: status, updatedAt: nowIso() }, false).then(function () { return bump(1); }); });
   toast(status === 'Pago' ? 'Marcado como pago' : 'Voltou para pendente', 'Desfazer', function () {
@@ -1171,8 +1268,10 @@ function rowHtml(l, opt) {
     var p = parts(l.data);
     side = opt.date ? '<span class="dim">' + pad(p[2]) + ' ' + MES[p[1] - 1] + '</span>' : '<span class="dim">' + (rec ? 'Recebido' : 'Pago') + '</span>';
   }
-  return '<div class="row' + (pend ? ' swipable' : '') + '"' + (pend ? ' data-swipe="Pago"' : '') + '>' + lead + catTile(l) +
-    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + '</small></span>' +
+  var mine = l.virtual || canEdit(l);
+  if (!mine && pend) lead = '<span class="chk ro" aria-hidden="true"></span>';
+  return '<div class="row' + (pend && mine ? ' swipable' : '') + (mine ? '' : ' ro') + '"' + (pend && mine ? ' data-swipe="Pago"' : '') + '>' + lead + catTile(l) +
+    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + (S.view === 'casal' && !l.virtual ? '<span class="ownr">' + avatar(ownerOf(l), 15) + pShort(ownerOf(l)) + '</span>' : '') + '</small></span>' +
     '<span class="rside"><span class="amt num' + (rec ? ' in' : '') + '">' + (rec ? '+ ' : '') + money(val(l)) + '</span>' + side + '</span></button></div>';
 }
 function emptyHtml(title, text, btn) {
@@ -1388,8 +1487,12 @@ function donutHtml(mi) {
   });
   return '<section><div class="sh"><h2>Para onde vai</h2><span class="sub">despesas do mês</span></div><div class="panel donut"><div class="dwrap"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="5.2"/><g transform="rotate(-90 21 21)">' + circ + '</g></svg><div class="dc"><span>Gasto</span><b class="num">' + money(tot) + '</b></div></div><ul class="dleg">' + leg + '</ul></div></section>';
 }
-var OWNER = 'Gabriel';
-function hello() { var h = new Date().getHours(); return (h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', ' + OWNER; }
+
+function hello() {
+  if (S.view === 'casal') return 'Visão do casal';
+  if (S.view !== ME) return 'Perfil ' + person(S.view).art + ' ' + pShort(S.view);
+  var h = new Date().getHours(); return (h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', ' + pShort(ME);
+}
 var CARDS = [
   { k: 'inter', conta: 'Cartão Inter', nome: 'Inter', cls: 'cc-inter' },
   { k: 'santander', conta: 'Cartão Santander', nome: 'Santander', cls: 'cc-san' }
@@ -1423,6 +1526,18 @@ function homeDonut(rec, pago, pend, saldo) {
   return '<svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#eeebf6" stroke-width="5"/><g transform="rotate(-90 21 21)">' + circ + '</g></svg>' +
     '<ul class="hd-leg"><li><i style="background:#fff"></i><span>Entrou</span><b class="num">' + money(rec) + '</b></li>' + parts.map(function (x) { return '<li><i style="background:' + x.c + '"></i><span>' + x.n + '</span><b class="num">' + money(x.v) + '</b></li>'; }).join('') + '</ul>';
 }
+function personMonth(e) {
+  var r = 0, d = 0; RAW.forEach(function (l) { if (ownerOf(l) !== e || ym(l.data) !== S.month) return; r += l.receita || 0; d += l.despesa || 0; });
+  var b = baseFor(e), pl = PLANS[e] || { pct: {} }, g = 0;
+  ['reserva', 'poupanca'].forEach(function (id) { var bb = planB(id); if (bb) g += pl.pct[id] != null ? pl.pct[id] : bb.pct; });
+  return { rec: Math.round(r * 100) / 100, des: Math.round(d * 100) / 100, guarda: Math.round(b * g) / 100 };
+}
+function casalCard() {
+  var rows = PEOPLE.map(function (p) { var x = personMonth(p.email); return { p: p, x: x }; });
+  var tg = rows.reduce(function (a, r) { return a + r.x.guarda; }, 0);
+  return '<div class="hcasal"><div class="hc-h"><b>Juntos em ' + MESL[+S.month.slice(5) - 1] + '</b><span class="pill good">guardam ' + money(tg) + '/mês</span></div>' +
+    rows.map(function (r) { return '<button class="hcp" data-a="pview" data-e="' + r.p.email + '">' + avatar(r.p.email, 40) + '<span class="hcp-n"><b>' + esc(pShort(r.p.email)) + '</b><small>guarda ' + money(r.x.guarda) + '</small></span><span class="hcp-v"><span class="in">+ ' + money(r.x.rec) + '</span><span>− ' + money(r.x.des) + '</span></span></button>'; }).join('') + '</div>';
+}
 function viewInicio() {
   if (!items.length) {
     return emptyHtml('Nenhum lançamento ainda', 'Toque no botão + para registrar o primeiro valor do mês.');
@@ -1438,8 +1553,11 @@ function viewInicio() {
   html += '<div class="hhead"><h2>' + esc(hello()) + '</h2><p>' + cap(DOW_L[now.getDay()]) + ', ' + now.getDate() + ' de ' + MESL[now.getMonth()] + '</p></div>';
   /* cartões */
   var cds = cardData(mAll), front = S.cardFront || 0;
-  html += '<div class="cstack" data-front="' + front + '">' + cds.map(function (c, i) { return cardHtml(c, i === front ? 0 : 1); }).join('') + '</div>';
-  html += '<p class="cs-hint">Toque no cartão para trocar</p>';
+  if (S.view === GAB || S.view === 'casal' || cds.some(function (c) { return c.n > 0; })) {
+    html += '<div class="cstack" data-front="' + front + '">' + cds.map(function (c, i) { return cardHtml(c, i === front ? 0 : 1); }).join('') + '</div>';
+    html += '<p class="cs-hint">Toque no cartão para trocar</p>';
+  }
+  if (S.view === 'casal') html += casalCard();
   /* atalhos */
   var qa = function (a, t, ic, lab) { return '<button class="qa" data-a="' + a + '"' + (t ? ' data-t="' + t + '"' : '') + '><span class="qi"><svg class="i" viewBox="0 0 24 24"><path d="' + ic + '"/></svg></span><span>' + lab + '</span></button>'; };
   html += '<div class="qas">' + qa('add', '', 'M12 5v14M5 12h14', 'Lançar') + qa('tab', 'contas', 'M4 6h16v13H4zM4 10h16M9 15l2 2 4-4', 'Contas') + qa('tab', 'mercado', 'M3.5 4.5H6l2.1 9.6a1 1 0 0 0 1 .8h8.1a1 1 0 0 0 1-.76L19.8 8H6.8M9.5 19.5h.01M17 19.5h.01', 'Mercado') + qa('tab', 'relatorio', 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z', 'Plano') + '</div>';
@@ -1743,7 +1861,7 @@ var PLAN = { pct: {}, base: null };
 function planB(id) { return PLAN_DEF.filter(function (b) { return b.id === id; })[0]; }
 function planPct(b) { return PLAN.pct[b.id] != null ? PLAN.pct[b.id] : b.pct; }
 function pf(n) { return String(n).replace('.', ','); }
-function planBase() { return PLAN.base > 0 ? PLAN.base : PLAN_BASE; }
+function planBase() { return PLAN.base > 0 ? PLAN.base : S.view === GAB ? PLAN_BASE : 0; }
 function moradiaFixa(m) {
   var by = {};
   items.forEach(function (l) { if (l.tipo === 'Despesa' && (l.cat || '').indexOf('Moradia') === 0 && l.sub === 'Aluguel / Financiamento') { var k = ym(l.data); by[k] = (by[k] || 0) + (l.despesa || 0); } });
@@ -1753,16 +1871,22 @@ function moradiaFixa(m) {
 }
 function onCfg(snap) {
   snap.docs.forEach(function (d) {
-    if (d.id !== 'plano') return;
-    try { var o = JSON.parse(d.data().json); PLAN = { pct: o.pct || {}, base: o.base == null ? null : o.base }; } catch (e) { /* */ }
+    var o = null; try { o = JSON.parse(d.data().json); } catch (e) { return; }
+    if (d.id === 'plano') PLANS[GAB] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
+    else if (d.id.indexOf('plano:') === 0) PLANS[d.id.slice(6)] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
+    else if (d.id.indexOf('perfil:') === 0) PROFILE[d.id.slice(7)] = o;
   });
-  if (S.tab === 'relatorio' && !sheet && !loading) render();
+  PLAN = planForView();
+  if (!sheet && !loading) render();
 }
 function savePlan() {
-  var ref = db.collection('config').doc('plano'), json = JSON.stringify(PLAN);
+  if (planRO()) { toast('Para mudar os percentuais, abra o seu perfil.'); PLAN = planForView(); render(); return; }
+  PLANS[ME] = { pct: PLAN.pct, base: PLAN.base };
+  var ref = db.collection('config').doc(ME === GAB ? 'plano' : 'plano:' + ME), json = JSON.stringify(PLANS[ME]);
   enqueue(function () { return ref.set({ json: json }); });
 }
 function setPct(b, v) {
+  if (planRO()) { savePlan(); return; }
   if (!isFinite(v)) { render(); return; }
   PLAN.pct[b.id] = Math.max(0, Math.min(100, Math.round(v)));
   savePlan(); render();
@@ -1770,12 +1894,14 @@ function setPct(b, v) {
 function viewPlan() {
   var m = S.month, base = planBase(), mor = moradiaFixa(m);
   var morPct = base > 0 ? mor.v / base * 100 : 0, usedPct = 0;
-  var mk = mercadoBolso(m); PLAN_DEF.forEach(function (b) { usedPct += b.id === 'mercado' ? (base > 0 ? mk.bolso / base * 100 : 0) : planPct(b); });
+  var mk = mercadoBolso(m); if (S.view !== GAB && S.view !== 'casal') mk = { gasto: 0, acougue: 0, est: 0, ticket: TICKET, bolso: 0, sobra: 0, bolsoPrev: 0 };
+  PLAN_DEF.forEach(function (b) { usedPct += b.id === 'mercado' ? (base > 0 ? mk.bolso / base * 100 : 0) : planPct(b); });
   var livreV = Math.round((base - mor.v - base * usedPct / 100) * 100) / 100, livrePct = Math.round(livreV / base * 1000) / 10;
   var guardaPct = planPct(planB('reserva')) + planPct(planB('poupanca')), guardaV = Math.round(base * guardaPct / 100 * 100) / 100;
   var segs = [{ n: 'Moradia', pc: morPct }].concat(PLAN_DEF.map(function (b) { return { n: b.nome, pc: b.id === 'mercado' ? (base > 0 ? mk.bolso / base * 100 : 0) : planPct(b) }; })).concat([{ n: 'Gasto livre', pc: Math.max(0, livrePct) }]);
   var html = relSeg();
-  html += '<div class="panel"><div class="baserow"><div><span class="cap">Salário base da projeção</span><b class="num">' + money(base) + '</b></div>' +
+  if (planRO()) html += '<div class="robanner">' + avatarView(S.view, 30) + '<span>' + (S.view === 'casal' ? '<b>Visão do casal</b>Soma dos dois perfis. Para mudar percentuais, abra o perfil de cada um.' : '<b>Plano ' + person(S.view).art + ' ' + esc(pShort(S.view)) + '</b>Só ' + (S.view === MAR ? 'ela' : 'ele') + ' pode alterar os percentuais.') + '</span></div>';
+  html += '<div class="panel' + (planRO() ? ' plro' : '') + '"><div class="baserow"><div><span class="cap">Salário base da projeção</span><b class="num">' + money(base) + '</b></div>' +
     '<label class="basein"><span class="sr">Salário base</span><input id="pl-base" inputmode="decimal" placeholder="' + fmtInput(PLAN_BASE) + '" value="' + (PLAN.base > 0 ? fmtInput(PLAN.base) : '') + '"></label></div>' +
     '<p class="note">Os percentuais abaixo são calculados em cima deste valor' + (PLAN.base > 0 && PLAN.base !== PLAN_BASE ? '. <button class="link" data-a="pbaseauto" style="padding:0">Voltar para ' + money(PLAN_BASE) + '</button>' : '. Digite outro valor para simular um salário diferente.') + '</p></div>';
   html += '<div class="kpis"><div class="kpi"><span class="cap">Guardo por mês</span><b>' + kmoney(guardaV) + '</b><small class="flat">' + pf(Math.round(guardaPct * 10) / 10) + '% do salário</small></div>' +
@@ -1859,6 +1985,11 @@ function titleText() {
   return cap(MESL[p[1] - 1]) + ' ' + p[0];
 }
 function renderChrome() {
+  var top = document.querySelector('.top'), pv = $('#pav');
+  if (top && !pv) { pv = document.createElement('button'); pv.id = 'pav'; pv.className = 'pav'; pv.setAttribute('data-a', 'perfis'); top.appendChild(pv); }
+  if (pv) { var key = S.view + '|' + JSON.stringify(PROFILE[GAB] || 0).length + '|' + JSON.stringify(PROFILE[MAR] || 0).length; if (pv.dataset.k !== key) { pv.dataset.k = key; pv.innerHTML = avatarView(S.view, 36); pv.setAttribute('aria-label', 'Perfil: ' + viewName(S.view) + '. Trocar de perfil'); } }
+  document.body.classList.toggle('planro', planRO());
+  document.body.classList.toggle('viewother', S.view !== ME && S.view !== 'casal' && S.tab !== 'mercado');
   var contas = (S.tab === 'contas' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos');
   $('#prev').hidden = contas; $('#next').hidden = contas;
   var proj = S.tab === 'relatorio' && S.period === 'proj';
@@ -1940,6 +2071,7 @@ function openSheet(mode, id) {
     var l = byId[id]; if (!l) return;
     if (l.virtual) { toast('Saldo automático do mês anterior. Ele muda sozinho conforme os lançamentos.'); return; }
     if (/^mk/.test(l.id)) { toast('Este lançamento vem do Mercado. Para mudar, edite o item na aba Mercado.'); return; }
+    if (!canEdit(l)) { roToast(l); return; }
     d = { tipo: l.tipo, valor: val(l), desc: l.desc, data: l.data, cat: l.cat, sub: l.sub, conta: l.conta || 'Conta', status: l.tipo === 'Despesa' ? (l.status === 'Pendente' ? 'Pendente' : 'Pago') : null };
   } else if (mode === 'add') {
     var dt = ym(T) === S.month ? T : S.month + '-01';
@@ -1951,11 +2083,71 @@ function openSheet(mode, id) {
   clearTimeout(closeT); el.classList.remove('closing');
   el.hidden = false;
   document.body.classList.add('lock');
-  if (mode === 'debts') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Quanto falta para quitar">' + debtsHtml() + '</div></div>';
+  if (mode === 'perfis') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Perfis">' + perfisHtml() + '</div></div>';
+  else if (mode === 'debts') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Quanto falta para quitar">' + debtsHtml() + '</div></div>';
   else if (mode === 'month') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Escolher mês">' + monthHtml() + '</div></div>';
   else el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + (mode === 'edit' ? 'Editar lançamento' : 'Novo lançamento') + '">' + formHtml(d, mode) + '</div></div>';
   var f = mode === 'add' ? $('#f-valor') : null;
   if (f) setTimeout(function () { f.focus(); }, 60);
+}
+function perfisHtml() {
+  var opts3 = PEOPLE.map(function (p) { return p.email; }).concat(['casal']);
+  var cards = opts3.map(function (v, i) {
+    var sub, x;
+    if (v === 'casal') { var a = personMonth(GAB), b = personMonth(MAR); sub = 'Soma dos dois · só visualizar'; x = { rec: a.rec + b.rec, des: a.des + b.des }; }
+    else { x = personMonth(v); sub = v === ME ? 'Você · pode editar' : 'Só visualizar'; }
+    var sal = Math.round((x.rec - x.des) * 100) / 100;
+    return '<button class="pcard' + (S.view === v ? ' on' : '') + '" data-a="pview" data-e="' + v + '" style="--i:' + i + '">' + avatarView(v, 52) +
+      '<span class="pc-n"><b>' + esc(v === 'casal' ? 'Casal' : pName(v)) + '</b><small>' + sub + '</small></span>' +
+      '<span class="pc-v"><small>' + MES[+S.month.slice(5) - 1] + '</small><b class="num ' + (sal < 0 ? 'neg' : '') + '">' + (sal < 0 ? '− ' : '') + money(Math.abs(sal)) + '</b></span>' +
+      '<span class="pc-ck">' + ico('check') + '</span></button>';
+  }).join('');
+  var me = PROFILE[ME] || {};
+  return '<div class="sheet-h"><h2>Perfis</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div>' +
+    '<div class="pcards">' + cards + '</div>' +
+    '<section class="pme"><h3>Meu perfil</h3><div class="pme-r"><label class="pme-av" title="Trocar foto">' + avatar(ME, 76, 'big') + '<span class="pme-cam">' + ico('plus') + '</span><input type="file" id="pf-foto" accept="image/*" class="sr"></label>' +
+    '<div class="pme-f"><label class="field"><span>Nome</span><input id="pf-nome" value="' + esc(pName(ME)) + '" maxlength="40"></label><small class="hint">' + esc(ME) + '</small></div></div>' +
+    '<div class="actions">' + (me.foto ? '<button type="button" class="btn ghost" data-a="pfrm">Remover foto</button>' : '') + '<button type="button" class="btn primary fsave" data-a="pfsave">' + ico('check') + 'Salvar perfil</button></div></section>';
+}
+var pendFoto;
+function saveProfile(foto) {
+  var cur = PROFILE[ME] || {}, nome = ($('#pf-nome') ? $('#pf-nome').value.trim() : '') || person(ME).nome;
+  var o = { nome: nome, foto: foto === undefined ? (pendFoto !== undefined ? pendFoto : cur.foto || '') : foto };
+  PROFILE[ME] = o; pendFoto = undefined;
+  var json = JSON.stringify(o);
+  enqueue(function () { return db.collection('config').doc('perfil:' + ME).set({ json: json }); });
+  closeSheet(); render(); celebrate('Perfil salvo', nome);
+}
+function pickFoto(file) {
+  if (!file) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var S2 = 220, c = document.createElement('canvas'); c.width = c.height = S2;
+      var k = Math.max(S2 / img.width, S2 / img.height), w = img.width * k, h = img.height * k;
+      c.getContext('2d').drawImage(img, (S2 - w) / 2, (S2 - h) / 2, w, h);
+      pendFoto = c.toDataURL('image/jpeg', .8);
+      var av = document.querySelector('.pme-av .av'); if (av) { av.innerHTML = '<img src="' + pendFoto + '" alt="">'; av.classList.remove('pop'); void av.offsetWidth; av.classList.add('pop'); }
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function switchView(v, from) {
+  if (v === S.view) { closeSheet(); return; }
+  var r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : { left: innerWidth - 40, top: 30, width: 0, height: 0 };
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2, c = v === 'casal' ? ['#a596ff', '#ffc48e'] : person(v).cor;
+  var ov = document.createElement('div'); ov.className = 'pswitch';
+  ov.style.cssText = '--x:' + cx + 'px;--y:' + cy + 'px;--a:' + c[0] + ';--b:' + c[1];
+  ov.innerHTML = '<div class="psw-in">' + avatarView(v, 92) + '<b>' + esc(v === 'casal' ? 'Visão do casal' : pName(v)) + '</b></div>';
+  document.body.appendChild(ov);
+  var go = function () { S.view = v; lsSet('view', v); applyView(); closeSheet(); window.scrollTo(0, 0); render(); tabAnim('r'); };
+  if (REDUCED) { go(); ov.remove(); return; }
+  try { navigator.vibrate && navigator.vibrate(10); } catch (e) { /* */ }
+  setTimeout(go, 520);
+  setTimeout(function () { ov.classList.add('out'); }, 950);
+  setTimeout(function () { ov.remove(); }, 1500);
 }
 function monthHtml() {
   var y = sheet.year, has = {};
@@ -2149,6 +2341,10 @@ document.addEventListener('click', function (e) {
   if (a === 'scrim') { if (e.target === t) closeSheet(); return; }
   switch (a) {
     case 'tab': { var TB = ['inicio', 'contas', 'lanc', 'relatorio', 'mercado'], dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
+    case 'perfis': openSheet('perfis'); break;
+    case 'pview': switchView(t.dataset.e, t.querySelector('.av,.avduo') || t); break;
+    case 'pfsave': saveProfile(); break;
+    case 'pfrm': saveProfile(''); break;
     case 'fcat': tick(); setField('#f-cat', t.dataset.c); break;
     case 'fmore': { var fc = $('#f-cats'); var on = fc.classList.toggle('all'); t.querySelector('span').textContent = on ? 'Menos' : 'Mais'; t.querySelector('i').textContent = on ? '－' : '＋'; break; }
     case 'fconta': tick(); setField('#f-conta', t.dataset.c); break;
@@ -2210,7 +2406,9 @@ function showSugs(v) {
   box.innerHTML = out.map(function (n, i) { return '<button type="button" data-a="sug" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('');
 }
 document.addEventListener('change', function (e) {
-  var t = e.target; if (!sheet || !$('#f')) return;
+  var t = e.target;
+  if (t.id === 'pf-foto') { pickFoto(t.files && t.files[0]); return; }
+  if (!sheet || !$('#f')) return;
   if (t.name === 'tipo') {
     var tipo = t.value; $('#f-st').hidden = tipo === 'Receita';
     var c = catList(tipo); $('#f-cat').innerHTML = opts(c, c[0]); $('#f-sub').innerHTML = opts(subList(c[0]), subList(c[0])[0]); var cc = $('#f-cats'); if (cc) cc.innerHTML = catChips(tipo, c[0]); syncChips();
@@ -2285,6 +2483,7 @@ function onMItems(snap) {
   if (S.tab === 'mercado' && !sheet) render();
 }
 function mWrite(id, data, isNew) {
+  if (isNew && !data.addPor) data = Object.assign({}, data, { addPor: ME });
   var ref = db.collection(MCOLL).doc(id);
   var pr = isNew ? ref.set(data) : ref.update(data);
   return Promise.resolve(pr).then(function () { return syncDesc(id); });
@@ -2296,7 +2495,7 @@ function syncDesc(id) {
   var ref = db.collection(COLL).doc(lid);
   if (!want) return cur ? ref.delete() : Promise.resolve();
   var gato = setorOf(x) === 'Ração dos gatos', qtd = x.qtd == null ? 1 : x.qtd;
-  var doc = { data: x.data || (x.lista + '-05'), desc: x.nome + (x.marca ? ' · ' + x.marca : ''), tipo: 'Despesa', cat: gato ? 'Moradia🏠' : 'Alimentação💰', sub: gato ? 'Ração Gatos' : 'Supermercado / Feira', conta: 'Conta', status: 'Pago', despesa: Math.round(qtd * x.preco * 100) / 100, ord: cur ? (cur.ord || 0) : nextOrd() + 1, updatedAt: nowIso() };
+  var doc = { data: x.data || (x.lista + '-05'), desc: x.nome + (x.marca ? ' · ' + x.marca : ''), tipo: 'Despesa', dono: String(x.addPor || GAB).toLowerCase(), cat: gato ? 'Moradia🏠' : 'Alimentação💰', sub: gato ? 'Ração Gatos' : 'Supermercado / Feira', conta: 'Conta', status: 'Pago', despesa: Math.round(qtd * x.preco * 100) / 100, ord: cur ? (cur.ord || 0) : nextOrd() + 1, updatedAt: nowIso() };
   return cur ? ref.update(doc) : ref.set(doc);
 }
 function mNewId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -2434,7 +2633,7 @@ function mRowHtml(x) {
     if (last) { var mn2 = minPoint(pts2); if (mn2.id !== last.id) line += ' · menor ' + money(mn2.preco) + famSfx(last.fam); }
   }
   return '<div class="row mrow' + (bought ? ' done' : ' swipable') + '"' + (bought ? '' : ' data-swipe="Comprado"') + '>' + lead + '<span class="ct t' + (1 + (x.nome.length % 5)) + '" aria-hidden="true">' + (SETORES.filter(function (z) { return z.k === setorOf(x); })[0] || { e: '📦' }).e + '</span>' +
-    '<button class="rbody" data-a="medit" data-id="' + x.id + '"><span class="rmain"><b>' + esc(x.nome) + '</b><small>' + line + '</small></span><span class="rside">' + side + (x.desconta ? '<span class="tag good">Desconta</span>' : '') + '</span></button>' +
+    '<button class="rbody" data-a="medit" data-id="' + x.id + '"><span class="rmain"><b>' + esc(x.nome) + '</b><small>' + line + '<span class="mby">' + avatar(String(x.addPor || GAB).toLowerCase(), 13) + pShort(String(x.addPor || GAB).toLowerCase()) + '</span></small></span><span class="rside">' + side + (x.desconta ? '<span class="tag good">Desconta</span>' : '') + '</span></button>' +
     '<button class="rtrash" data-a="mrm" data-id="' + x.id + '" aria-label="Excluir ' + esc(x.nome) + '">' + ico('trash') + '</button></div>';
 }
 function viewLista() {
@@ -2878,9 +3077,9 @@ document.addEventListener('click', function (e) {
 /* ---------- planilha Google como banco ---------- */
 var SHEET_ID = '1NOAat6Wx8w3ppYw-2aCbPV7pwUtuRq_7BkgyaffxP0Q', GS_NAME = 'Google Sheets';
 var SCHEMA = {
-  lancamentos: { tab: 'Lancamentos', sid: 0, cols: ['id', 'data', 'desc', 'tipo', 'cat', 'sub', 'conta', 'status', 'antecipadoDe', 'receita', 'despesa', 'ord', 'updatedAt'], num: { receita: 1, despesa: 1, ord: 1 }, last: 'M' },
+  lancamentos: { tab: 'Lancamentos', sid: 0, cols: ['id', 'data', 'desc', 'tipo', 'cat', 'sub', 'conta', 'status', 'antecipadoDe', 'receita', 'despesa', 'ord', 'updatedAt', 'dono'], num: { receita: 1, despesa: 1, ord: 1 }, last: 'N' },
   config: { tab: 'Config', sid: 2, cols: ['id', 'json'], last: 'B' },
-  compras: { tab: 'Compras', sid: 1, cols: ['id', 'lista', 'nome', 'setor', 'marca', 'mercado', 'data', 'qtd', 'preco', 'comprado', 'ord', 'updatedAt', 'desconta', 'unidade'], num: { qtd: 1, preco: 1, ord: 1 }, bool: { comprado: 1, desconta: 1 }, last: 'N' }
+  compras: { tab: 'Compras', sid: 1, cols: ['id', 'lista', 'nome', 'setor', 'marca', 'mercado', 'data', 'qtd', 'preco', 'comprado', 'ord', 'updatedAt', 'desconta', 'unidade', 'addPor'], num: { qtd: 1, preco: 1, ord: 1 }, bool: { comprado: 1, desconta: 1 }, last: 'O' }
 };
 function parseNum(v) {
   if (typeof v === 'number') return v;
@@ -3064,6 +3263,8 @@ async function startApp() {
     var legacyDb = results[0], user = results[1], mcp = results[2];
     if (!legacyDb || (user && user.isOwner && !user.isOwner())) { locked = true; loading = false; render(); return; }
     legacy = legacyDb;
+    if (user && user.email) ME = String(user.email).toLowerCase();
+    var vw = lsGet('view', ''); S.view = (vw === 'casal' || PEOPLE.some(function (p) { return p.email === vw; })) ? vw : ME;
     if (lsGet('src', 'sheet') === 'db' || !mcp) {
       if (!mcp && lsGet('src', 'sheet') !== 'db') toast('Planilha indisponível aqui. Abrindo o banco antigo.');
       db = legacyDb;
