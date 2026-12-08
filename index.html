@@ -1123,7 +1123,7 @@ function avatarView(v, sz) { return v === 'casal' ? '<span class="avduo" style="
 function viewName(v) { return v === 'casal' ? 'Casal' : pShort(v); }
 function viewOwn(l) { return S.view === 'casal' || ownerOf(l) === S.view; }
 function roToast(l) { if (S.view === 'casal') { toast('A visão do casal é só para consultar. Abra o seu perfil para alterar.'); return; } var o = ownerOf(l); toast('Lançamento ' + person(o).art + ' ' + pShort(o) + '. Só ' + (o === MAR ? 'ela' : 'ele') + ' pode alterar.'); }
-function salaryOf(e, m) { var t = 0; RAW.forEach(function (l) { if (ownerOf(l) === e && l.tipo === 'Receita' && ym(l.data) === m && /sal[aá]rio/i.test((l.sub || '') + ' ' + (l.desc || ''))) t += l.receita || 0; }); return Math.round(t * 100) / 100; }
+function salaryOf(e, m) { var t = 0; RAW.forEach(function (l) { if (ownerOf(l) === e && l.tipo === 'Receita' && ym(l.ef || l.data) === m && /sal[aá]rio/i.test((l.sub || '') + ' ' + (l.desc || ''))) t += l.receita || 0; }); return Math.round(t * 100) / 100; }
 function baseFor(e) { var pl = PLANS[e]; return pl && pl.base > 0 ? pl.base : e === GAB ? PLAN_BASE : salaryOf(e, S.month); }
 function planForView() {
   if (S.view !== 'casal') { var pl = PLANS[S.view] || { pct: {}, base: null }; return S.view === GAB ? pl : { pct: pl.pct, base: pl.base > 0 ? pl.base : baseFor(S.view) }; }
@@ -1135,7 +1135,17 @@ function planForView() {
   return { pct: pct, base: tot, ro: true };
 }
 function planRO() { return S.view !== ME; }
+/* quem recebe no fim do mês paga as contas do mês seguinte: salário a partir do dia indicado conta no mês seguinte */
+var SHIFT_FROM = { 'lastelabarros@gmail.com': 25 };
+function setEf(l) {
+  var lim = SHIFT_FROM[ownerOf(l)];
+  if (lim && l.tipo === 'Receita' && /sal[aá]rio/i.test(l.sub || '') && l.data && +l.data.slice(8) >= lim) {
+    var y = +l.data.slice(0, 4), m = +l.data.slice(5, 7) + 1; if (m > 12) { m = 1; y++; }
+    l.ef = y + '-' + (m < 10 ? '0' : '') + m + '-01';
+  } else if (l.ef) delete l.ef;
+}
 function applyView() {
+  RAW.forEach(setEf);
   var base = RAW.filter(viewOwn);
   items = base.concat(withCarry(base));
   byId = {}; lastByDesc = {};
@@ -1151,7 +1161,7 @@ function applyView() {
 }
 function withCarry(list) {
   var by = {}, last = CARRY_FROM;
-  list.forEach(function (l) { var m = ym(l.data); if (m < CARRY_FROM) return; var b = by[m] = by[m] || { rec: 0, des: 0 }; b.rec += l.receita || 0; b.des += l.despesa || 0; if (m > last) last = m; });
+  list.forEach(function (l) { var m = ym(l.ef || l.data); if (m < CARRY_FROM) return; var b = by[m] = by[m] || { rec: 0, des: 0 }; b.rec += l.receita || 0; b.des += l.despesa || 0; if (m > last) last = m; });
   var out = [], carry = 0;
   for (var m = CARRY_FROM; m <= last; m = addMonths(m, 1)) {
     var b = by[m] || { rec: 0, des: 0 };
@@ -1341,7 +1351,7 @@ function rowHtml(l, opt) {
   var mine = l.virtual || canEdit(l);
   if (!mine && pend) lead = '<span class="chk ro" aria-hidden="true"></span>';
   return '<div class="row' + (pend && mine ? ' swipable' : '') + (mine ? '' : ' ro') + '"' + (pend && mine ? ' data-swipe="Pago"' : '') + '>' + lead + catTile(l) +
-    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + (S.view === 'casal' && !l.virtual ? '<span class="ownr">' + avatar(ownerOf(l), 15) + pShort(ownerOf(l)) + '</span>' : '') + '</small></span>' +
+    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (l.ef ? 'conta para ' + MESL[+l.ef.slice(5, 7) - 1] + ' · ' : '') + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + (S.view === 'casal' && !l.virtual ? '<span class="ownr">' + avatar(ownerOf(l), 15) + pShort(ownerOf(l)) + '</span>' : '') + '</small></span>' +
     '<span class="rside"><span class="amt num' + (rec ? ' in' : '') + '">' + (rec ? '+ ' : '') + money(val(l)) + '</span>' + side + '</span></button></div>';
 }
 function emptyHtml(title, text, btn) {
@@ -1522,7 +1532,7 @@ function animateOut(btn, fn) {
 var DONUT_COL = ['#4b3fbf', '#7b6cf6', '#f2b23a', '#ffb36b', '#5b8fd1', '#c9c3b0'];
 function sparkSvg(mi, month) {
   var y = +month.slice(0, 4), m = +month.slice(5), nd = new Date(y, m, 0).getDate(), by = new Array(nd + 1).fill(0);
-  mi.forEach(function (l) { var d = +l.data.slice(8); if (d >= 1 && d <= nd) by[d] += (l.receita || 0) - (l.despesa || 0); });
+  mi.forEach(function (l) { var d = +(l.ef || l.data).slice(8); if (d >= 1 && d <= nd) by[d] += (l.receita || 0) - (l.despesa || 0); });
   var acc = 0, pts = [];
   for (var d = 1; d <= nd; d++) { acc += by[d]; pts.push(acc); }
   var mn = Math.min.apply(null, pts.concat(0)), mx = Math.max.apply(null, pts.concat(0.01)), W = 400, H = 90, pad = 8;
@@ -1533,7 +1543,7 @@ function sparkSvg(mi, month) {
 }
 function nextPay() {
   /* próximo dia 5/20 cujo salário ainda não entrou (salário lançado com data até hoje conta como recebido) */
-  var m = ym(T), got = function (mm, c) { return items.some(function (l) { return !l.virtual && isSalary(l) && l.receita > 0 && ym(l.data) === mm && cycleOf(l) === c && l.data <= T; }); };
+  var m = ym(T), got = function (mm, c) { return items.some(function (l) { return !l.virtual && isSalary(l) && l.receita > 0 && ym(l.ef || l.data) === mm && cycleOf(l) === c && l.data <= T; }); };
   for (var i = 0; i < 6; i++) {
     var mm = addMonths(m, Math.floor(i / 2)), c = i % 2 ? 20 : 5, tgt = mm + '-' + (c === 5 ? '05' : '20');
     if (tgt < T || got(mm, c)) continue;
@@ -1602,7 +1612,7 @@ function homeDonut(rec, pago, pend, saldo) {
     '<ul class="hd-leg"><li><i style="background:#fff"></i><span>Entrou</span><b class="num">' + money(rec) + '</b></li>' + parts.map(function (x) { return '<li><i style="background:' + x.c + '"></i><span>' + x.n + '</span><b class="num">' + money(x.v) + '</b></li>'; }).join('') + '</ul>';
 }
 function personMonth(e) {
-  var r = 0, d = 0; RAW.forEach(function (l) { if (ownerOf(l) !== e || ym(l.data) !== S.month) return; r += l.receita || 0; d += l.despesa || 0; });
+  var r = 0, d = 0; RAW.forEach(function (l) { if (ownerOf(l) !== e || ym(l.ef || l.data) !== S.month) return; r += l.receita || 0; d += l.despesa || 0; });
   var b = baseFor(e), pl = PLANS[e] || { pct: {} }, g = 0;
   ['reserva', 'poupanca'].forEach(function (id) { var bb = planB(id); if (bb) g += pl.pct[id] != null ? pl.pct[id] : bb.pct; });
   return { rec: Math.round(r * 100) / 100, des: Math.round(d * 100) / 100, guarda: Math.round(b * g) / 100 };
@@ -1617,7 +1627,7 @@ function viewInicio() {
   if (!items.length) {
     return emptyHtml('Nenhum lançamento ainda', 'Toque no botão + para registrar o primeiro valor do mês.');
   }
-  var mAll = items.filter(function (l) { return ym(l.data) === S.month; });
+  var mAll = items.filter(function (l) { return ym(l.ef || l.data) === S.month; });
   var rec = sum(mAll, function (l) { return l.receita; }), des = sum(mAll, function (l) { return l.despesa; });
   var saldo = Math.round((rec - des) * 100) / 100;
   var pend = mAll.filter(isPend), pendV = sum(pend, function (l) { return l.despesa; });
@@ -1734,7 +1744,7 @@ function groupByDate(list) {
 }
 function groupByMonth(list) {
   var ms = {};
-  list.slice().sort(function (a, b) { return cmpDate(b, a); }).forEach(function (l) { var m = ym(l.data); (ms[m] = ms[m] || []).push(l); });
+  list.slice().sort(function (a, b) { return cmpDate(b, a); }).forEach(function (l) { var m = ym(l.ef || l.data); (ms[m] = ms[m] || []).push(l); });
   return Object.keys(ms).sort().reverse().map(function (m) { var p = m.split('-').map(Number); return { k: cap(MESL[p[1] - 1]) + ' ' + p[0], items: ms[m] }; });
 }
 function viewContas() {
@@ -1743,10 +1753,10 @@ function viewContas() {
     if (l.tipo !== 'Despesa' || !dayOk(l)) return false;
     return st === 'abertas' ? isPend(l) : st === 'pagas' ? !isPend(l) : true;
   });
-  var base = pool.filter(function (l) { return allM || ym(l.data) === S.month; });
+  var base = pool.filter(function (l) { return allM || ym(l.ef || l.data) === S.month; });
   var older = (allM || st === 'pagas') ? [] : pool.filter(function (l) { return isPend(l) && l.data < S.month + '-01'; });
-  var nPaid = items.filter(function (l) { return l.tipo === 'Despesa' && !isPend(l) && dayOk(l) && (allM || ym(l.data) === S.month); }).length;
-  var nOpen = items.filter(function (l) { return isPend(l) && dayOk(l) && (allM || ym(l.data) === S.month); }).length;
+  var nPaid = items.filter(function (l) { return l.tipo === 'Despesa' && !isPend(l) && dayOk(l) && (allM || ym(l.ef || l.data) === S.month); }).length;
+  var nOpen = items.filter(function (l) { return isPend(l) && dayOk(l) && (allM || ym(l.ef || l.data) === S.month); }).length;
   var html = '<div class="seg2" role="group" aria-label="Período das contas"><button data-a="cscope" data-s="mes" aria-pressed="' + !allM + '">Do mês</button><button data-a="cscope" data-s="todos" aria-pressed="' + allM + '">Todos os meses</button></div>' + dayChips();
   html += '<div class="seg2 s3" role="group" aria-label="Situação das contas"><button data-a="cstat" data-s="abertas" aria-pressed="' + (st === 'abertas') + '">Em aberto ' + nOpen + '</button><button data-a="cstat" data-s="pagas" aria-pressed="' + (st === 'pagas') + '">Pagas ' + nPaid + '</button><button data-a="cstat" data-s="todas" aria-pressed="' + (st === 'todas') + '">Todas</button></div>';
   if (older.length) {
@@ -1769,7 +1779,7 @@ function viewContas() {
 function filteredLanc() {
   var q = S.q.trim().toLowerCase();
   return items.filter(function (l) {
-    if (ym(l.data) !== S.month || !dayOk(l)) return false;
+    if (ym(l.ef || l.data) !== S.month || !dayOk(l)) return false;
     if (S.filter === 'despesas' && l.tipo !== 'Despesa') return false;
     if (S.filter === 'receitas' && l.tipo !== 'Receita') return false;
     if (S.filter === 'pendentes' && !isPend(l)) return false;
@@ -1806,7 +1816,7 @@ function barPath(x, y, w, h, r) {
   r = Math.min(r, h, w / 2);
   return 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h) + 'Z';
 }
-function monthTotals(m) { var li = items.filter(function (l) { return ym(l.data) === m && dayOk(l); }); return { m: m, rec: sum(li, function (l) { return l.receita; }), des: sum(li, function (l) { return l.despesa; }) }; }
+function monthTotals(m) { var li = items.filter(function (l) { return ym(l.ef || l.data) === m && dayOk(l); }); return { m: m, rec: sum(li, function (l) { return l.receita; }), des: sum(li, function (l) { return l.despesa; }) }; }
 function monthLabel(m) { var p = m.split('-').map(Number); return cap(MESL[p[1] - 1]) + ' de ' + p[0]; }
 function chartHtml() {
   var p = S.month.split('-').map(Number), months = [], i;
@@ -1838,7 +1848,7 @@ function chartHtml() {
 }
 function periodItems(mm, period) {
   var y = mm.slice(0, 4);
-  return items.filter(function (l) { return dayOk(l) && (period === 'ano' ? l.data.slice(0, 4) === y : ym(l.data) === mm); });
+  return items.filter(function (l) { return dayOk(l) && (period === 'ano' ? (l.ef || l.data).slice(0, 4) === y : ym(l.ef || l.data) === mm); });
 }
 function delta(cur, prev, label, upIsBad) {
   if (!prev) return '<small class="flat">' + label + ': ' + money(prev) + '</small>';
@@ -1860,7 +1870,7 @@ function varAvg() {
   var cur = ym(T), tot = 0, n = 0;
   for (var i = 6; i >= 1; i--) {
     var m = addMonths(cur, -i), s = 0, has = false;
-    items.forEach(function (l) { if (ym(l.data) === m && l.tipo === 'Despesa' && VARP.some(function (p) { return (l.cat || '').indexOf(p) === 0; })) { s += l.despesa || 0; has = true; } });
+    items.forEach(function (l) { if (ym(l.ef || l.data) === m && l.tipo === 'Despesa' && VARP.some(function (p) { return (l.cat || '').indexOf(p) === 0; })) { s += l.despesa || 0; has = true; } });
     if (has) { tot += s; n++; }
   }
   return n ? Math.round(tot / n / 10) * 10 : 0;
@@ -1870,7 +1880,7 @@ function projData() {
   var y = S.pyear, va = S.pvar === 'com' ? varAvg() : 0, vv = S.day === 'todos' ? va : Math.round(va / 2);
   var rows = [], acc = 0;
   for (var i = 1; i <= 12; i++) {
-    var m = y + '-' + pad(i), li = items.filter(function (l) { return ym(l.data) === m && dayOk(l) && !l.virtual; });
+    var m = y + '-' + pad(i), li = items.filter(function (l) { return ym(l.ef || l.data) === m && dayOk(l) && !l.virtual; });
     var rec = sum(li, function (l) { return l.receita; }), prog = sum(li, function (l) { return l.despesa; });
     var debt = sum(li.filter(isDebt), function (l) { return l.despesa; }), des = Math.round((prog + vv) * 100) / 100, sob = Math.round((rec - des) * 100) / 100;
     acc = Math.round((acc + sob) * 100) / 100;
@@ -1918,7 +1928,7 @@ function mercadoBolso(m) {
     if (x.comprado) g += v; else est += v;
   });
   var acg = 0;
-  items.forEach(function (l) { if (l.tipo === 'Despesa' && ym(l.data) === m && /a[çc]ougue/i.test(l.sub || '')) acg += l.despesa || 0; });
+  items.forEach(function (l) { if (l.tipo === 'Despesa' && ym(l.ef || l.data) === m && /a[çc]ougue/i.test(l.sub || '')) acg += l.despesa || 0; });
   g = r2(g + acg); est = r2(est);
   return { gasto: g, acougue: r2(acg), est: est, ticket: TICKET, bolso: Math.max(0, r2(g - TICKET)), sobra: Math.max(0, r2(TICKET - g)), bolsoPrev: Math.max(0, r2(g + est - TICKET)) };
 }
@@ -1938,7 +1948,7 @@ function pf(n) { return String(n).replace('.', ','); }
 function planBase() { return PLAN.base > 0 ? PLAN.base : S.view === GAB ? PLAN_BASE : 0; }
 function moradiaFixa(m) {
   var by = {};
-  items.forEach(function (l) { if (l.tipo === 'Despesa' && (l.cat || '').indexOf('Moradia') === 0 && l.sub === 'Aluguel / Financiamento') { var k = ym(l.data); by[k] = (by[k] || 0) + (l.despesa || 0); } });
+  items.forEach(function (l) { if (l.tipo === 'Despesa' && (l.cat || '').indexOf('Moradia') === 0 && l.sub === 'Aluguel / Financiamento') { var k = ym(l.ef || l.data); by[k] = (by[k] || 0) + (l.despesa || 0); } });
   var ks = Object.keys(by).sort(), pick = null;
   if (by[m]) pick = m; else { ks.forEach(function (k) { if (k < m) pick = k; }); if (!pick && ks.length) pick = ks[0]; }
   return { v: pick ? Math.round(by[pick] * 100) / 100 : 0, m: pick };
@@ -2226,7 +2236,7 @@ function switchView(v, from) {
 }
 function monthHtml() {
   var y = sheet.year, has = {};
-  items.forEach(function (l) { has[ym(l.data)] = true; });
+  items.forEach(function (l) { has[ym(l.ef || l.data)] = true; });
   var grid = MES.map(function (n, i) {
     var m = y + '-' + pad(i + 1);
     return '<button class="mbtn' + (m === ym(T) ? ' now' : '') + '" data-a="pm" data-m="' + m + '" aria-pressed="' + (m === S.month) + '" aria-label="' + MESL[i] + ' de ' + y + '">' + n + (has[m] ? '<i class="has" aria-hidden="true"></i>' : '') + '</button>';
