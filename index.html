@@ -1019,6 +1019,62 @@ body.planro .sh .sub { visibility: hidden; }
 .cy-tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 700; }
 .cy-tot b { font: 800 20px var(--f-display); } .cy-tot.pos b { color: #2f8a54; } .cy-tot.neg b { color: var(--crit); }
 .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.chip .cnt { font-style: normal; font-size: 11px; font-weight: 800; background: #ffe2d6; color: #c4651b; border-radius: 999px; padding: 1px 6px; margin-left: 3px; }
+
+/* ===== ciclo ===== */
+.cy-hero { text-align: center; background: linear-gradient(160deg, #fff 0%, #fff4f7 100%); border-radius: 32px; padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 10px 30px -18px rgba(120, 60, 120, .35); }
+.cy-hero.tone-f { background: linear-gradient(160deg, #fff 0%, #e9faf6 100%); } .cy-hero.tone-w { background: linear-gradient(160deg, #fff 0%, #fff4e6 100%); }
+.cy-rw { position: relative; width: 220px; height: 220px; }
+.cy-ring { width: 220px; height: 220px; display: block; }
+.cy-arcs circle { animation: cyarc .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cyarc { from { stroke-dasharray: 0 999; } }
+.cy-now { animation: cypulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes cypulse { 50% { transform: scale(1.12); } }
+.cy-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cy-center b { font: 800 54px/1 var(--f-display); letter-spacing: -.03em; }
+.cy-center small { color: var(--muted); font-size: 12.5px; }
+.cy-hero h2 { font: 800 22px var(--f-display); letter-spacing: -.015em; margin: 6px 0 0; }
+.cy-hero p { color: var(--ink2); font-size: 14px; margin: 0 0 8px; max-width: 30ch; }
+.cy-main { width: 100%; background: linear-gradient(135deg, #ff7aa0, #f0587a) !important; box-shadow: 0 10px 24px -10px rgba(240, 88, 122, .6); }
+.tone-p .cy-main { background: linear-gradient(135deg, #a99bff, #7b6cf6) !important; box-shadow: 0 10px 24px -10px rgba(123, 108, 246, .6); }
+.cy-log { margin-top: 4px; }
+.cy-card { background: var(--surface); border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.cy-chance { gap: 8px; } .cy-ch-h { display: flex; justify-content: space-between; align-items: baseline; }
+.cy-ch-h span { color: var(--ink2); font-size: 14px; } .cy-ch-h b { font: 800 20px var(--f-display); }
+.lv-alta .cy-ch-h b { color: #0f8f80; } .lv-média .cy-ch-h b { color: #2bb3a3; } .lv-baixa .cy-ch-h b { color: #5b5870; } .lv-x .cy-ch-h b { color: #c4651b; }
+.cy-bar { height: 8px; border-radius: 99px; background: #eef7f5; overflow: hidden; } .cy-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9fe3d7, #0f8f80); animation: cygrow .8s ease-out both; }
+@keyframes cygrow { from { width: 0; } }
+.cy-q { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink2); } .cy-q b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 2px; }
+.cy-calh { display: flex; align-items: center; justify-content: space-between; } .cy-calh b { font: 700 16px var(--f-display); }
+.cy-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cy-dw { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; padding-bottom: 2px; }
+.cy-d { position: relative; aspect-ratio: 1; border: 0; border-radius: 50%; background: transparent; font: 600 14px var(--f-body, inherit); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .15s; padding: 0; }
+.cy-d:active { transform: scale(.9); }
+.cy-d.fut { color: var(--ink2); }
+.cy-d.per { background: #ff6f91; color: #fff; }
+.cy-d.pred { box-shadow: inset 0 0 0 2px #ff9db4; color: #e0466c; }
+.cy-d.f1 { background: #e3f7f3; color: #0f6f63; } .cy-d.f2 { background: #bfeee5; color: #0b5d53; font-weight: 800; }
+.cy-d.ov { box-shadow: inset 0 0 0 2px #0f8f80; }
+.cy-d.hoje span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cy-d em { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
+.mk { width: 4px; height: 4px; border-radius: 50%; display: block; } .mk-r { background: #e0466c; } .mk-s { background: #7b6cf6; } .per .mk { background: #fff; }
+.cy-leg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--ink2); }
+.cy-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.l-per { background: #ff6f91; } .l-pred { box-shadow: inset 0 0 0 2px #ff9db4; } .l-f2 { background: #bfeee5; } .l-ov { box-shadow: inset 0 0 0 2px #0f8f80; }
+.cy-next { display: flex; flex-direction: column; gap: 8px; }
+.cy-nx { display: flex; gap: 10px; } .cy-nx > span { flex: 1; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; }
+.cy-nd { background: #fff0f4; } .cy-nf { background: #ebf8f5; } .cy-nx b { font: 800 17px var(--f-display); } .cy-nx small { color: var(--ink2); font-size: 12px; }
+.cy-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cy-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cyc-chip { border: 0; border-radius: 999px; padding: 9px 14px; background: #f3f1f8; font: 600 14px inherit; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.cyc-chip:active { transform: scale(.95); } .cyc-chip[aria-pressed="true"] { background: #1c1b22; color: #fff; }
+.cy-setup { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border-radius: 30px; padding: 22px 20px; }
+.cy-hello { text-align: center; } .cy-hello h2 { font: 800 24px var(--f-display); margin: 10px 0 4px; } .cy-hello p { color: var(--ink2); margin: 0; font-size: 14px; }
+.cy-blob { display: block; width: 74px; height: 74px; margin: 0 auto; border-radius: 46% 54% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(135deg, #ff9db4, #a99bff); animation: cyblob 5s ease-in-out infinite; }
+@keyframes cyblob { 50% { border-radius: 58% 42% 46% 54% / 46% 56% 44% 54%; transform: rotate(8deg); } }
+.cy-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cy-disc { font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .cy-arcs circle, .cy-now, .cy-blob, .cy-bar i { animation: none; } }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1035,10 +1091,10 @@ body.planro .sh .sub { visibility: hidden; }
 
 <div class="tabs"><nav aria-label="Seções">
   <button class="tab" data-a="tab" data-t="inicio" aria-label="Início"><svg class="i" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg><span class="tl">Início</span></button>
-  <button class="tab" data-a="tab" data-t="contas" aria-label="Contas"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span class="tl">Contas</span><span class="badge" id="tb-contas" hidden></span></button>
-  <button class="tab" data-a="tab" data-t="lanc" aria-label="Lançamentos"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="tl">Lançamentos</span></button>
+  <button class="tab" data-a="tab" data-t="lanc" aria-label="Lançamentos"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="tl">Lançamentos</span><span class="badge" id="tb-contas" hidden></span></button>
   <button class="tab" data-a="tab" data-t="relatorio" aria-label="Plano"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></svg><span class="tl">Plano</span></button>
   <button class="tab" data-a="tab" data-t="mercado" aria-label="Mercado"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 4.5H6l2.1 9.6a1 1 0 0 0 1 .8h8.1a1 1 0 0 0 1-.76L19.8 8H6.8M9.5 19.5h.01M17 19.5h.01"/></svg><span class="tl">Mercado</span></button>
+  <button class="tab" data-a="tab" data-t="ciclo" id="tab-ciclo" aria-label="Meu ciclo" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5c3 3.6 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.9 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><span class="tl">Ciclo</span></button>
 </nav><button class="addb" data-a="add" aria-label="Novo lançamento ou item"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div id="sheet" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -1119,7 +1175,8 @@ var db = null, items = [], meta = { changes: 0, lastExportAt: null };
 var loading = true, locked = false, T = todayStr(), gsErr = '', needMig = false, migMsg = '', legacy = null;
 var S = { view: 'gabrielryota@gmail.com', tab: lsGet('tab', 'inicio'), month: ym(T), filter: 'todos', q: '', period: 'plano', cstat: 'abertas', chartM: null, openCat: null, day: lsGet('day', 'todos'), cscope: 'mes', pyear: 2027, pvar: lsGet('pvar', 'com') };
 if (['todos', '5', '20'].indexOf(S.day) < 0) S.day = 'todos';
-if (['inicio', 'contas', 'lanc', 'relatorio', 'mercado'].indexOf(S.tab) < 0) S.tab = 'inicio';
+if (S.tab === 'contas') { S.tab = 'lanc'; S.filter = 'pendentes'; }
+if (['inicio', 'lanc', 'relatorio', 'mercado', 'ciclo'].indexOf(S.tab) < 0) S.tab = 'inicio';
 var sheet = null, lastFocus = null, toastTimer = null, delTimer = null;
 var byId = {}, lastByDesc = {}, descNames = [];
 var CARRY_FROM = '2026-11';
@@ -1400,7 +1457,8 @@ var REDUCED = false;
 try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* */ }
 var lastKey = '', navDir = 0, lastCounts = {}, enterT = null, closeT = null, lastTitle = '';
 function tick(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) { /* */ } }
-function viewKey() { return [S.tab, S.month, S.msub, S.prod || '', S.cscope, S.period, S.pyear, S.cstat, locked, loading, needMig, gsErr, migMsg].join('|'); }
+function tabList() { return ME === MAR ? ['inicio', 'lanc', 'relatorio', 'mercado', 'ciclo'] : ['inicio', 'lanc', 'relatorio', 'mercado']; }
+function viewKey() { return [S.tab, S.cm || "", S.tab === "ciclo" ? JSON.stringify(CYC[ME] || 0).length : 0, S.filter, S.q ? 1 : 0, S.month, S.msub, S.prod || '', S.cscope, S.period, S.pyear, S.cstat, locked, loading, needMig, gsErr, migMsg].join('|'); }
 function keepFocus() {
   var a = document.activeElement;
   if (a && a.id && /^(m-add|p-q)$/.test(a.id) && $('#main').contains(a)) return { id: a.id, v: a.value, s: a.selectionStart, e: a.selectionEnd };
@@ -1497,7 +1555,7 @@ function animateOut(btn, fn) {
 })();
 /* deslizar para os lados troca de aba */
 (function () {
-  var TABS = ['inicio', 'contas', 'lanc', 'relatorio', 'mercado'];
+  /* abas calculadas na hora: a Maristela tem a aba Ciclo */
   var st = null, busy = false, swallow = 0, THRESH = 64;
   document.addEventListener('click', function (e) { if (performance.now() < swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('pointerdown', function (e) {
@@ -1516,7 +1574,7 @@ function animateOut(btn, fn) {
       else return;
     }
     st.dx = dx;
-    var idx = TABS.indexOf(S.tab), nxt = idx + (dx < 0 ? 1 : -1), edge = nxt < 0 || nxt >= TABS.length;
+    var idx = tabList().indexOf(S.tab), nxt = idx + (dx < 0 ? 1 : -1), edge = nxt < 0 || nxt >= tabList().length;
     var tx = dx * (edge ? 0.22 : 0.85);
     main.style.transform = 'translateX(' + tx + 'px)';
     main.style.opacity = String(1 - Math.min(0.5, Math.abs(tx) / 340));
@@ -1526,13 +1584,13 @@ function animateOut(btn, fn) {
     var s = st; st = null;
     if (!s.on) return;
     swallow = performance.now() + 320;
-    var main = $('#main'), dx = s.dx, dir = dx < 0 ? 1 : -1, idx = TABS.indexOf(S.tab), nxt = idx + dir;
+    var main = $('#main'), dx = s.dx, dir = dx < 0 ? 1 : -1, idx = tabList().indexOf(S.tab), nxt = idx + dir;
     var fast = Math.abs(dx) / Math.max(1, performance.now() - s.t) > 0.55 && Math.abs(dx) > 28;
-    var go = nxt >= 0 && nxt < TABS.length && (Math.abs(dx) >= THRESH || fast);
+    var go = nxt >= 0 && nxt < tabList().length && (Math.abs(dx) >= THRESH || fast);
     var reset = function () { main.style.transition = ''; main.style.transform = ''; main.style.opacity = ''; };
     var swap = function () {
       reset(); busy = false;
-      S.tab = TABS[nxt]; lsSet('tab', S.tab); navDir = dir; window.scrollTo(0, 0); render();
+      S.tab = tabList()[nxt]; lsSet('tab', S.tab); navDir = dir; window.scrollTo(0, 0); render();
     };
     if (go) {
       tick(10);
@@ -1702,7 +1760,7 @@ function viewInicio() {
   if (antMode()) html += cicloCard(mAll);
   /* atalhos */
   var qa = function (a, t, ic, lab) { return '<button class="qa" data-a="' + a + '"' + (t ? ' data-t="' + t + '"' : '') + '><span class="qi"><svg class="i" viewBox="0 0 24 24"><path d="' + ic + '"/></svg></span><span>' + lab + '</span></button>'; };
-  html += '<div class="qas">' + qa('add', '', 'M12 5v14M5 12h14', 'Lançar') + qa('tab', 'contas', 'M4 6h16v13H4zM4 10h16M9 15l2 2 4-4', 'Contas') + qa('tab', 'mercado', 'M3.5 4.5H6l2.1 9.6a1 1 0 0 0 1 .8h8.1a1 1 0 0 0 1-.76L19.8 8H6.8M9.5 19.5h.01M17 19.5h.01', 'Mercado') + qa('tab', 'relatorio', 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z', 'Plano') + '</div>';
+  html += '<div class="qas">' + qa('add', '', 'M12 5v14M5 12h14', 'Lançar') + qa('tab', 'contas', 'M4 6h16v13H4zM4 10h16M9 15l2 2 4-4', 'A pagar') + qa('tab', 'mercado', 'M3.5 4.5H6l2.1 9.6a1 1 0 0 0 1 .8h8.1a1 1 0 0 0 1-.76L19.8 8H6.8M9.5 19.5h.01M17 19.5h.01', 'Mercado') + qa('tab', 'relatorio', 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z', 'Plano') + '</div>';
   /* resumo escuro */
   var pPago = des > 0 ? Math.round(pagoV / des * 100) : 100;
   html += '<button class="hsum" data-a="tab" data-t="lanc"><div class="hs-h"><span>Resumo de ' + MESL[p[1] - 1] + '</span><span class="hs-go">' + ico('chev') + '</span></div>' +
@@ -1842,7 +1900,7 @@ function viewContas() {
 function filteredLanc() {
   var q = S.q.trim().toLowerCase();
   return items.filter(function (l) {
-    if (ym(l.ef || l.data) !== S.month || !dayOk(l)) return false;
+    if ((S.cscope !== 'todos' && ym(l.ef || l.data) !== S.month) || !dayOk(l)) return false;
     if (S.filter === 'despesas' && l.tipo !== 'Despesa') return false;
     if (S.filter === 'receitas' && l.tipo !== 'Receita') return false;
     if (S.filter === 'pendentes' && !isPend(l)) return false;
@@ -1852,8 +1910,18 @@ function filteredLanc() {
   });
 }
 function lancListHtml() {
-  var list = filteredLanc();
-  if (!list.length) return emptyHtml('Nada por aqui', S.q || S.filter !== 'todos' ? 'Nenhum lançamento combina com o filtro.' : 'Este mês ainda não tem lançamentos.');
+  var list = filteredLanc(), allM = S.cscope === 'todos';
+  if (!list.length) return emptyHtml(S.filter === 'pendentes' && !S.q ? 'Tudo pago' : 'Nada por aqui', S.q || S.filter !== 'todos' ? (S.filter === 'pendentes' && !S.q ? 'Nenhuma conta em aberto ' + (allM ? 'em nenhum mês.' : 'neste mês.') : 'Nenhum lançamento combina com o filtro.') : 'Este mês ainda não tem lançamentos.');
+  if (allM || S.filter === 'pendentes') {
+    var gs = allM ? (S.filter === 'pendentes' ? groupPending(list) : groupByMonth(list)) : groupByDate(list);
+    var tot = sum(list, function (l) { return l.despesa; });
+    var h2 = '<p class="sumline"><span>' + (S.filter === 'pendentes' ? 'A pagar' : 'Despesas') + ' <b>' + money(tot) + '</b></span>' + (S.filter !== 'pendentes' ? '<span>Receitas <b>' + money(sum(list, function (l) { return l.receita; })) + '</b></span>' : '') + '<span>' + list.length + ' itens</span></p>';
+    gs.forEach(function (g) {
+      h2 += '<div class="group"><div class="gh' + (g.crit ? ' crit' : '') + '"><b>' + g.k + '</b><span>' + money(sum(g.items, function (l) { return l.despesa; })) + '</span></div><div class="list">' +
+        g.items.map(function (l) { return rowHtml(l, { due: allM && S.filter === 'pendentes' }); }).join('') + '</div></div>';
+    });
+    return h2;
+  }
   var rec = sum(list, function (l) { return l.receita; }), des = sum(list, function (l) { return l.despesa; });
   var days = {};
   list.forEach(function (l) { (days[l.data] = days[l.data] || []).push(l); });
@@ -1867,8 +1935,13 @@ function lancListHtml() {
   return html;
 }
 function viewLanc() {
-  var f = [['todos', 'Todos'], ['despesas', 'Despesas'], ['receitas', 'Receitas'], ['pendentes', 'Pendentes'], ['pagos', 'Pagos']];
-  return dayChips() + '<div class="chips" role="group" aria-label="Filtro">' + f.map(function (x) { return '<button class="chip" data-a="filter" data-f="' + x[0] + '" aria-pressed="' + (S.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+  var f = [['todos', 'Todos'], ['despesas', 'Despesas'], ['receitas', 'Receitas'], ['pendentes', 'A pagar'], ['pagos', 'Pagos']];
+  var allM = S.cscope === 'todos';
+  var older = allM ? [] : items.filter(function (l) { return isPend(l) && dayOk(l) && ym(l.ef || l.data) < S.month; });
+  var nOpen = items.filter(function (l) { return isPend(l) && dayOk(l) && (allM || ym(l.ef || l.data) === S.month); }).length;
+  return '<div class="seg2" role="group" aria-label="Período"><button data-a="cscope" data-s="mes" aria-pressed="' + !allM + '">Do mês</button><button data-a="cscope" data-s="todos" aria-pressed="' + allM + '">Todos os meses</button></div>' +
+    (older.length ? '<button class="alert" data-a="goall">' + ico('alert') + '<span class="grow"><b>' + older.length + (older.length === 1 ? ' conta de mês anterior' : ' contas de meses anteriores') + '</b><span>' + money(sum(older, function (l) { return l.despesa; })) + ' ainda em aberto. Toque para ver.</span></span></button>' : '') +
+    dayChips() + '<div class="chips" role="group" aria-label="Filtro">' + f.map(function (x) { return '<button class="chip" data-a="filter" data-f="' + x[0] + '" aria-pressed="' + (S.filter === x[0]) + '">' + x[1] + (x[0] === 'pendentes' && nOpen ? ' <em class="cnt">' + nOpen + '</em>' : '') + '</button>'; }).join('') + '</div>' +
     '<label class="search">' + ico('search') + '<span class="sr">Buscar lançamentos</span><input id="q" type="search" placeholder="Buscar por descrição ou categoria" value="' + esc(S.q) + '" autocomplete="off"></label>' +
     '<div id="lancList" style="display:flex;flex-direction:column;gap:14px">' + lancListHtml() + '</div>';
 }
@@ -2024,6 +2097,7 @@ function onCfg(snap) {
     if (d.id === 'plano') PLANS[GAB] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
     else if (d.id.indexOf('plano:') === 0) PLANS[d.id.slice(6)] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
     else if (d.id.indexOf('perfil:') === 0) PROFILE[d.id.slice(7)] = o;
+    else if (d.id.indexOf('ciclo:') === 0) CYC[d.id.slice(6)] = { days: o.days || {}, set: o.set || {} };
   });
   PLAN = planForView();
   if (!sheet && !loading) render();
@@ -2170,9 +2244,198 @@ function debtsHtml() {
   return html;
 }
 
+/* ===================== CICLO (só no perfil da Maristela) ===================== */
+var CYC = {};
+var CY_SINT = [['colica', 'Cólica'], ['cabeca', 'Dor de cabeça'], ['inchaco', 'Inchaço'], ['seios', 'Seios sensíveis'], ['acne', 'Acne'], ['cansaco', 'Cansaço'], ['doce', 'Vontade de doce'], ['enjoo', 'Enjoo'], ['costas', 'Dor nas costas'], ['libido', 'Mais desejo']];
+var CY_HUM = [['feliz', '😊', 'Feliz'], ['calma', '😌', 'Calma'], ['sensivel', '🥺', 'Sensível'], ['triste', '😢', 'Triste'], ['irritada', '😤', 'Irritada'], ['ansiosa', '😰', 'Ansiosa']];
+var CY_FLUXO = [['', 'Sem'], ['leve', 'Leve'], ['medio', 'Médio'], ['intenso', 'Intenso']];
+var CY_MUCO = [['', 'Não observei'], ['seca', 'Seca'], ['pegajosa', 'Pegajosa'], ['cremosa', 'Cremosa'], ['clara', 'Clara de ovo']];
+var CY_REL = [['', 'Não'], ['prot', 'Com proteção'], ['semprot', 'Sem proteção']];
+/* chance de gravidez por relação conforme o dia em relação à ovulação (Wilcox et al., NEJM 1995) */
+var CY_WIL = { '-5': 10, '-4': 16, '-3': 14, '-2': 27, '-1': 31, '0': 33 };
+function cyData() { var c = CYC[ME] || {}; c.days = c.days || {}; c.set = c.set || {}; return c; }
+function addD(s, n) { var p = parts(s); return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10); }
+function cySave(c) { CYC[ME] = c; var json = JSON.stringify({ days: c.days, set: c.set }); var ref = db.collection('config').doc('ciclo:' + ME); enqueue(function () { return ref.set({ json: json }); }); }
+/* blocos de menstruação a partir dos dias marcados com fluxo */
+function cyPeriods(c) {
+  var ds = Object.keys(c.days).filter(function (d) { return c.days[d].f; }).sort(), out = [];
+  ds.forEach(function (d) { var last = out[out.length - 1]; if (last && dayDiff(last.e, d) <= 2) last.e = d; else out.push({ s: d, e: d }); });
+  return out;
+}
+function cyModel() {
+  var c = cyData(), per = cyPeriods(c), set = c.set;
+  var lens = [], plen = [];
+  for (var i = 1; i < per.length; i++) { var L = dayDiff(per[i - 1].s, per[i].s); if (L >= 18 && L <= 60) lens.push(L); }
+  per.forEach(function (p, i) { if (i < per.length - 1 || p.e < T) plen.push(dayDiff(p.s, p.e) + 1); });
+  var recent = lens.slice(-6);
+  var avg = recent.length ? Math.round(recent.reduce(function (a, b) { return a + b; }, 0) / recent.length) : (set.ciclo || 28);
+  var pAvg = plen.length ? Math.round(plen.slice(-6).reduce(function (a, b) { return a + b; }, 0) / Math.min(6, plen.length)) : (set.dura || 5);
+  var mn = recent.length >= 3 ? Math.min.apply(null, recent) : avg, mx = recent.length >= 3 ? Math.max.apply(null, recent) : avg;
+  var irregular = recent.length >= 3 && mx - mn >= 8;
+  var last = per.length ? per[per.length - 1] : null;
+  var m = { c: c, per: per, lens: lens, avg: avg, pAvg: pAvg, mn: mn, mx: mx, irregular: irregular, last: last, cycles: [] };
+  if (!last) return m;
+  /* ciclo atual e os 3 seguintes previstos */
+  var start = last.s;
+  for (var k = 0; k < 4; k++) {
+    var next = addD(start, avg), ov = addD(next, -14);
+    var fs = addD(ov, -5), fe = ov;
+    var ws = mx - mn >= 4 ? addD(start, mn - 18 - 1) : fs, we = mx - mn >= 4 ? addD(start, mx - 11 - 1) : addD(ov, 1);
+    m.cycles.push({ s: start, next: next, ov: ov, fs: fs, fe: fe, ws: ws < fs ? ws : fs, we: we > fe ? we : addD(fe, 1), pe: k === 0 ? last.e : addD(start, pAvg - 1), real: k === 0 });
+    start = next;
+  }
+  m.cur = m.cycles[0];
+  m.day = dayDiff(last.s, T) + 1;
+  m.late = T > m.cur.next ? dayDiff(m.cur.next, T) : 0;
+  m.inPeriod = T >= last.s && T <= last.e;
+  return m;
+}
+function cyDayInfo(m, d) {
+  var o = { period: false, pred: false, fert: 0, ov: false, chance: null };
+  if (m.per.some(function (p) { return d >= p.s && d <= p.e; })) o.period = true;
+  for (var i = 0; i < m.cycles.length; i++) {
+    var cy = m.cycles[i];
+    if (!cy.real && d >= cy.s && d <= cy.pe) o.pred = true;
+    if (d >= cy.ws && d <= cy.we) {
+      var off = dayDiff(cy.ov, d);
+      if (CY_WIL[off] != null) { o.fert = off >= -2 ? 2 : 1; o.chance = CY_WIL[off]; } else o.fert = 1;
+      if (off === 0) o.ov = true;
+    }
+  }
+  if (m.late && d > m.cur.next) { o.fert = 0; o.chance = null; o.pred = false; }
+  return o;
+}
+function cyRing(m) {
+  var L = Math.max(m.avg, m.day), R = 92, C = 2 * Math.PI * R, arcs = '';
+  var seg = function (a, b, col, w) { if (b < a) return; var s = (a - 1) / L * C, len = (b - a + 1) / L * C - 3; arcs += '<circle r="' + R + '" cx="110" cy="110" fill="none" stroke="' + col + '" stroke-width="' + (w || 14) + '" stroke-linecap="round" stroke-dasharray="' + Math.max(1, len).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-s).toFixed(1) + '"/>'; };
+  var cy = m.cur, d0 = m.last.s;
+  seg(1, dayDiff(d0, cy.pe) + 1, '#ff6f91');
+  seg(dayDiff(d0, cy.ws) + 1, dayDiff(d0, cy.we) + 1, '#9fe3d7');
+  seg(dayDiff(d0, cy.fs) + 1, dayDiff(d0, cy.fe) + 1, '#2bb3a3');
+  var ovd = dayDiff(d0, cy.ov) + 1, ang = function (n) { return ((n - .5) / L) * 2 * Math.PI - Math.PI / 2; };
+  var dot = function (n, r, f, s) { var a = ang(n); return '<circle cx="' + (110 + R * Math.cos(a)).toFixed(1) + '" cy="' + (110 + R * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + f + '"' + (s ? ' stroke="#fff" stroke-width="4"' : '') + '/>'; };
+  var today = Math.min(m.day, L);
+  return '<svg class="cy-ring" viewBox="0 0 220 220" aria-hidden="true"><circle r="' + R + '" cx="110" cy="110" fill="none" stroke="#f1eef8" stroke-width="14"/><g class="cy-arcs" transform="rotate(-90 110 110)">' + arcs + '</g>' +
+    dot(ovd, 5, '#0f8f80') + '<g class="cy-now">' + dot(today, 11, '#1c1b22', true) + '</g></svg>';
+}
+function cyStatus(m) {
+  var g = m.c.set.obj || 'evitar', info = cyDayInfo(m, T), t = '', s = '', tone = 'n';
+  if (m.late) { t = 'Atraso de ' + m.late + (m.late === 1 ? ' dia' : ' dias'); s = m.late >= 5 ? 'Se teve relação sem proteção, um teste de gravidez já pode dar resultado.' : 'Ciclos às vezes variam alguns dias. Marque quando a menstruação vier.'; tone = 'w'; }
+  else if (m.inPeriod) { t = 'Dia ' + m.day + ' da menstruação'; s = 'Previsão de terminar em ' + dm(m.cur.pe) + '.'; tone = 'p'; }
+  else if (info.ov) { t = 'Ovulação prevista hoje'; s = 'Dia de maior chance de gravidez no ciclo.'; tone = 'f'; }
+  else if (info.fert) { var od = dayDiff(T, m.cur.ov); t = 'Período fértil'; s = od > 0 ? 'Ovulação prevista em ' + od + (od === 1 ? ' dia' : ' dias') + ' (' + dm(m.cur.ov) + ').' : 'Fim da janela fértil.'; tone = 'f'; }
+  else { var nd = dayDiff(T, m.cur.next); t = 'Menstruação em ' + nd + (nd === 1 ? ' dia' : ' dias'); s = 'Prevista para ' + dm(m.cur.next) + (T < m.cur.ws ? ' · fértil a partir de ' + dm(m.cur.ws) : '') + '.'; }
+  var lvl = m.late ? null : info.fert === 2 ? 'Alta' : info.fert === 1 ? 'Média' : 'Baixa';
+  var sem;
+  if (m.late) sem = 'Com atraso, a previsão perde a referência. Até saber, considere que pode engravidar.';
+  else if (g === 'engravidar') sem = info.fert ? 'Bom dia para tentar: está na janela fértil.' : 'Fora da janela fértil. As melhores chances são de ' + dm(m.cur.fs) + ' a ' + dm(m.cur.ov) + '.';
+  else if (info.fert) sem = 'Não. Hoje está na janela fértil' + (info.chance ? ': cerca de ' + info.chance + '% de chance por relação em estudos com casais tentando engravidar' : '') + '. Use camisinha.';
+  else sem = 'Pelo calendário a chance é baixa, mas não é zero: a ovulação pode adiantar ou atrasar. Se não quer engravidar, use camisinha ou outro método.';
+  return { t: t, s: s, tone: tone, lvl: lvl, chance: info.chance, sem: sem, g: g };
+}
+function cyCal(m) {
+  var mm = S.cm || ym(T), p = mm.split('-').map(Number), first = new Date(p[0], p[1] - 1, 1).getDay(), nd = new Date(p[0], p[1], 0).getDate(), c = m.c;
+  var h = '<div class="cy-calh"><button class="ib" data-a="cym" data-d="-1" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b>' + cap(MESL[p[1] - 1]) + ' ' + p[0] + '</b><button class="ib" data-a="cym" data-d="1" aria-label="Próximo mês"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
+  h += '<div class="cy-grid">' + ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(function (x) { return '<span class="cy-dw">' + x + '</span>'; }).join('');
+  for (var i = 0; i < first; i++) h += '<span></span>';
+  for (var d = 1; d <= nd; d++) {
+    var ds = mm + '-' + pad(d), o = m.last ? cyDayInfo(m, ds) : {}, lg = c.days[ds] || {};
+    var cls = 'cy-d' + (o.period ? ' per' : o.pred ? ' pred' : '') + (!o.period && o.fert === 2 ? ' f2' : !o.period && o.fert === 1 ? ' f1' : '') + (o.ov ? ' ov' : '') + (ds === T ? ' hoje' : '') + (ds > T ? ' fut' : '');
+    var marks = (lg.r === 'semprot' || lg.r === 'prot' ? '<i class="mk mk-r"></i>' : '') + ((lg.s && lg.s.length) || lg.h ? '<i class="mk mk-s"></i>' : '');
+    h += '<button class="' + cls + '" data-a="cyday" data-d="' + ds + '" aria-label="' + d + ' de ' + MESL[p[1] - 1] + (o.period ? ', menstruação' : o.pred ? ', menstruação prevista' : o.fert ? ', fértil' : '') + '"><span>' + d + '</span>' + (marks ? '<em>' + marks + '</em>' : '') + '</button>';
+  }
+  h += '</div><div class="cy-leg"><span><i class="l-per"></i>Menstruação</span><span><i class="l-pred"></i>Prevista</span><span><i class="l-f2"></i>Fértil</span><span><i class="l-ov"></i>Ovulação</span></div>';
+  return h;
+}
+function cySetup() {
+  var c = cyData();
+  return '<section class="cy-setup"><div class="cy-hello"><span class="cy-blob" aria-hidden="true"></span><h2>Seu ciclo</h2><p>Responda três perguntas e o app passa a prever menstruação, período fértil e ovulação.</p></div>' +
+    '<label class="field"><span>Quando começou sua última menstruação?</span><input id="cy-ini" type="date" max="' + T + '" value="' + addD(T, -14) + '"></label>' +
+    '<div class="cy-two"><label class="field"><span>Quantos dias ela dura?</span><input id="cy-dur" type="number" inputmode="numeric" min="2" max="10" value="' + (c.set.dura || 5) + '"></label>' +
+    '<label class="field"><span>De quantos em quantos dias ela vem?</span><input id="cy-len" type="number" inputmode="numeric" min="20" max="45" value="' + (c.set.ciclo || 28) + '"></label></div>' +
+    '<div class="field"><span>Seu objetivo</span><div class="cy-chips" role="group">' + [['evitar', 'Evitar gravidez'], ['engravidar', 'Engravidar'], ['acompanhar', 'Só acompanhar']].map(function (x, i) { return '<button class="cyc-chip" data-a="cyobj" data-v="' + x[0] + '" aria-pressed="' + ((c.set.obj || 'evitar') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+    '<button class="btn primary" data-a="cystart" style="width:100%">Começar</button>' +
+    '<p class="note">Não sabe a data exata? Coloque a mais próxima. Dá para corrigir depois tocando no calendário.</p></section>';
+}
+function viewCiclo() {
+  var m = cyModel();
+  if (!m.last) return cySetup();
+  var st = cyStatus(m), c = m.c;
+  var html = '<section class="cy-hero tone-' + st.tone + '"><div class="cy-rw">' + cyRing(m) + '<div class="cy-center"><small>Dia do ciclo</small><b class="num">' + m.day + '</b><small>de ' + m.avg + '</small></div></div>' +
+    '<h2>' + esc(st.t) + '</h2><p>' + esc(st.s) + '</p>' +
+    '<button class="btn primary cy-main" data-a="' + (m.inPeriod ? 'cyend' : 'cybegin') + '">' + (m.inPeriod ? 'Menstruação terminou' : 'Menstruação começou') + '</button>' +
+    '<button class="link cy-log" data-a="cyday" data-d="' + T + '">Registrar como estou hoje</button></section>';
+  if (st.g !== 'acompanhar') {
+    html += '<section class="cy-card cy-chance lv-' + (st.lvl || 'x').toLowerCase() + '"><div class="cy-ch-h"><span>Chance de gravidez hoje</span><b>' + (st.lvl || 'Incerta') + '</b></div>' +
+      (st.chance ? '<div class="cy-bar"><i style="width:' + Math.round(st.chance / 33 * 100) + '%"></i></div>' : '') +
+      '<p class="cy-q"><b>' + (st.g === 'engravidar' ? 'Hoje é um bom dia para tentar?' : 'Hoje sem camisinha é seguro?') + '</b>' + esc(st.sem) + '</p></section>';
+  }
+  html += '<section class="cy-card">' + cyCal(m) + '</section>';
+  var nx = m.cycles.slice(m.late ? 1 : 0, (m.late ? 1 : 0) + 3);
+  html += '<section class="cy-card"><div class="sh"><h2>Próximas datas</h2></div><div class="cy-next">' + nx.map(function (cy, i) {
+    return '<div class="cy-nx"><span class="cy-nd"><b>' + dm(cy.next) + '</b><small>menstruação</small></span><span class="cy-nf"><b>' + dm(m.cycles[Math.min(i + (m.late ? 1 : 0) + 1, m.cycles.length - 1)].fs) + '</b><small>início fértil</small></span></div>';
+  }).join('') + '</div></section>';
+  var sint = {}; Object.keys(c.days).forEach(function (d) { (c.days[d].s || []).forEach(function (k) { sint[k] = (sint[k] || 0) + 1; }); });
+  var top = Object.keys(sint).sort(function (a, b) { return sint[b] - sint[a]; }).slice(0, 3).map(function (k) { var x = CY_SINT.filter(function (s) { return s[0] === k; })[0]; return x ? x[1] : k; });
+  html += '<section class="cy-stats"><div class="kpi"><span class="cap">Ciclo médio</span><b>' + m.avg + ' dias</b><small class="flat">' + (m.lens.length ? m.lens.length + (m.lens.length === 1 ? ' ciclo registrado' : ' ciclos registrados') : 'valor que você informou') + '</small></div>' +
+    '<div class="kpi"><span class="cap">Menstruação</span><b>' + m.pAvg + ' dias</b><small class="flat">duração média</small></div>' +
+    '<div class="kpi"><span class="cap">Regularidade</span><b>' + (m.lens.length < 3 ? '—' : m.irregular ? 'Irregular' : 'Regular') + '</b><small class="flat">' + (m.lens.length < 3 ? 'precisa de 3 ciclos' : 'de ' + m.mn + ' a ' + m.mx + ' dias') + '</small></div></section>';
+  if (top.length) html += '<p class="note">O que você mais registra: ' + esc(top.join(', ')) + '.</p>';
+  if (m.irregular) html += '<p class="note">Seus ciclos variam bastante (' + m.mn + ' a ' + m.mx + ' dias). Por isso a janela fértil ficou mais larga. Variação grande e frequente vale conversar com a ginecologista.</p>';
+  html += '<section class="cy-card"><div class="sh"><h2>Objetivo</h2></div><div class="cy-chips" role="group">' + [['evitar', 'Evitar gravidez'], ['engravidar', 'Engravidar'], ['acompanhar', 'Só acompanhar']].map(function (x) { return '<button class="cyc-chip" data-a="cyobj" data-v="' + x[0] + '" aria-pressed="' + ((c.set.obj || 'evitar') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
+  html += '<p class="note cy-disc">As previsões usam o calendário dos seus ciclos e estudos sobre a janela fértil (6 dias: os 5 antes da ovulação e o dia dela). Não é método anticoncepcional: pelo calendário, cerca de 1 em cada 4 mulheres engravida em um ano de uso comum. Camisinha também protege contra infecções.</p>';
+  return html;
+}
+function cyDayHtml(d) {
+  var c = cyData(), lg = c.days[d] || {}, p = parts(d);
+  var grp = function (title, key, opts, multi) {
+    return '<div class="field"><span>' + title + '</span><div class="cy-chips" role="group">' + opts.map(function (o) {
+      var on = multi ? (lg[key] || []).indexOf(o[0]) >= 0 : (lg[key] || '') === o[0];
+      return '<button class="cyc-chip" data-a="cyset" data-k="' + key + '" data-v="' + o[0] + '"' + (multi ? ' data-m="1"' : '') + ' aria-pressed="' + on + '">' + (o[2] ? o[1] + ' ' + o[2] : o[1]) + '</button>';
+    }).join('') + '</div></div>';
+  };
+  return '<div class="sheet-h"><h2>' + p[2] + ' de ' + MESL[p[1] - 1] + '</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div><div id="cyform" data-d="' + d + '">' +
+    grp('Menstruação', 'f', CY_FLUXO) + grp('Sintomas', 's', CY_SINT, true) + grp('Humor', 'h', CY_HUM) + grp('Relação', 'r', CY_REL) + grp('Secreção', 'm', CY_MUCO) +
+    '<label class="field"><span>Anotação</span><input id="cy-nota" maxlength="140" placeholder="Opcional" value="' + esc(lg.n || '') + '"></label>' +
+    '<button class="btn primary" data-a="cysave" style="width:100%">Salvar</button></div>';
+}
+function cyAction(a, t) {
+  var c = cyData();
+  if (a === 'cyobj') { c.set.obj = t.dataset.v; cySave(c); if (sheet) return true; render(); return true; }
+  if (a === 'cystart') {
+    var ini = $('#cy-ini').value, dur = Math.max(2, Math.min(10, +$('#cy-dur').value || 5)), len = Math.max(20, Math.min(45, +$('#cy-len').value || 28));
+    if (!ini || ini > T) { toast('Escolha a data da última menstruação.'); return true; }
+    c.set.dura = dur; c.set.ciclo = len; c.set.obj = c.set.obj || 'evitar';
+    for (var i = 0; i < dur; i++) { var dd = addD(ini, i); if (dd <= T) { c.days[dd] = c.days[dd] || {}; c.days[dd].f = c.days[dd].f || (i < 2 ? 'medio' : 'leve'); } }
+    cySave(c); render(); celebrate('Ciclo configurado', 'Agora é só marcar quando a menstruação vier.'); return true;
+  }
+  if (a === 'cybegin') { c.days[T] = c.days[T] || {}; c.days[T].f = c.days[T].f || 'medio'; cySave(c); render(); celebrate('Menstruação registrada', 'Previsões atualizadas.'); return true; }
+  if (a === 'cyend') {
+    var m = cyModel(); Object.keys(c.days).forEach(function (d) { if (d > T && c.days[d].f) delete c.days[d].f; });
+    if (m.last && m.last.e < T) { /* nada */ } cySave(c); toast('Fim da menstruação registrado.'); render(); return true;
+  }
+  if (a === 'cym') { var base = S.cm || ym(T); S.cm = addMonths(base, +t.dataset.d); render(); return true; }
+  if (a === 'cyday') { openSheet('cday', t.dataset.d); return true; }
+  if (a === 'cyset') {
+    var k = t.dataset.k, v = t.dataset.v, box = t.parentNode;
+    if (t.dataset.m) t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
+    else box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    return true;
+  }
+  if (a === 'cysave') {
+    var f = $('#cyform'), d = f.dataset.d, o = {};
+    f.querySelectorAll('[data-a="cyset"][aria-pressed="true"]').forEach(function (b) { var k = b.dataset.k; if (b.dataset.m) (o[k] = o[k] || []).push(b.dataset.v); else if (b.dataset.v) o[k] = b.dataset.v; });
+    var n = $('#cy-nota').value.trim(); if (n) o.n = n;
+    if (Object.keys(o).length) c.days[d] = o; else delete c.days[d];
+    cySave(c); closeSheet(); render(); toast('Dia ' + dm(d) + ' salvo.'); return true;
+  }
+  return false;
+}
+
 /* ---------- render ---------- */
 function titleText() {
-  if (S.tab === 'contas' && S.cscope === 'todos') return 'Contas a pagar';
+  if (S.tab === 'lanc' && S.cscope === 'todos') return 'Todos os meses';
+  if (S.tab === 'ciclo') return 'Meu ciclo';
   if (S.tab === 'mercado' && S.msub === 'precos') return 'Preços de mercado';
   var p = S.month.split('-').map(Number);
   if (S.tab === 'relatorio' && S.period === 'proj') return 'Projeção ' + S.pyear;
@@ -2184,7 +2447,8 @@ function renderChrome() {
   if (pv) { var key = S.view + '|' + JSON.stringify(PROFILE[GAB] || 0).length + '|' + JSON.stringify(PROFILE[MAR] || 0).length; if (pv.dataset.k !== key) { pv.dataset.k = key; pv.innerHTML = avatarView(S.view, 36); pv.setAttribute('aria-label', 'Perfil: ' + viewName(S.view) + '. Trocar de perfil'); } }
   document.body.classList.toggle('planro', planRO());
   document.body.classList.toggle('viewother', S.view !== ME && S.tab !== 'mercado');
-  var contas = (S.tab === 'contas' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos');
+  var tc = $('#tab-ciclo'); if (tc) tc.hidden = ME !== MAR;
+  var contas = S.tab === 'ciclo' || (S.tab === 'lanc' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos');
   $('#prev').hidden = contas; $('#next').hidden = contas;
   var proj = S.tab === 'relatorio' && S.period === 'proj';
   var tt = $('#ttl'); tt.disabled = contas || proj; tt.innerHTML = esc(titleText()) + (contas || proj ? '' : ico('chevd'));
@@ -2203,7 +2467,8 @@ function render() {
   if (needMig) { main.innerHTML = emptyHtml('Planilha vazia', migMsg || 'A planilha ainda não tem dados. Copie os lançamentos e as compras do banco antigo para ela. O banco antigo não é apagado.', migMsg && migMsg.indexOf('...') > 0 ? '' : '<button class="btn primary" data-a="migrate" style="width:100%">Migrar dados para a planilha</button>'); lastKey = ''; return; }
   if (loading) { main.innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; lastKey = ''; return; }
   if (S.tab === 'lanc' && document.activeElement && document.activeElement.id === 'q') { var l = $('#lancList'); if (l) { l.innerHTML = lancListHtml(); return; } }
-  var v = { inicio: viewInicio, contas: viewContas, lanc: viewLanc, relatorio: viewRel, mercado: viewMercado }[S.tab]();
+  if (S.tab === 'ciclo' && ME !== MAR) S.tab = 'inicio';
+  var v = { inicio: viewInicio, ciclo: viewCiclo, lanc: viewLanc, relatorio: viewRel, mercado: viewMercado }[S.tab]();
   var kf = keepFocus();
   main.innerHTML = v;
   restoreFocus(kf);
@@ -2280,6 +2545,7 @@ function openSheet(mode, id) {
   document.body.classList.add('lock');
   if (mode === 'perfis') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Perfis">' + perfisHtml() + '</div></div>';
   else if (mode === 'debts') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Quanto falta para quitar">' + debtsHtml() + '</div></div>';
+  else if (mode === 'cday') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Registrar o dia">' + cyDayHtml(id) + '</div></div>';
   else if (mode === 'month') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Escolher mês">' + monthHtml() + '</div></div>';
   else el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + (mode === 'edit' ? 'Editar lançamento' : 'Novo lançamento') + '">' + formHtml(d, mode) + '</div></div>';
   var f = mode === 'add' ? $('#f-valor') : null;
@@ -2503,7 +2769,7 @@ function submitForm() {
     return docs.reduce(function (p, x) { return p.then(function () { return writeDoc(x.id, x.doc, true); }); }, Promise.resolve()).then(function () { return bump(docs.length); });
   });
   celebrate('Cadastrado com sucesso', n === 1 ? f.desc + ' · ' + money(f.valor) : n + ' lançamentos, de ' + dueShort(docs[0].doc.data) + ' a ' + dueShort(docs[n - 1].doc.data));
-  var m = ym(f.data); if (m !== S.month && S.tab !== 'contas') S.month = m;
+  var m = ym(f.data); if (m !== S.month && !(S.tab === 'lanc' && S.cscope === 'todos')) S.month = m;
   closeSheet(); render();
 }
 function deleteCurrent(kind) {
@@ -2534,8 +2800,9 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a]'); if (!t) return;
   var a = t.dataset.a;
   if (a === 'scrim') { if (e.target === t) closeSheet(); return; }
+  if (/^cy/.test(a) && cyAction(a, t)) return;
   switch (a) {
-    case 'tab': { var TB = ['inicio', 'contas', 'lanc', 'relatorio', 'mercado'], dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
+    case 'tab': { if (t.dataset.t === 'contas') { S.filter = 'pendentes'; S.cscope = S.cscope || 'mes'; t = { dataset: { t: 'lanc' } }; } var TB = tabList(), dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
     case 'perfis': openSheet('perfis'); break;
     case 'pview': switchView(t.dataset.e, t.querySelector('.av,.avduo') || t); break;
     case 'pfsave': saveProfile(); break;
@@ -2550,19 +2817,19 @@ document.addEventListener('click', function (e) {
       S.month = addMonths(S.month, (a === 'prev' ? -1 : 1) * (S.tab === 'relatorio' && S.period === 'ano' ? 12 : 1)); S.chartM = null; S.openCat = null; render(); break;
     case 'pjump': navDir = 1; S.tab = 'lanc'; lsSet('tab', 'lanc'); S.month = t.dataset.m; S.filter = 'todos'; window.scrollTo(0, 0); render(); break;
     case 'pvar': S.pvar = t.dataset.v; lsSet('pvar', S.pvar); render(); break;
-    case 'pickmonth': if (!(S.tab === 'relatorio' && S.period === 'proj') && !((S.tab === 'contas' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos'))) openSheet('month'); break;
+    case 'pickmonth': if (!(S.tab === 'relatorio' && S.period === 'proj') && S.tab !== 'ciclo' && !((S.tab === 'lanc' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos'))) openSheet('month'); break;
     case 'pyear': sheet.year += +t.dataset.d; document.querySelector('#sheet .sheet').innerHTML = monthHtml(); break;
     case 'pm': navDir = t.dataset.m > S.month ? 1 : t.dataset.m < S.month ? -1 : 0; S.month = t.dataset.m; S.chartM = null; S.openCat = null; closeSheet(); window.scrollTo(0, 0); render(); break;
     case 'filter': S.filter = t.dataset.f; render(); break;
     case 'day': S.day = t.dataset.d; lsSet('day', S.day); render(); break;
-    case 'cscope': S.cscope = t.dataset.s; if (S.tab !== 'contas') { S.tab = 'contas'; lsSet('tab', 'contas'); } window.scrollTo(0, 0); render(); break;
-    case 'goall': S.cscope = 'todos'; S.tab = 'contas'; lsSet('tab', 'contas'); window.scrollTo(0, 0); render(); break;
+    case 'cscope': S.cscope = t.dataset.s; if (S.tab !== 'lanc') { S.tab = 'lanc'; lsSet('tab', 'lanc'); } window.scrollTo(0, 0); render(); break;
+    case 'goall': S.cscope = 'todos'; S.filter = 'pendentes'; S.tab = 'lanc'; lsSet('tab', 'lanc'); window.scrollTo(0, 0); render(); break;
     case 'period': S.period = t.dataset.p; S.chartM = null; render(); break;
     case 'pickm': S.chartM = t.dataset.m; render(); break;
     case 'cat': S.openCat = S.openCat === t.dataset.c ? null : t.dataset.c; render(); break;
     case 'pay': tick(); animateOut(t, function () { setStatus(t.dataset.id, 'Pago'); }); break;
     case 'edit': openSheet('edit', t.dataset.id); break;
-    case 'add': tick(); if (S.tab === 'mercado') { if (S.msub !== 'lista') { S.msub = 'lista'; render(); } openMitem(); } else openSheet('add'); break;
+    case 'add': tick(); if (S.tab === 'ciclo') { openSheet('cday', T); break; } if (S.tab === 'mercado') { if (S.msub !== 'lista') { S.msub = 'lista'; render(); } openMitem(); } else openSheet('add'); break;
     case 'close': closeSheet(); break;
     case 'del': case 'delfut': deleteCurrent(a); break;
     case 'antecipar': anteciparId(sheet && sheet.id); break;
