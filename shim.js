@@ -14,6 +14,10 @@
   /* ---------- estilo da camada ---------- */
   var st = document.createElement('style');
   st.textContent = [
+    '.cfp-bar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:9998;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:20px;background:#1c1b22;color:#fff;font-family:Manrope,system-ui,sans-serif;box-shadow:0 12px 32px rgba(40,30,90,.28);animation:cfpbar .45s cubic-bezier(.2,.9,.3,1.2)}',
+    '.cfp-bar span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cfp-bar b{font-size:14px}.cfp-bar small{font-size:12px;opacity:.72}',
+    '.cfp-bar button{flex-shrink:0;border:0;border-radius:14px;padding:10px 14px;background:#a99bff;color:#1c1b22;font:700 13px Manrope,system-ui,sans-serif;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfp-bar button:disabled{opacity:.6}',
+    '.cfp-bar.bye{transition:transform .35s,opacity .35s;transform:translateY(20px);opacity:0}@keyframes cfpbar{from{transform:translateY(24px) scale(.96);opacity:0}}',
     '.cfp-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 56px) 28px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center;color:#1c1b22;background:#f7f6fb;font-family:Manrope,system-ui,sans-serif;overflow:hidden;isolation:isolate;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .45s}',
     '.cfp-ov::before,.cfp-ov::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;filter:blur(50px);z-index:-1;animation:cfpdrift 16s ease-in-out infinite alternate}',
     '.cfp-ov::before{background:radial-gradient(circle,#d9d2ff,transparent 68%);left:-200px;top:-140px}',
@@ -87,7 +91,7 @@
     return loadGis().then(function () {
       return new Promise(function (res, rej) {
         tc = google.accounts.oauth2.initTokenClient({
-          client_id: CLIENT, scope: SCOPE, prompt: prompt,
+          client_id: CLIENT, scope: SCOPE, prompt: prompt, login_hint: ls.get('email') || undefined,
           callback: function (r) {
             if (r && r.access_token) { tok = r.access_token; tokExp = Date.now() + (r.expires_in || 3600) * 1000; ls.set('tok', JSON.stringify({ t: tok, exp: tokExp })); ls.set('signed', '1'); res(tok); }
             else rej(new Error((r && r.error) || 'Login cancelado.'));
@@ -102,7 +106,7 @@
   function needLogin(msg, firstTime) {
     if (inflight) return inflight;
     inflight = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + (firstTime ? 'Controle Financeiro' : greet()) + '</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'A sessão do Google expirou. Entre de novo para continuar.') + '</p></div><div class="cfp-bot"><button class="cfp-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7 9 5 12 5z"/></svg>Entrar com Google</button><small></small></div></div>');
+      var ov = el('<div class="cfp-ov">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + (firstTime ? 'Controle Financeiro' : greet()) + '</h2><p>' + (firstTime ? 'Entre com a conta Google dona da planilha para abrir seus dados.' : 'Um toque e você continua de onde parou.') + '</p></div><div class="cfp-bot"><button class="cfp-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7 9 5 12 5z"/></svg>Entrar com Google</button><small></small></div></div>');
       tickClock(ov);
       var b = ov.querySelector('button'), sm = ov.querySelector('small');
       if (msg) sm.textContent = msg;
@@ -114,8 +118,35 @@
     });
     return inflight;
   }
+  /* renova a sessão sozinho: o Google só dá 1 h por vez para apps sem servidor.
+     Faltando menos de 12 min, o próximo toque na tela renova sem pedir nada. */
+  var renewing = false, lastTry = 0;
+  document.addEventListener('click', function () {
+    if (!tok || renewing || !ls.get('signed')) return;
+    var left = tokExp - Date.now();
+    if (left > 12 * 60000 || Date.now() - lastTry < 3 * 60000) return;
+    renewing = true; lastTry = Date.now();
+    askToken('').catch(function () { /* tenta de novo no próximo toque */ }).then(function () { renewing = false; });
+  }, true);
+  var appUp = false;
+  function reconnectBar() {
+    if (inflight) return inflight;
+    inflight = new Promise(function (res) {
+      var nm = (ls.get('gname') || '').split(' ')[0];
+      var bar = el('<div class="cfp-bar" role="alert"><span><b>Sessão do Google pausada' + (nm ? ', ' + nm : '') + '</b><small>Seus dados estão salvos. Um toque e continua.</small></span><button type="button">Continuar</button></div>');
+      var b = bar.querySelector('button'), sm = bar.querySelector('small');
+      b.onclick = function () {
+        b.disabled = true;
+        askToken('').catch(function () { return askToken('select_account'); }).then(function (t) { bar.classList.add('bye'); setTimeout(function () { bar.remove(); }, 400); inflight = null; res(t); })
+          .catch(function (e) { b.disabled = false; sm.textContent = e.message; });
+      };
+      document.body.appendChild(bar);
+    });
+    return inflight;
+  }
   function getToken() {
     if (tok && tokExp > Date.now() + 30000) return Promise.resolve(tok);
+    if (appUp && ls.get('signed')) return reconnectBar();
     return needLogin('', !ls.get('signed'));
   }
 
@@ -235,6 +266,7 @@
     await showLock();
     await getToken();
     await whoAmI();
+    appUp = true;
   })();
   async function whoAmI() {
     if (ls.get('email')) return ls.get('email');

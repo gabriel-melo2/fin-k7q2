@@ -984,6 +984,16 @@ body.planro .stepper input, body.planro .stepper .pcti { pointer-events: none; b
 body.planro .sh .sub { visibility: hidden; }
 .ctbank.ctfull { padding: 0 !important; box-shadow: none; background: transparent !important; overflow: hidden; }
 .ctbank.ctfull img { border-radius: inherit; }
+
+/* botões do rodapé dos formulários: larguras fixas, nada estoura ao confirmar */
+.actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px; align-items: stretch; }
+.actions > .btn:only-child { grid-column: 1 / -1; }
+.actions .btn, form > .btn { min-width: 0; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; flex: none; }
+.btn.danger { padding-inline: 12px; transition: background .25s, color .25s, transform .2s; }
+.btn.danger.armed { background: var(--crit) !important; color: #fff !important; animation: armpulse 1.1s ease-in-out infinite; }
+.btn.ghost.armed { background: var(--crit-bg) !important; color: var(--crit) !important; }
+@keyframes armpulse { 50% { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .btn.danger.armed { animation: none; } }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1051,7 +1061,21 @@ function parseValor(s) {
 }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function kmoney(v) { return v >= 10000 ? 'R$ ' + (v / 1000).toFixed(1).replace('.', ',') + ' mil' : money(v); }
-function fmtInput(v) { return v == null ? '' : Number(v).toFixed(2).replace('.', ','); }
+function groupInt(s) { return s.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function fmtInput(v) { if (v == null || v === '' || !isFinite(v)) return ''; var p = Number(v).toFixed(2).split('.'); return groupInt(p[0]) + ',' + p[1]; }
+/* valor digitado com separador de milhar ao vivo: 2564,95 → 2.564,95 */
+function liveMoney(inp, ev) {
+  var raw = inp.value, pos = inp.selectionStart == null ? raw.length : inp.selectionStart;
+  if (ev && ev.data === '.' && raw.indexOf(',') < 0) { raw = raw.slice(0, pos - 1) + ',' + raw.slice(pos); }
+  var before = raw.slice(0, pos).replace(/[^\d,]/g, '').length;
+  var s = raw.replace(/[^\d,]/g, ''), c = s.indexOf(',');
+  var ip = c < 0 ? s : s.slice(0, c), dp = c < 0 ? null : s.slice(c + 1).replace(/,/g, '').slice(0, 2);
+  var out = (ip ? groupInt(ip) : (dp != null ? '0' : '')) + (dp != null ? ',' + dp : '');
+  if (out === inp.value) return;
+  inp.value = out;
+  var n = 0, k = 0; while (k < out.length && n < before) { if (/[\d,]/.test(out[k])) n++; k++; }
+  try { inp.setSelectionRange(k, k); } catch (e) { /* */ }
+}
 function lsGet(k, d) { try { var v = localStorage.getItem('cf_' + k); return v == null ? d : v; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem('cf_' + k, v); } catch (e) { /* sem armazenamento */ } }
 function nowIso() { return new Date().toISOString(); }
@@ -1867,8 +1891,7 @@ function viewProj() {
   html += '<section><div class="sh"><h2>Dívidas até quitar</h2><span class="sub">' + money(tot) + ' no total</span></div><div class="panel">' + debts.map(function (x) {
     var p = x.last.split('-');
     return '<div class="catrow" style="cursor:default"><span class="nm">' + esc(x.k) + '</span><span class="vl num">' + money(x.v) + '<em>até ' + MES[+p[1] - 1] + '/' + p[0] + '</em></span><span class="track"><i style="width:' + Math.max(3, x.v / debts[0].v * 100) + '%"></i></span></div>';
-  }).join('') + '</div><p class="note" style="margin-top:8px">O consignado (' + money(CONSIG.valor) + ' por mês, ' + CONSIG.restantes + ' parcelas) vem do seu contrato e não é lançamento: ele já está descontado do salário do dia 5. Quando termina, o salário do dia 5 de ' + MES[+CONSIG.fim.slice(5) % 12] + ' sobe.</p></section>';
-  html += '<p class="note">' + (S.pvar === 'com' ? 'Variáveis = média mensal dos últimos 6 meses em Alimentação, Transporte, Lazer, Outros e Emergências. ' : '') + 'Tudo que não estiver lançado nos meses de ' + y + ' não entra na conta. Toque em um mês para ver os lançamentos e use “Antecipar” numa conta para trazê-la para o mês atual.</p>';
+  }).join('') + '</div></section>';
   return html;
 }
 function relSeg() {
@@ -2357,8 +2380,8 @@ function deleteCurrent(kind) {
   var id = sheet && sheet.id; if (!id) return;
   var btn = document.querySelector('[data-a="' + kind + '"]');
   if (sheet.delArmed !== kind) {
-    sheet.delArmed = kind; btn.textContent = 'Toque de novo para excluir';
-    clearTimeout(delTimer); delTimer = setTimeout(function () { if (sheet) { sheet.delArmed = null; btn.textContent = btn.dataset.t0; } }, 4000);
+    sheet.delArmed = kind; btn.textContent = kind === 'del' ? 'Confirmar' : 'Toque de novo para excluir todos'; btn.classList.add('armed'); tick(12);
+    clearTimeout(delTimer); delTimer = setTimeout(function () { if (sheet) { sheet.delArmed = null; btn.textContent = btn.dataset.t0; btn.classList.remove('armed'); } }, 4000);
     return;
   }
   var list = [byId[id]];
@@ -2421,6 +2444,7 @@ document.addEventListener('click', function (e) {
   }
 });
 document.addEventListener('input', function (e) {
+  if (e.target.id === 'f-valor' || e.target.id === 'pl-base') liveMoney(e.target, e);
   if (e.target.id === 'q') { S.q = e.target.value; var l = $('#lancList'); if (l) l.innerHTML = lancListHtml(); }
   if (e.target.id === 'f-desc' && sheet && sheet.mode === 'add') {
     var v = e.target.value.trim(), m = lastByDesc[v.toLowerCase()];
@@ -2963,8 +2987,8 @@ function mDelete() {
   var id = sheet && sheet.id; if (!id) return;
   var btn = document.querySelector('[data-a="mdel"]');
   if (sheet.delArmed !== 'mdel') {
-    sheet.delArmed = 'mdel'; btn.textContent = 'Toque de novo para excluir';
-    clearTimeout(delTimer); delTimer = setTimeout(function () { if (sheet) { sheet.delArmed = null; btn.textContent = 'Excluir'; } }, 4000);
+    sheet.delArmed = 'mdel'; btn.textContent = 'Confirmar'; btn.classList.add('armed'); tick(12);
+    clearTimeout(delTimer); delTimer = setTimeout(function () { if (sheet) { sheet.delArmed = null; btn.textContent = 'Excluir'; btn.classList.remove('armed'); } }, 4000);
     return;
   }
   closeSheet();
