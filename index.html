@@ -1559,6 +1559,11 @@ function sparkSvg(mi, month) {
   return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + 'Z" fill="url(#sg)"/><path class="sl" d="' + line + '" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/></svg>';
 }
 function nextPay() {
+  if (!useDays()) {
+    /* quem não trabalha com dias 5/20: próximo salário lançado a partir de hoje */
+    var nx = items.filter(function (l) { return !l.virtual && isSalary(l) && l.receita > 0 && l.data >= T && (S.view === 'casal' ? ownerOf(l) !== GAB : true); }).sort(cmpDate)[0];
+    if (S.view !== 'casal') return nx ? { n: dayDiff(T, nx.data), d: nx.data } : null;
+  }
   /* próximo dia 5/20 cujo salário ainda não entrou (salário lançado com data até hoje conta como recebido) */
   var m = ym(T), got = function (mm, c) { return items.some(function (l) { return !l.virtual && isSalary(l) && l.receita > 0 && ym(l.ef || l.data) === mm && cycleOf(l) === c && l.data <= T; }); };
   for (var i = 0; i < 6; i++) {
@@ -1894,7 +1899,7 @@ function varAvg() {
 }
 var PROJ = null;
 function projData() {
-  var y = S.pyear, va = S.pvar === 'com' ? varAvg() : 0, vv = S.day === 'todos' ? va : Math.round(va / 2);
+  var y = S.pyear, va = S.pvar === 'com' ? varAvg() : 0, vv = !useDays() || S.day === 'todos' ? va : Math.round(va / 2);
   var rows = [], acc = 0;
   for (var i = 1; i <= 12; i++) {
     var m = y + '-' + pad(i), li = items.filter(function (l) { return ym(l.ef || l.data) === m && dayOk(l) && !l.virtual; });
