@@ -221,12 +221,31 @@
     else if (lockOn() && hiddenAt) showLock();
   });
 
+  /* ---------- notificações sem servidor ---------- */
+  function swReg() { return Promise.race([navigator.serviceWorker.ready, new Promise(function (r) { setTimeout(function () { r(null); }, 4000); })]); }
+  function notifOn() { return ls.get('notif') === '1' && 'Notification' in window && Notification.permission === 'granted'; }
+  function notifInfo() {
+    if (!('Notification' in window)) return 'Este navegador não mostra notificações.';
+    if (!notifOn()) return 'Contas vencendo e atrasadas' + (/lastelabarros/i.test(ls.get('email') || '') ? ', e avisos do ciclo' : '') + '.';
+    return ls.get('nsync') === '1' ? 'O Android confere os avisos algumas vezes por dia, mesmo com o app fechado.' : 'Precisa do app instalado na tela inicial para avisar com ele fechado.';
+  }
+  /* o app chama isto com a lista de avisos; fica guardada para o service worker */
+  window.cfNotify = function (list) {
+    if (ls.get('notif') !== '1' || !window.caches) return;
+    caches.open('cf-notif').then(function (c) { return c.put('lembretes', new Response(JSON.stringify(list || []))); }).catch(function () { /* */ });
+  };
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) { var d = e.data || {}; if (d.t === 'abrir' && window.cfAbrir) window.cfAbrir(d.tab); });
+  /* re-registra o periodic sync a cada abertura (o Chrome pode descartar) */
+  if (ls.get('notif') === '1' && navigator.serviceWorker) navigator.serviceWorker.ready.then(function (r) { if (r.periodicSync) return r.periodicSync.register('cf-lembretes', { minInterval: 4 * 3600e3 }).then(function () { ls.set('nsync', '1'); }); }).catch(function () { /* */ });
+
   /* ---------- engrenagem e ajustes ---------- */
   function openSettings() {
     var sup = lockSupported;
     var sh = el('<div class="cfp-sheet"><div class="cfp-card" role="dialog" aria-modal="true"><h3>Ajustes do app</h3>' +
       '<button class="cfp-row" data-k="lock"><span>Bloqueio por digital<small>' + (sup ? 'Pede a digital só quando o app ficou fechado ou em segundo plano por mais de ' + graceMin() + ' min.' : 'Este navegador não oferece desbloqueio.') + '</small></span><span class="cfp-pill' + (lockOn() ? ' on' : '') + '">' + (lockOn() ? 'Ativado' : 'Desativado') + '</span></button>' +
       (lockOn() ? '<button class="cfp-row" data-k="grace"><span>Pedir a digital depois de<small>Tempo longe do app antes de pedir de novo.</small></span><span class="cfp-pill on">' + graceMin() + ' min</span></button>' : '') +
+      '<button class="cfp-row" data-k="notif"><span>Notificações<small>' + (notifInfo()) + '</small></span><span class="cfp-pill' + (notifOn() ? ' on' : '') + '">' + (notifOn() ? 'Ativadas' : 'Desligadas') + '</span></button>' +
+      (notifOn() ? '<button class="cfp-row" data-k="ntest"><span>Testar notificação<small>Mostra um aviso agora para conferir.</small></span></button>' : '') +
       '<button class="cfp-row" data-k="out"><span>Sair do Google<small>Pede o login de novo na próxima abertura.</small></span></button>' +
       '<button class="cfp-row" data-k="upd"><span>Atualizar o app<small>Baixa a versão mais recente agora.</small></span></button>' +
       '<button class="cfp-row" data-k="x"><span>Fechar</span></button><small id="cfp-msg" style="text-align:center;color:var(--muted,#777)"></small></div></div>');
@@ -243,6 +262,24 @@
           sh.remove(); openSettings();
         } catch (er) { msg.textContent = 'Não foi possível alterar o bloqueio. Confira se o celular tem digital ou PIN configurado.'; }
       }
+      if (k === 'notif') {
+        try {
+          if (notifOn()) { ls.del('notif'); try { var r0 = await swReg(); if (r0 && r0.periodicSync) await r0.periodicSync.unregister('cf-lembretes'); } catch (er) { /* */ } sh.remove(); return openSettings(); }
+          if (!('Notification' in window) || !navigator.serviceWorker) { msg.textContent = 'Este navegador não mostra notificações.'; return; }
+          var perm = await Notification.requestPermission();
+          if (perm !== 'granted') { msg.textContent = 'Permissão negada. Libere em Configurações do Android › Apps › Controle Financeiro › Notificações.'; return; }
+          ls.set('notif', '1');
+          var reg = await swReg(), okSync = false;
+          if (!reg) { ls.del('notif'); msg.textContent = 'Abra pelo app instalado para ativar as notificações.'; return; }
+          if (reg.periodicSync) { try { await reg.periodicSync.register('cf-lembretes', { minInterval: 4 * 3600e3 }); okSync = true; } catch (er) { /* sem permissão */ } }
+          ls.set('nsync', okSync ? '1' : '0');
+          if (window.cfLembretes) window.cfLembretes();
+          if (reg.active) reg.active.postMessage({ t: 'teste' });
+          sh.remove(); openSettings();
+        } catch (er) { msg.textContent = 'Não foi possível ativar as notificações.'; }
+        return;
+      }
+      if (k === 'ntest') { try { var r1 = await swReg(); if (r1 && r1.active) r1.active.postMessage({ t: 'teste', b: 'Tudo certo. Os avisos aparecem assim.' }); } catch (er) { /* */ } return; }
       if (k === 'out') { try { if (tok && window.google) google.accounts.oauth2.revoke(tok, function () { }); } catch (er) { /* */ } tok = null; tokExp = 0; ls.del('tok'); ls.del('signed'); ls.del('email'); ls.del('gname'); location.reload(); }
       if (k === 'upd') {
         try { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.unregister(); })); var ks = await caches.keys(); await Promise.all(ks.map(function (x) { return caches.delete(x); })); } catch (er) { /* */ }

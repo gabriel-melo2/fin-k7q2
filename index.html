@@ -2447,6 +2447,52 @@ function cyAction(a, t) {
   return false;
 }
 
+
+/* ---------- lembretes (notificações sem servidor) ---------- */
+function atHour(d, hh) { var p = parts(d); return new Date(p[0], p[1] - 1, p[2], hh || 9, 0, 0).getTime(); }
+function buildLembretes() {
+  var out = [], lim = addD(T, 45), mine = RAW.filter(function (l) { return ownerOf(l) === ME && l.tipo === 'Despesa' && l.status === 'Pendente' && l.data && !/^mk/.test(l.id); });
+  var by = {}, add = function (k, d, l) { (by[k + '|' + d] = by[k + '|' + d] || []).push(l); };
+  var ant = !!SHIFT_FROM[ME];
+  mine.forEach(function (l) {
+    if (l.data > lim) return;
+    if (ant) { var pd = addMonths(ym(l.data), -1) + '-28'; if (pd >= addD(T, -2)) add('pagar', pd, l); }
+    if (!ant) { add('amanha', addD(l.data, -1), l); add('hoje', l.data, l); }
+    add('atraso', addD(l.data, 1), l);
+  });
+  Object.keys(by).forEach(function (key) {
+    var k = key.split('|')[0], d = key.split('|')[1], ls2 = by[key];
+    if (d < addD(T, -2)) return;
+    var tot = sum(ls2, function (l) { return l.despesa; }), n = ls2.length, nomes = ls2.slice(0, 3).map(function (l) { return l.desc; }).join(', ') + (n > 3 ? ' e mais ' + (n - 3) : '');
+    var t = k === 'pagar' ? 'Dia de pagar as contas de ' + MESL[+addMonths(d.slice(0, 7), 1).slice(5) - 1] : k === 'hoje' ? (n === 1 ? ls2[0].desc + ' vence hoje' : n + ' contas vencem hoje') : k === 'amanha' ? (n === 1 ? ls2[0].desc + ' vence amanhã' : n + ' contas vencem amanhã') : (n === 1 ? ls2[0].desc + ' está atrasada' : n + ' contas atrasadas');
+    out.push({ id: 'c-' + k + '-' + d + '-' + Math.round(tot * 100), at: atHour(d, k === 'atraso' ? 10 : 9), t: t, b: money(tot) + (n > 1 || k === 'pagar' ? ' · ' + nomes : ''), tab: 'lanc' });
+  });
+  if (ME === MAR && CYC[ME]) {
+    var m = cyModel();
+    if (m.last && m.cur) {
+      var cy = m.late ? m.cycles[1] : m.cur, obj = (m.c.set.obj || 'evitar');
+      out.push({ id: 'y-prev2-' + cy.next, at: atHour(addD(cy.next, -2), 9), t: 'Menstruação deve vir em 2 dias', b: 'Prevista para ' + dm(cy.next) + '. Vale deixar o absorvente na bolsa.', tab: 'ciclo' });
+      out.push({ id: 'y-prev0-' + cy.next, at: atHour(cy.next, 9), t: 'Menstruação prevista para hoje', b: 'Quando ela vier, toque em "Menstruação começou".', tab: 'ciclo' });
+      if (obj !== 'acompanhar') {
+        out.push({ id: 'y-fert-' + cy.fs, at: atHour(addD(cy.ws, -1), 20), t: 'Período fértil começa amanhã', b: obj === 'engravidar' ? 'As melhores chances vão de ' + dm(cy.fs) + ' a ' + dm(cy.ov) + '.' : 'Até ' + dm(cy.we) + ' a chance de gravidez é maior. Use camisinha.', tab: 'ciclo' });
+        out.push({ id: 'y-ov-' + cy.ov, at: atHour(cy.ov, 9), t: 'Ovulação prevista hoje', b: obj === 'engravidar' ? 'Dia de maior chance no ciclo.' : 'Dia de maior chance de gravidez. Use camisinha.', tab: 'ciclo' });
+      }
+      out.push({ id: 'y-late3-' + m.cur.next, at: atHour(addD(m.cur.next, 3), 10), t: 'Menstruação atrasada 3 dias', b: 'Se ela já veio, registre no app para ajustar as previsões.', tab: 'ciclo' });
+    }
+  }
+  var now = Date.now() - 3 * 864e5;
+  return out.filter(function (x) { return x.at > now; }).sort(function (a, b) { return a.at - b.at; }).slice(0, 80);
+}
+var lembKey = '';
+function syncLembretes(force) {
+  if (!window.cfNotify || loading || !ME) return;
+  var k = RAW.length + '|' + JSON.stringify(CYC[ME] || 0).length + '|' + RAW.filter(function (l) { return l.status === 'Pendente'; }).length + '|' + T;
+  if (!force && k === lembKey) return; lembKey = k;
+  try { window.cfNotify(buildLembretes()); } catch (e) { /* */ }
+}
+window.cfLembretes = function () { syncLembretes(true); };
+window.cfAbrir = function (tab) { if (tab === 'ciclo' && ME !== MAR) tab = 'inicio'; if (tab === 'lanc') { S.filter = 'pendentes'; } S.tab = tab; lsSet('tab', tab); window.scrollTo(0, 0); render(); };
+(function () { var q = location.search.match(/[?&]aba=(\w+)/); if (q) { S.tab = q[1] === 'ciclo' || q[1] === 'lanc' || q[1] === 'inicio' ? q[1] : S.tab; if (S.tab === 'lanc') S.filter = 'pendentes'; try { history.replaceState(null, '', location.pathname); } catch (e) { /* */ } } })();
 /* ---------- render ---------- */
 function titleText() {
   if (S.tab === 'lanc' && S.cscope === 'todos') return 'Todos os meses';
@@ -2475,6 +2521,7 @@ function renderChrome() {
 }
 function render() {
   renderChrome();
+  setTimeout(syncLembretes, 0);
   if (!loading) hideSplash();
   var main = $('#main');
   if (locked) { main.innerHTML = emptyHtml('Área privada', 'Este controle financeiro só abre para o dono. Entre no Claude com a sua conta e abra o app de lá.'); return; }
