@@ -775,16 +775,16 @@ body { font-size: 15px; letter-spacing: -.005em; padding-block: 0 calc(124px + e
 .ht-s { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .htile:active, .hcard:active, .hdark:active { transform: scale(.985); }
 
-.celeb { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center; background: rgba(12, 20, 15, .38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: cfade .25s ease-out; }
-.celeb.out { animation: cfadeo .35s ease-in forwards; }
-.cb { background: var(--surface); color: var(--ink); border-radius: 32px; padding: 30px 30px 26px; min-width: 250px; max-width: 82vw; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45); animation: cpop .5s cubic-bezier(.2, 1.4, .4, 1); }
+.celeb { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center; background: rgba(12, 20, 15, .38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: cfade .16s ease-out; }
+.celeb.out { animation: cfadeo .22s ease-in forwards; }
+.cb { background: var(--surface); color: var(--ink); border-radius: 32px; padding: 30px 30px 26px; min-width: 250px; max-width: 82vw; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45); animation: cpop .32s cubic-bezier(.2, 1.4, .4, 1); }
 .cb b { font: 800 20px var(--f-display); letter-spacing: -.015em; margin-top: 10px; }
 .cb span { color: var(--muted); font-size: 14px; }
 .cr { position: relative; width: 84px; height: 84px; }
 .cr svg { width: 84px; height: 84px; }
-.cr .c1 { fill: #7b6cf6; stroke: #7b6cf6; stroke-width: 2; stroke-dasharray: 145; stroke-dashoffset: 145; transform-origin: center; animation: cring .55s .05s ease-out forwards, cfill .3s .5s ease-out forwards; fill-opacity: 0; }
-.cr .c2 { fill: none; stroke: #fff; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: ccheck .35s .62s cubic-bezier(.6, 0, .3, 1) forwards; }
-.cr i { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; background: var(--c); opacity: 0; animation: cburst .8s calc(.55s + var(--t)) cubic-bezier(.1, .7, .3, 1) forwards; }
+.cr .c1 { fill: #7b6cf6; stroke: #7b6cf6; stroke-width: 2; stroke-dasharray: 145; stroke-dashoffset: 145; transform-origin: center; animation: cring .32s .02s ease-out forwards, cfill .2s .3s ease-out forwards; fill-opacity: 0; }
+.cr .c2 { fill: none; stroke: #fff; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: ccheck .24s .38s cubic-bezier(.6, 0, .3, 1) forwards; }
+.cr i { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; background: var(--c); opacity: 0; animation: cburst .55s calc(.34s + var(--t) * .6) cubic-bezier(.1, .7, .3, 1) forwards; }
 .cr i:nth-child(3n) { border-radius: 2px; }
 @keyframes cring { to { stroke-dashoffset: 0; } }
 @keyframes cfill { to { fill-opacity: 1; } }
@@ -1734,8 +1734,8 @@ function celebrate(title, sub) {
   ov.innerHTML = '<div class="cb"><div class="cr">' + (reduce ? '' : dots) + '<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="c1" cx="26" cy="26" r="23"/><path class="c2" d="M15.5 27l7 7 14.5-15"/></svg></div><b>' + esc(title) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
   document.body.appendChild(ov);
   try { navigator.vibrate && navigator.vibrate([14, 60, 22]); } catch (e) { /* */ }
-  var gone = false, done = function () { if (gone) return; gone = true; ov.classList.add('out'); setTimeout(function () { ov.remove(); }, 380); };
-  ov.addEventListener('click', done); setTimeout(done, reduce ? 1200 : 1750);
+  var gone = false, done = function () { if (gone) return; gone = true; ov.classList.add('out'); setTimeout(function () { ov.remove(); }, 240); };
+  ov.addEventListener('click', done); setTimeout(done, reduce ? 900 : 1150);
 }
 window.celebrate = celebrate;
 
