@@ -1136,9 +1136,10 @@ function viewName(v) { return v === 'casal' ? 'Casal' : pShort(v); }
 function viewOwn(l) { return S.view === 'casal' || ownerOf(l) === S.view; }
 function roToast(l) { if (S.view === 'casal') { toast('A visão do casal é só para consultar. Abra o seu perfil para alterar.'); return; } var o = ownerOf(l); toast('Lançamento ' + person(o).art + ' ' + pShort(o) + '. Só ' + (o === MAR ? 'ela' : 'ele') + ' pode alterar.'); }
 function salaryOf(e, m) { var t = 0; RAW.forEach(function (l) { if (ownerOf(l) === e && l.tipo === 'Receita' && ym(l.ef || l.data) === m && /sal[aá]rio/i.test((l.sub || '') + ' ' + (l.desc || ''))) t += l.receita || 0; }); return Math.round(t * 100) / 100; }
-function baseFor(e) { var pl = PLANS[e]; return pl && pl.base > 0 ? pl.base : e === GAB ? PLAN_BASE : salaryOf(e, S.month); }
+function defBase(e) { return e === GAB ? PLAN_BASE : (BASE_DEF[e] || salaryOf(e, S.month)); }
+function baseFor(e) { var pl = PLANS[e]; return pl && pl.base > 0 ? pl.base : defBase(e); }
 function planForView() {
-  if (S.view !== 'casal') { var pl = PLANS[S.view] || { pct: {}, base: null }; return S.view === GAB ? pl : { pct: pl.pct, base: pl.base > 0 ? pl.base : baseFor(S.view) }; }
+  if (S.view !== 'casal') { var pl = PLANS[S.view] || { pct: {}, base: null }; return { pct: pl.pct, base: pl.base > 0 ? pl.base : null }; }
   var bases = PEOPLE.map(function (p) { return baseFor(p.email); }), tot = bases.reduce(function (a, b) { return a + b; }, 0), pct = {};
   PLAN_DEF.forEach(function (b) {
     var v = 0; PEOPLE.forEach(function (p, i) { var pl = PLANS[p.email] || { pct: {} }; v += bases[i] * (pl.pct[b.id] != null ? pl.pct[b.id] : b.pct); });
@@ -1146,7 +1147,7 @@ function planForView() {
   });
   return { pct: pct, base: tot, ro: true };
 }
-function planRO() { return S.view !== ME; }
+function planRO() { return S.view === 'casal'; }
 /* quem recebe no fim do mês paga as contas do mês seguinte: salário a partir do dia indicado conta no mês seguinte */
 var SHIFT_FROM = { 'lastelabarros@gmail.com': 25 };
 function setEf(l) {
@@ -1196,10 +1197,12 @@ function val(l) { return l.tipo === 'Receita' ? (l.receita || 0) : (l.despesa ||
 function isPend(l) { return l.tipo === 'Despesa' && l.status === 'Pendente'; }
 /* Ciclo de pagamento: dias 1 a 19 pertencem ao dia 5; dias 20 a 31 pertencem ao dia 20 */
 function cycleOf(l) { return +l.data.slice(8) >= 20 ? 20 : 5; }
-function dayOk(l) { return S.day === 'todos' || cycleOf(l) === +S.day; }
+function useDays() { return S.view === GAB; }
+function dayOk(l) { return !useDays() || S.day === 'todos' || cycleOf(l) === +S.day; }
 function isSalary(l) { return l.tipo === 'Receita' && l.sub === 'Salário'; }
-function dayLabel() { return S.day === 'todos' ? '' : ' · dia ' + S.day; }
+function dayLabel() { return !useDays() || S.day === 'todos' ? '' : ' · dia ' + S.day; }
 function dayChips() {
+  if (!useDays()) return '';
   var f = [['todos', 'Todos'], ['5', 'Dia 5'], ['20', 'Dia 20']];
   return '<div class="chips" role="group" aria-label="Ciclo de pagamento">' + f.map(function (x) { return '<button class="chip" data-a="day" data-d="' + x[0] + '" aria-pressed="' + (S.day === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
 }
@@ -1595,8 +1598,7 @@ var CARDS = [
 ];
 function cardData(mAll) {
   return CARDS.filter(function (d) {
-    if (d.k === 'inter' || d.k === 'santander') return S.view === GAB || S.view === 'casal' || mAll.some(function (l) { return l.tipo === 'Despesa' && isCard(l) && cardBank(l) === d.k; });
-    return mAll.some(function (l) { return l.tipo === 'Despesa' && isCard(l) && cardBank(l) === d.k; });
+    return sum(mAll.filter(function (l) { return l.tipo === 'Despesa' && isCard(l) && cardBank(l) === d.k; }), function (l) { return l.despesa; }) > 0;
   }).map(function (d) {
     var ls = mAll.filter(function (l) { return l.tipo === 'Despesa' && isCard(l) && cardBank(l) === d.k; });
     var pend = ls.filter(isPend).sort(cmpDate);
@@ -1949,6 +1951,7 @@ function mercadoBolso(m) {
 }
 /* ---------- plano: distribuição do salário em percentuais ---------- */
 var PLAN_BASE = 6200;
+var BASE_DEF = { 'lastelabarros@gmail.com': 3000 };
 var PLAN_DEF = [
   { id: 'mercado', nome: 'Mercado', em: '🛒', pct: 15, hint: 'Compras do mês no supermercado' },
   { id: 'fixas', nome: 'Despesas fixas', em: '💡', pct: 10, hint: 'Água, luz, internet e plano de celular' },
@@ -1960,13 +1963,14 @@ var PLAN = { pct: {}, base: null };
 function planB(id) { return PLAN_DEF.filter(function (b) { return b.id === id; })[0]; }
 function planPct(b) { return PLAN.pct[b.id] != null ? PLAN.pct[b.id] : b.pct; }
 function pf(n) { return String(n).replace('.', ','); }
-function planBase() { return PLAN.base > 0 ? PLAN.base : S.view === GAB ? PLAN_BASE : 0; }
+function planBase() { return PLAN.base > 0 ? PLAN.base : S.view === 'casal' ? 0 : defBase(S.view); }
 function moradiaFixa(m) {
   var by = {};
-  items.forEach(function (l) { if (l.tipo === 'Despesa' && (l.cat || '').indexOf('Moradia') === 0 && l.sub === 'Aluguel / Financiamento') { var k = ym(l.ef || l.data); by[k] = (by[k] || 0) + (l.despesa || 0); } });
+  var nm = {};
+  items.forEach(function (l) { if (l.tipo === 'Despesa' && (l.cat || '').indexOf('Moradia') === 0 && (l.sub === 'Aluguel / Financiamento' || l.sub === 'Condomínio')) { var k = ym(l.ef || l.data); by[k] = (by[k] || 0) + (l.despesa || 0); (nm[k] = nm[k] || {})[(l.desc || '').replace(/\s*\d+\/\d+$/, '')] = 1; } });
   var ks = Object.keys(by).sort(), pick = null;
   if (by[m]) pick = m; else { ks.forEach(function (k) { if (k < m) pick = k; }); if (!pick && ks.length) pick = ks[0]; }
-  return { v: pick ? Math.round(by[pick] * 100) / 100 : 0, m: pick };
+  return { v: pick ? Math.round(by[pick] * 100) / 100 : 0, m: pick, nomes: pick ? Object.keys(nm[pick]) : [] };
 }
 function onCfg(snap) {
   snap.docs.forEach(function (d) {
@@ -1979,9 +1983,10 @@ function onCfg(snap) {
   if (!sheet && !loading) render();
 }
 function savePlan() {
-  if (planRO()) { toast('Para mudar os percentuais, abra o seu perfil.'); PLAN = planForView(); render(); return; }
-  PLANS[ME] = { pct: PLAN.pct, base: PLAN.base };
-  var ref = db.collection('config').doc(ME === GAB ? 'plano' : 'plano:' + ME), json = JSON.stringify(PLANS[ME]);
+  if (planRO()) { toast('Na visão do casal o plano é só para consultar. Abra o perfil de um de vocês para alterar.'); PLAN = planForView(); render(); return; }
+  var who = S.view;
+  PLANS[who] = { pct: PLAN.pct, base: PLAN.base };
+  var ref = db.collection('config').doc(who === GAB ? 'plano' : 'plano:' + who), json = JSON.stringify(PLANS[who]);
   enqueue(function () { return ref.set({ json: json }); });
 }
 function setPct(b, v) {
@@ -2001,8 +2006,8 @@ function viewPlan() {
   var html = relSeg();
   if (planRO()) html += '<div class="robanner">' + avatarView(S.view, 30) + '<span>' + (S.view === 'casal' ? '<b>Visão do casal</b>Soma dos dois perfis. Para mudar percentuais, abra o perfil de cada um.' : '<b>Plano ' + person(S.view).art + ' ' + esc(pShort(S.view)) + '</b>Só ' + (S.view === MAR ? 'ela' : 'ele') + ' pode alterar os percentuais.') + '</span></div>';
   html += '<div class="panel' + (planRO() ? ' plro' : '') + '"><div class="baserow"><div><span class="cap">Salário base da projeção</span><b class="num">' + money(base) + '</b></div>' +
-    '<label class="basein"><span class="sr">Salário base</span><input id="pl-base" inputmode="decimal" placeholder="' + fmtInput(PLAN_BASE) + '" value="' + (PLAN.base > 0 ? fmtInput(PLAN.base) : '') + '"></label></div>' +
-    '<p class="note">Os percentuais abaixo são calculados em cima deste valor' + (PLAN.base > 0 && PLAN.base !== PLAN_BASE ? '. <button class="link" data-a="pbaseauto" style="padding:0">Voltar para ' + money(PLAN_BASE) + '</button>' : '. Digite outro valor para simular um salário diferente.') + '</p></div>';
+    '<label class="basein"><span class="sr">Salário base</span><input id="pl-base" inputmode="decimal" placeholder="' + fmtInput(defBase(S.view)) + '" value="' + (PLAN.base > 0 ? fmtInput(PLAN.base) : '') + '"></label></div>' +
+    '<p class="note">Os percentuais abaixo são calculados em cima deste valor' + (PLAN.base > 0 && PLAN.base !== defBase(S.view) ? '. <button class="link" data-a="pbaseauto" style="padding:0">Voltar para ' + money(defBase(S.view)) + '</button>' : '. Digite outro valor para simular um salário diferente.') + '</p></div>';
   html += '<div class="kpis"><div class="kpi"><span class="cap">Guardo por mês</span><b>' + kmoney(guardaV) + '</b><small class="flat">' + pf(Math.round(guardaPct * 10) / 10) + '% do salário</small></div>' +
     '<div class="kpi"><span class="cap">Em 12 meses</span><b>' + kmoney(guardaV * 12) + '</b><small class="flat">reserva + poupança</small></div>' +
     '<div class="kpi"><span class="cap">Gasto livre</span><b>' + (livreV < 0 ? '− ' : '') + kmoney(Math.abs(livreV)) + '</b><small class="' + (livreV < 0 ? 'bad' : 'good') + '">' + (livreV < 0 ? 'passou do salário' : pf(livrePct) + '% do salário') + '</small></div></div>';
@@ -2010,10 +2015,11 @@ function viewPlan() {
   html += '<section><div class="sh"><h2>Para onde vai cada real</h2><span class="sub">ajuste os percentuais</span></div>';
   html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[0] + '"></i>🏠 Moradia</span><span class="fixo">valor fixo</span></div>' +
     '<div class="pls"><span><b>' + money(mor.v) + '</b> por mês</span><span><b>' + pf(Math.round(morPct * 10) / 10) + '%</b> do salário</span></div>' +
-    '<small class="flat">Financiamento + Entrada do apartamento' + (mor.m ? ', conforme lançado em ' + MES[+mor.m.slice(5) - 1] + '/' + mor.m.slice(0, 4) : '') + '. Muda se você alterar esses lançamentos.</small></div>';
+    '<small class="flat">' + esc(mor.nomes.length ? mor.nomes.join(' + ') : 'Nenhum aluguel, financiamento ou condomínio lançado') + (mor.m ? ', conforme lançado em ' + MES[+mor.m.slice(5) - 1] + '/' + mor.m.slice(0, 4) : '') + '. Muda se você alterar esses lançamentos.</small></div>';
   PLAN_DEF.forEach(function (b, k) {
     var pc = planPct(b);
     if (b.id === 'mercado') {
+      if (S.view !== GAB && S.view !== 'casal') return;
       html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>🛒 Mercado</span><span class="fixo">automático</span></div>' +
         '<div class="pls"><span><b>' + money(mk.bolso) + '</b> do seu bolso</span><span><b>' + pf(Math.round((base > 0 ? mk.bolso / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
         '<small class="flat">' + (mk.gasto > 0 ? 'Gasto no mercado ' + money(mk.gasto) + ' − ticket ' + money(mk.ticket) + (mk.sobra > 0 ? ': o ticket cobre tudo e ainda sobra ' + money(mk.sobra) + '.' : '.') : 'Ainda sem compras em ' + MES[+m.slice(5) - 1] + '.') + (mk.est > 0 ? ' Com o que falta comprar (' + money(mk.est) + ') iria para ' + money(mk.bolsoPrev) + '.' : '') + ' Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
@@ -2026,7 +2032,7 @@ function viewPlan() {
     '<div class="pls"><span><b>' + (livreV < 0 ? '− ' : '') + money(Math.abs(livreV)) + '</b> por mês</span><span><b>' + (livrePct < 0 ? '− ' : '') + pf(Math.abs(livrePct)) + '%</b> do salário</span></div>' +
     '<small class="' + (livreV < 0 ? 'bad' : 'flat') + '">' + (livreV < 0 ? 'Os percentuais somados passam do salário. Reduza algum deles.' : 'Lazer, restaurantes, compras e o que não for essencial. É o que sobra depois de todo o resto.') + '</small></div>';
   html += '</section><button class="btn ghost" data-a="preset" style="width:100%">Voltar para a sugestão de percentuais</button>';
-  html += '<p class="note">Aqui é um plano, não uma comparação com o que está lançado. Só a moradia vem dos seus lançamentos, porque o financiamento e a entrada são um valor fixo que você vai pagar por anos. O mercado é automático: gasto do mês menos o ticket de ' + money(TICKET) + '. Sugestão para o resto: despesas fixas 10%, reserva 10% e poupança 5%; o gasto livre fica com o restante.</p>';
+  html += '<p class="note">Aqui é um plano, não uma comparação com o que está lançado. Só a moradia vem dos lançamentos, porque é um valor fixo todo mês.' + (S.view === MAR ? '' : ' O mercado é automático: gasto do mês menos o ticket de ' + money(TICKET) + '.') + ' Sugestão para o resto: despesas fixas 10%, reserva 10% e poupança 5%; o gasto livre fica com o restante.</p>';
   return html;
 }
 function viewRel() {
