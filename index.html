@@ -1010,6 +1010,15 @@ body.planro .sh .sub { visibility: hidden; }
 .bub-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .bub b { font-size: 15px; line-height: 1.25; } .bub small { font-size: 13px; line-height: 1.4; color: var(--ink2); }
 @media (prefers-reduced-motion: reduce) { .bub { animation: none; } }
+
+.tag.soft { background: #eeebf6; color: #5b5870; }
+.cyc-card { gap: 8px; }
+.cy-sub { color: var(--muted); font-size: 12.5px; margin: -2px 0 4px; }
+.cy-r { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink2); }
+.cy-r span { min-width: 0; } .cy-r b { color: var(--ink); font-weight: 700; white-space: nowrap; flex: none; } .cy-r.in b { color: #2f8a54; } .cy-r.warn b { color: #c4651b; }
+.cy-tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 700; }
+.cy-tot b { font: 800 20px var(--f-display); } .cy-tot.pos b { color: #2f8a54; } .cy-tot.neg b { color: var(--crit); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1150,6 +1159,10 @@ function planForView() {
 function planRO() { return S.view === 'casal'; }
 /* quem recebe no fim do mês paga as contas do mês seguinte: salário a partir do dia indicado conta no mês seguinte */
 var SHIFT_FROM = { 'lastelabarros@gmail.com': 25 };
+/* modo "antecipa": quem recebe dia 28 paga no dia 28 as contas que vencem no mês seguinte */
+function antMode() { return S.view !== 'casal' && S.view !== GAB && !!SHIFT_FROM[S.view]; }
+function payDate(l) { return addMonths(ym(l.data), -1) + '-28'; }
+function dm(d) { return pad(+d.slice(8)) + '/' + d.slice(5, 7); }
 function setEf(l) {
   var lim = SHIFT_FROM[ownerOf(l)];
   if (lim && l.tipo === 'Receita' && /sal[aá]rio/i.test(l.sub || '') && l.data && +l.data.slice(8) >= lim) {
@@ -1353,11 +1366,17 @@ function bankPill(l) { var k = bankOf(l); return esc(k === 'caixa' ? 'Caixa' : l
 function rowHtml(l, opt) {
   opt = opt || {};
   var pend = isPend(l), rec = l.tipo === 'Receita', over = pend && l.data < T;
+  if (antMode() && opt.due && l.tipo === 'Despesa') opt = Object.assign({}, opt, { due: false, vence: true });
   var lead = pend
     ? '<button class="chk" data-a="pay" data-id="' + l.id + '" aria-label="Marcar ' + esc(l.desc) + ' como pago">' + ico('check') + '</button>'
     : '<span class="dot ' + (rec ? 'in' : 'ok') + '" aria-hidden="true">' + ico(rec ? 'plus' : 'check') + '</span>';
   var side;
-  if (pend) {
+  if (pend && antMode() && l.tipo === 'Despesa') {
+    var pd = payDate(l), late = l.data < T;
+    side = late ? '<span class="tag crit">' + ico('alert') + 'Venceu ' + dm(l.data) + '</span>'
+      : T < pd ? '<span class="tag soft">' + ico('clock') + 'Pagar ' + dm(pd) + '</span>'
+      : '<span class="tag warn">' + ico('clock') + 'Pagar agora</span>';
+  } else if (pend) {
     var n = dayDiff(l.data, T);
     side = over ? '<span class="tag crit">' + ico('alert') + 'Atrasada ' + n + ' d</span>'
       : '<span class="tag warn">' + ico('clock') + relLabel(l.data) + '</span>';
@@ -1368,7 +1387,7 @@ function rowHtml(l, opt) {
   var mine = l.virtual || canEdit(l);
   if (!mine && pend) lead = '<span class="chk ro" aria-hidden="true"></span>';
   return '<div class="row' + (pend && mine ? ' swipable' : '') + (mine ? '' : ' ro') + '"' + (pend && mine ? ' data-swipe="Pago"' : '') + '>' + lead + catTile(l) +
-    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (l.ef ? 'conta para ' + MESL[+l.ef.slice(5, 7) - 1] + ' · ' : '') + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + (S.view === 'casal' && !l.virtual ? '<span class="ownr">' + avatar(ownerOf(l), 15) + pShort(ownerOf(l)) + '</span>' : '') + '</small></span>' +
+    '<button class="rbody" data-a="edit" data-id="' + l.id + '"><span class="rmain"><b>' + esc(l.desc) + '</b><small>' + (opt.vence ? 'vence ' + dm(l.data) + ' · ' : '') + (l.ef ? 'conta para ' + MESL[+l.ef.slice(5, 7) - 1] + ' · ' : '') + (opt.due ? dueShort(l.data) + ' · ' : '') + (l.antecipadoDe ? 'antecipada de ' + MES[+l.antecipadoDe.slice(5, 7) - 1] + ' · ' : '') + esc(l.sub || l.cat) + ' · ' + bankPill(l) + (S.view === 'casal' && !l.virtual ? '<span class="ownr">' + avatar(ownerOf(l), 15) + pShort(ownerOf(l)) + '</span>' : '') + '</small></span>' +
     '<span class="rside"><span class="amt num' + (rec ? ' in' : '') + '">' + (rec ? '+ ' : '') + money(val(l)) + '</span>' + side + '</span></button></div>';
 }
 function emptyHtml(title, text, btn) {
@@ -1632,6 +1651,22 @@ function homeDonut(rec, pago, pend, saldo) {
   return '<svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#eeebf6" stroke-width="5"/><g transform="rotate(-90 21 21)">' + circ + '</g></svg>' +
     '<ul class="hd-leg"><li><i style="background:#fff"></i><span>Entrou</span><b class="num">' + money(rec) + '</b></li>' + parts.map(function (x) { return '<li><i style="background:' + x.c + '"></i><span>' + x.n + '</span><b class="num">' + money(x.v) + '</b></li>'; }).join('') + '</ul>';
 }
+function cicloCard(mAll) {
+  var m = S.month, pm = addMonths(m, -1), pd = pm + '-28', nm = MESL[+m.slice(5) - 1], pmn = MESL[+pm.slice(5) - 1];
+  var sal = sum(mAll.filter(function (l) { return isSalary(l) && !l.virtual; }), function (l) { return l.receita; });
+  var extra = sum(mAll.filter(function (l) { return l.tipo === 'Receita' && !isSalary(l) && !l.virtual; }), function (l) { return l.receita; });
+  var carry = sum(mAll.filter(function (l) { return l.virtual; }), function (l) { return l.receita - (l.despesa || 0); });
+  var bills = mAll.filter(function (l) { return l.tipo === 'Despesa' && !l.virtual; }), tot = sum(bills, function (l) { return l.despesa; });
+  var open = bills.filter(isPend), openV = sum(open, function (l) { return l.despesa; });
+  var sobra = Math.round((sal + extra + carry - tot) * 100) / 100;
+  var st = !bills.length ? '<span class="pill">sem contas</span>' : open.length ? '<span class="pill ' + (T >= pd ? 'bad' : 'warn') + '">' + open.length + (open.length === 1 ? ' a pagar' : ' a pagar') + '</span>' : '<span class="pill good">tudo pago</span>';
+  var row = function (a, b, c) { return '<div class="cy-r' + (c ? ' ' + c : '') + '"><span>' + a + '</span><b class="num">' + b + '</b></div>'; };
+  return '<button class="hcard cyc-card" data-a="tab" data-t="contas"><div class="hc-h"><b>Contas de ' + nm + '</b>' + st + '</div>' +
+    '<small class="cy-sub">Pagas com o salário de ' + dm(pd) + ', que cai no fim de ' + pmn + '.</small>' +
+    row('Salário de ' + dm(pd), money(sal), 'in') + (extra ? row('Outras receitas', money(extra), 'in') : '') + (carry ? row('Sobra do mês anterior', (carry < 0 ? '− ' : '') + money(Math.abs(carry)), carry < 0 ? '' : 'in') : '') +
+    row('Contas que vencem em ' + nm, '− ' + money(tot)) + (openV ? row('Ainda falta pagar', money(openV), 'warn') : '') +
+    '<div class="cy-tot ' + (sobra < 0 ? 'neg' : 'pos') + '"><span>' + (sobra < 0 ? 'Falta' : 'Sobra') + '</span><b class="num">' + money(Math.abs(sobra)) + '</b></div></button>';
+}
 function personMonth(e) {
   var r = 0, d = 0; RAW.forEach(function (l) { if (ownerOf(l) !== e || ym(l.ef || l.data) !== S.month) return; r += l.receita || 0; d += l.despesa || 0; });
   var b = baseFor(e), pl = PLANS[e] || { pct: {} }, g = 0;
@@ -1664,6 +1699,7 @@ function viewInicio() {
     html += '<p class="cs-hint">Toque no cartão para trocar</p>';
   }
   if (S.view === 'casal') html += casalCard();
+  if (antMode()) html += cicloCard(mAll);
   /* atalhos */
   var qa = function (a, t, ic, lab) { return '<button class="qa" data-a="' + a + '"' + (t ? ' data-t="' + t + '"' : '') + '><span class="qi"><svg class="i" viewBox="0 0 24 24"><path d="' + ic + '"/></svg></span><span>' + lab + '</span></button>'; };
   html += '<div class="qas">' + qa('add', '', 'M12 5v14M5 12h14', 'Lançar') + qa('tab', 'contas', 'M4 6h16v13H4zM4 10h16M9 15l2 2 4-4', 'Contas') + qa('tab', 'mercado', 'M3.5 4.5H6l2.1 9.6a1 1 0 0 0 1 .8h8.1a1 1 0 0 0 1-.76L19.8 8H6.8M9.5 19.5h.01M17 19.5h.01', 'Mercado') + qa('tab', 'relatorio', 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z', 'Plano') + '</div>';
@@ -1691,7 +1727,7 @@ function viewInicio() {
   var tile = function (a, t, ic, lab, v, sm) { return '<button class="htile" data-a="' + a + '"' + (t ? ' data-t="' + t + '"' : '') + '><span class="ht-i"><svg class="i" viewBox="0 0 24 24"><path d="' + ic + '"/></svg></span><small>' + lab + '</small><b class="num">' + v + '</b><span class="ht-s">' + sm + '</span></button>'; };
   html += '<div class="htiles">' +
     (cur ? tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Em conta hoje', (real < 0 ? '− ' : '') + kmoney(Math.abs(real)), 'recebido − pago') : tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Entrou no mês', kmoney(rec), money(des) + ' saiu')) +
-    tile('tab', 'relatorio', 'M12 7v5l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'Próximo salário', !np ? '—' : np.n === 0 ? 'Hoje' : np.n === 1 ? 'Amanhã' : np.n + ' dias', np ? 'dia ' + +np.d.slice(8) + ' de ' + MESL[+np.d.slice(5, 7) - 1] : '') +
+    tile('tab', 'relatorio', 'M12 7v5l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'Próximo salário', !np ? '—' : np.n === 0 ? 'Hoje' : np.n === 1 ? 'Amanhã' : np.n + ' dias', np ? (antMode() ? 'dia ' + dm(np.d) + ' · paga ' + MESL[+addMonths(np.d.slice(0, 7), 1).slice(5) - 1] : 'dia ' + +np.d.slice(8) + ' de ' + MESL[+np.d.slice(5, 7) - 1]) : '') +
     (dg.length ? tile('debts', '', 'M4 17l5-5 4 4 7-8M15 8h5v5', 'Quando quito', mesAno(dg[dg.length - 1].last), dg.length + (dg.length === 1 ? ' dívida' : ' dívidas')) : tile('tab', 'contas', 'M5 12l4 4 10-10', 'Dívidas', 'Nenhuma', 'tudo em dia')) +
     tile('tab', 'relatorio', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z', 'Guardo por mês', kmoney(planBase() * gp / 100), pf(gp) + '% do salário') + '</div>';
   return html;
@@ -1745,6 +1781,11 @@ function celebrate(title, sub) {
 window.celebrate = celebrate;
 
 function groupPending(list) {
+  if (antMode()) {
+    var by = {};
+    list.slice().sort(cmpDate).forEach(function (l) { var pd = payDate(l); (by[pd] = by[pd] || []).push(l); });
+    return Object.keys(by).sort().map(function (pd) { var vm = addMonths(pd.slice(0, 7), 1); return { k: (pd < T ? 'Era para pagar ' : 'Pagar ') + 'dia ' + dm(pd) + ' · contas de ' + MESL[+vm.slice(5) - 1], crit: by[pd].some(function (l) { return l.data < T; }), items: by[pd] }; });
+  }
   var g = [
     { k: 'Atrasadas', crit: true, f: function (n) { return n < 0; } },
     { k: 'Hoje', f: function (n) { return n === 0; } },
