@@ -1075,6 +1075,21 @@ body.planro .sh .sub { visibility: hidden; }
 .cy-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cy-disc { font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .cy-arcs circle, .cy-now, .cy-blob, .cy-bar i { animation: none; } }
+
+/* tema lilás/rosinha da aba Ciclo */
+body.cyth { background: linear-gradient(180deg, #f7ecfb 0%, #fbeef4 45%, #f3ecfd 100%) fixed; transition: background .4s; }
+body.cyth .top { background: color-mix(in srgb, #f7ecfb 85%, transparent); }
+body.cyth .cy-hero, body.cyth .cy-hero.tone-f, body.cyth .cy-hero.tone-w { background: linear-gradient(160deg, #ffffff 0%, #fde8f1 55%, #efe6ff 100%); box-shadow: 0 14px 34px -20px rgba(170, 80, 160, .45); }
+body.cyth .cy-card, body.cyth .cy-setup, body.cyth .cy-stats .kpi { background: rgba(255, 255, 255, .78); box-shadow: 0 6px 20px -16px rgba(150, 70, 150, .4); }
+body.cyth .cy-ring > circle:first-child { stroke: #f3e3f3; }
+body.cyth .cyc-chip { background: #f6e9f6; } body.cyth .cyc-chip[aria-pressed="true"] { background: linear-gradient(135deg, #c48bf0, #f0709a); color: #fff; }
+body.cyth .cy-d.f1 { background: #efe3ff; color: #6a3fb0; } body.cyth .cy-d.f2 { background: #dcc8ff; color: #4e2a92; }
+body.cyth .cy-d.ov { box-shadow: inset 0 0 0 2px #8e5ae0; } body.cyth .l-f2 { background: #dcc8ff; } body.cyth .l-ov { box-shadow: inset 0 0 0 2px #8e5ae0; }
+body.cyth .cy-nf { background: #f1e8ff; } body.cyth .cy-nd { background: #ffe9f1; }
+body.cyth .cy-bar { background: #f3eaff; } body.cyth .cy-bar i { background: linear-gradient(90deg, #d9c2ff, #9b5de5); }
+body.cyth .lv-alta .cy-ch-h b { color: #8e3fd0; } body.cyth .lv-média .cy-ch-h b { color: #b06ad8; }
+body.cyth .cy-log, body.cyth .cy-calh b { color: #9b4fc9; }
+body.cyth .tabs, body.cyth nav.tabbar { background: rgba(255, 255, 255, .88); }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -2310,13 +2325,13 @@ function cyRing(m) {
   var seg = function (a, b, col, w) { if (b < a) return; var s = (a - 1) / L * C, len = (b - a + 1) / L * C - 3; arcs += '<circle r="' + R + '" cx="110" cy="110" fill="none" stroke="' + col + '" stroke-width="' + (w || 14) + '" stroke-linecap="round" stroke-dasharray="' + Math.max(1, len).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-s).toFixed(1) + '"/>'; };
   var cy = m.cur, d0 = m.last.s;
   seg(1, dayDiff(d0, cy.pe) + 1, '#ff6f91');
-  seg(dayDiff(d0, cy.ws) + 1, dayDiff(d0, cy.we) + 1, '#9fe3d7');
-  seg(dayDiff(d0, cy.fs) + 1, dayDiff(d0, cy.fe) + 1, '#2bb3a3');
+  seg(dayDiff(d0, cy.ws) + 1, dayDiff(d0, cy.we) + 1, '#e2d2ff');
+  seg(dayDiff(d0, cy.fs) + 1, dayDiff(d0, cy.fe) + 1, '#a974f0');
   var ovd = dayDiff(d0, cy.ov) + 1, ang = function (n) { return ((n - .5) / L) * 2 * Math.PI - Math.PI / 2; };
   var dot = function (n, r, f, s) { var a = ang(n); return '<circle cx="' + (110 + R * Math.cos(a)).toFixed(1) + '" cy="' + (110 + R * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + f + '"' + (s ? ' stroke="#fff" stroke-width="4"' : '') + '/>'; };
   var today = Math.min(m.day, L);
   return '<svg class="cy-ring" viewBox="0 0 220 220" aria-hidden="true"><circle r="' + R + '" cx="110" cy="110" fill="none" stroke="#f1eef8" stroke-width="14"/><g class="cy-arcs" transform="rotate(-90 110 110)">' + arcs + '</g>' +
-    dot(ovd, 5, '#0f8f80') + '<g class="cy-now">' + dot(today, 11, '#1c1b22', true) + '</g></svg>';
+    dot(ovd, 5, '#6b2fc4') + '<g class="cy-now">' + dot(today, 11, '#1c1b22', true) + '</g></svg>';
 }
 function cyStatus(m) {
   var g = m.c.set.obj || 'evitar', info = cyDayInfo(m, T), t = '', s = '', tone = 'n';
@@ -2447,7 +2462,7 @@ function renderChrome() {
   if (pv) { var key = S.view + '|' + JSON.stringify(PROFILE[GAB] || 0).length + '|' + JSON.stringify(PROFILE[MAR] || 0).length; if (pv.dataset.k !== key) { pv.dataset.k = key; pv.innerHTML = avatarView(S.view, 36); pv.setAttribute('aria-label', 'Perfil: ' + viewName(S.view) + '. Trocar de perfil'); } }
   document.body.classList.toggle('planro', planRO());
   document.body.classList.toggle('viewother', S.view !== ME && S.tab !== 'mercado');
-  var tc = $('#tab-ciclo'); if (tc) tc.hidden = ME !== MAR;
+  var tc = $('#tab-ciclo'); if (tc) tc.hidden = ME !== MAR; document.body.classList.toggle('cyth', S.tab === 'ciclo');
   var contas = S.tab === 'ciclo' || (S.tab === 'lanc' && S.cscope === 'todos') || (S.tab === 'mercado' && S.msub === 'precos');
   $('#prev').hidden = contas; $('#next').hidden = contas;
   var proj = S.tab === 'relatorio' && S.period === 'proj';
