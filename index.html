@@ -2220,8 +2220,9 @@ function mercadoBolso(m) {
   return { gasto: g, acougue: r2(acg), est: r2(est), ticket: tf.total, tbase: tf.base, extras: tf.extras, exInfo: exInfo, bolso: bolso, sobra: sobra, bolsoPrev: Math.max(0, r2(bolso + Math.max(0, est - sobra))), bolsoItens: bolsoItens, direto: direto, diretoV: dir };
 }
 /* para o Plano: média do que saiu do bolso no mercado, em todos os meses com compras até o mês visto */
+var MKT_FROM = '2026-12'; /* a conta do bolso começou a ser acompanhada em dez/2026 */
 function mercadoPlan(m) {
-  var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista <= m && x.comprado) ms[x.lista] = 1; });
+  var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista >= MKT_FROM && x.lista <= m && x.comprado) ms[x.lista] = 1; });
   var ks = Object.keys(ms); if (!ks.length) return { v: 0, n: 0 };
   return { v: r2(sum(ks, function (mm) { return mercadoBolso(mm).bolso; }) / ks.length), n: ks.length };
 }
