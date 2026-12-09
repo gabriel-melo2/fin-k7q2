@@ -2219,12 +2219,11 @@ function mercadoBolso(m) {
   var dir = r2(sum(direto, itemVal));
   return { gasto: g, acougue: r2(acg), est: r2(est), ticket: tf.total, tbase: tf.base, extras: tf.extras, exInfo: exInfo, bolso: bolso, sobra: sobra, bolsoPrev: Math.max(0, r2(bolso + Math.max(0, est - sobra))), bolsoItens: bolsoItens, direto: direto, diretoV: dir };
 }
-/* para o Plano: o maior valor que já saiu do bolso no mercado (margem de folga) */
+/* para o Plano: média do que saiu do bolso no mercado, em todos os meses com compras até o mês visto */
 function mercadoPlan(m) {
-  var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista <= m) ms[x.lista] = 1; });
-  var best = { v: 0, m: m }; Object.keys(ms).forEach(function (mm) { var b = mercadoBolso(mm).bolso; if (b > best.v) best = { v: b, m: mm }; });
-  var cur = mercadoBolso(m).bolso; if (cur > best.v) best = { v: cur, m: m };
-  return best;
+  var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista <= m && x.comprado) ms[x.lista] = 1; });
+  var ks = Object.keys(ms); if (!ks.length) return { v: 0, n: 0 };
+  return { v: r2(sum(ks, function (mm) { return mercadoBolso(mm).bolso; }) / ks.length), n: ks.length };
 }
 function tktCard(p) {
   var html = '';
@@ -2337,7 +2336,7 @@ function setPct(b, v) {
 function viewPlan() {
   var m = S.month, base = planBase(), mor = moradiaFixa(m);
   var morPct = base > 0 ? mor.v / base * 100 : 0, usedPct = 0;
-  var mk = mercadoBolso(m), mkp = mercadoPlan(m); mk.planV = mkp.v; mk.planM = mkp.m; if (S.view !== GAB && S.view !== 'casal') mk = { gasto: 0, acougue: 0, est: 0, ticket: TICKET, bolso: 0, sobra: 0, bolsoPrev: 0, planV: 0, planM: m };
+  var mk = mercadoBolso(m), mkp = mercadoPlan(m); mk.planV = mkp.v; mk.planN = mkp.n; if (S.view !== GAB && S.view !== 'casal') mk = { gasto: 0, acougue: 0, est: 0, ticket: TICKET, bolso: 0, sobra: 0, bolsoPrev: 0, planV: 0, planN: 0 };
   PLAN_DEF.forEach(function (b) { usedPct += b.id === 'mercado' ? (base > 0 ? mk.planV / base * 100 : 0) : planPct(b); });
   var livreV = Math.round((base - mor.v - base * usedPct / 100) * 100) / 100, livrePct = Math.round(livreV / base * 1000) / 10;
   var guardaPct = planPct(planB('reserva')) + planPct(planB('poupanca')), guardaV = Math.round(base * guardaPct / 100 * 100) / 100;
@@ -2361,7 +2360,7 @@ function viewPlan() {
       if (S.view !== GAB && S.view !== 'casal') return;
       html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>🛒 Mercado</span><span class="fixo">automático</span></div>' +
         '<div class="pls"><span><b>' + money(mk.planV) + '</b> reservados</span><span><b>' + pf(Math.round((base > 0 ? mk.planV / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
-        '<small class="flat">Maior valor que já saiu do bolso no mercado' + (mk.planV > 0 ? ' (' + MESL[+mk.planM.slice(5) - 1] + '/' + mk.planM.slice(0, 4) + ')' : '') + ', para sobrar folga. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(mk.bolso) + '.</small>' +
+        '<small class="flat">Média do que saiu do bolso no mercado' + (mk.planN ? ' em ' + mk.planN + (mk.planN === 1 ? ' mês' : ' meses') + ' com compras' : '') + '. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(mk.bolso) + '.</small>' +
         '<small class="flat">Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
       return;
     }
