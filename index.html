@@ -2224,7 +2224,7 @@ var MKT_FROM = '2026-12'; /* a conta do bolso começou a ser acompanhada em dez/
 function mercadoPlan(m) {
   var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista >= MKT_FROM && x.lista <= m && x.comprado) ms[x.lista] = 1; });
   var ks = Object.keys(ms); if (!ks.length) return { v: 0, n: 0 };
-  return { v: r2(sum(ks, function (mm) { return mercadoBolso(mm).bolso; }) / ks.length), n: ks.length };
+  return { v: r2(sum(ks, function (mm) { var b = mercadoBolso(mm); return b.bolso + b.diretoV; }) / ks.length), n: ks.length };
 }
 function tktCard(p) {
   var html = '';
@@ -2239,7 +2239,7 @@ function tktCard(p) {
     (tk.bolso > 0 ? '<button class="tkr res bad tkbtn" data-a="mbolso"><span>Saiu do seu bolso <small>ver itens</small></span><b class="num">' + money(tk.bolso) + '</b></button>' + (tk.sobra > 0 ? '<div class="tkr"><span>Ainda resta nos tickets</span><b class="num">' + money(tk.sobra) + '</b></div>' : '')
       : '<div class="tkr res good"><span>Sobra no ticket</span><b class="num">' + money(tk.sobra) + '</b></div>') +
     (tk.diretoV > 0 ? '<button class="tkr tkbtn" data-a="mbolso"><span>Debitado direto da conta <small>' + tk.direto.length + (tk.direto.length === 1 ? ' item' : ' itens') + ', fora do ticket</small></span><b class="num">' + money(tk.diretoV) + '</b></button>' : '') +
-    '<p class="note" style="margin:6px 0 0">' + (tk.est > 0 ? 'Se comprar o que falta (' + money(tk.est) + '), o bolso vai para ' + money(tk.bolsoPrev) + '. ' : '') + 'Entra sozinho em Plano › Mercado. Ração dos gatos não conta no ticket.</p></div>';
+    '<p class="note" style="margin:6px 0 0">' + (tk.est > 0 ? 'Se comprar o que falta (' + money(tk.est) + '), o bolso vai para ' + money(tk.bolsoPrev) + '. ' : '') + 'Entra sozinho em Plano › Mercado (com a ração). Ração dos gatos não usa o ticket.</p></div>';
   return html;
 }
 function bolsoSheetHtml() {
@@ -2361,7 +2361,7 @@ function viewPlan() {
       if (S.view !== GAB && S.view !== 'casal') return;
       html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>🛒 Mercado</span><span class="fixo">automático</span></div>' +
         '<div class="pls"><span><b>' + money(mk.planV) + '</b> reservados</span><span><b>' + pf(Math.round((base > 0 ? mk.planV / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
-        '<small class="flat">Média do que saiu do bolso no mercado' + (mk.planN ? ' em ' + mk.planN + (mk.planN === 1 ? ' mês' : ' meses') + ' com compras' : '') + '. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(mk.bolso) + '.</small>' +
+        '<small class="flat">Média do que saiu da conta no mercado, ração incluída' + (mk.planN ? ' em ' + mk.planN + (mk.planN === 1 ? ' mês' : ' meses') + ' com compras' : '') + '. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(r2(mk.bolso + (mk.diretoV || 0))) + '.</small>' +
         '<small class="flat">Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
       return;
     }
