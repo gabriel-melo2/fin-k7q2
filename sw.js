@@ -1,11 +1,16 @@
-var V = 'cf-v22';
+var V = 'cf-v23';
 var SHELL = ['./', 'index.html', 'shim.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () { /* arquivo ausente não impede a instalação */ }); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V && k !== 'cf-notif'; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; /* Google e fontes passam direto */
-  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(function (r) { var cp = r.clone(); caches.open(V).then(function (c) { c.put(e.request, cp); }); return r; }).catch(function () { return caches.match(e.request).then(function (m) { return m || caches.match('index.html'); }); }));
+  /* rede primeiro (versão sempre nova), mas se a internet estiver lenta usa o que está guardado depois de 3,5 s */
+  var net = fetch(e.request, { cache: 'no-cache' }).then(function (r) { if (r && r.ok) { var cp = r.clone(); caches.open(V).then(function (c) { c.put(e.request, cp); }); } return r; });
+  e.respondWith(new Promise(function (ok, bad) {
+    var done = false, t = setTimeout(function () { caches.match(e.request).then(function (m) { if (m && !done) { done = true; ok(m); } }); }, 3500);
+    net.then(function (r) { clearTimeout(t); if (!done) { done = true; ok(r); } }).catch(function () { clearTimeout(t); caches.match(e.request).then(function (m) { if (done) return; done = true; m ? ok(m) : bad(new Error('offline')); }); });
+  }));
 });
 
 /* ---------- lembretes sem servidor ----------

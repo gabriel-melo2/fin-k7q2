@@ -57,6 +57,19 @@
     '.cfp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--ink,#111) 6%,transparent);border:0;color:inherit;font:600 15px Inter,system-ui,sans-serif;text-align:left;width:100%;cursor:pointer}',
     '.cfp-row small{display:block;font-weight:400;color:var(--muted,#777);margin-top:2px}',
     '.cfp-pill{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--axis,#ddd)}',
+    '.cfp-pill{flex:none;white-space:nowrap}.cfp-row>span:first-child{flex:1;min-width:0}',
+    '.cfp-sheet{animation:cfpfade .28s ease-out both}.cfp-card{animation:cfpup .46s cubic-bezier(.2,.9,.25,1.12) both}',
+    '.cfp-card>*{animation:cfprow .42s cubic-bezier(.2,.8,.2,1) both}',
+    '.cfp-card>*:nth-child(2){animation-delay:.05s}.cfp-card>*:nth-child(3){animation-delay:.09s}.cfp-card>*:nth-child(4){animation-delay:.13s}.cfp-card>*:nth-child(5){animation-delay:.17s}.cfp-card>*:nth-child(6){animation-delay:.21s}.cfp-card>*:nth-child(7){animation-delay:.25s}.cfp-card>*:nth-child(n+8){animation-delay:.29s}',
+    '.cfp-sheet.quiet,.cfp-sheet.quiet .cfp-card,.cfp-sheet.quiet .cfp-card>*{animation:none}',
+    '.cfp-sheet.bye{animation:cfpfadeo .26s ease-in forwards}.cfp-sheet.bye .cfp-card{animation:cfpdown .26s ease-in forwards}',
+    '.cfp-row{transition:transform .15s,background .2s}.cfp-row:active{transform:scale(.98)}',
+    '.cfp-card::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:rgba(28,27,34,.14);margin:-12px auto 6px}',
+    '.cfp-gear svg{transition:transform .6s cubic-bezier(.3,1.4,.4,1)}.cfp-gear.spin svg{transform:rotate(120deg)}',
+    '@keyframes cfpfade{from{background:rgba(0,0,0,0)}}@keyframes cfpfadeo{to{background:rgba(0,0,0,0)}}',
+    '@keyframes cfpup{from{transform:translateY(100%)}}@keyframes cfpdown{to{transform:translateY(100%)}}',
+    '@keyframes cfprow{from{opacity:0;transform:translateY(14px)}}',
+    '@media (prefers-reduced-motion:reduce){.cfp-sheet,.cfp-card,.cfp-card>*{animation:none!important}}',
     '.cfp-pill.on{background:#7b6cf6;color:#fff}'
   ].join('');
   document.head.appendChild(st);
@@ -239,7 +252,7 @@
   if (ls.get('notif') === '1' && navigator.serviceWorker) navigator.serviceWorker.ready.then(function (r) { if (r.periodicSync) return r.periodicSync.register('cf-lembretes', { minInterval: 4 * 3600e3 }).then(function () { ls.set('nsync', '1'); }); }).catch(function () { /* */ });
 
   /* ---------- engrenagem e ajustes ---------- */
-  function openSettings() {
+  function openSettings(quiet) {
     var sup = lockSupported;
     var sh = el('<div class="cfp-sheet"><div class="cfp-card" role="dialog" aria-modal="true"><h3>Ajustes do app</h3>' +
       '<button class="cfp-row" data-k="lock"><span>Bloqueio por digital<small>' + (sup ? 'Pede a digital só quando o app ficou fechado ou em segundo plano por mais de ' + graceMin() + ' min.' : 'Este navegador não oferece desbloqueio.') + '</small></span><span class="cfp-pill' + (lockOn() ? ' on' : '') + '">' + (lockOn() ? 'Ativado' : 'Desativado') + '</span></button>' +
@@ -250,21 +263,23 @@
       '<button class="cfp-row" data-k="upd"><span>Atualizar o app<small>Baixa a versão mais recente agora.</small></span></button>' +
       '<button class="cfp-row" data-k="x"><span>Fechar</span></button><small id="cfp-msg" style="text-align:center;color:var(--muted,#777)"></small></div></div>');
     var msg = sh.querySelector('#cfp-msg');
+    if (quiet) sh.classList.add('quiet');
+    function closeSh() { if (sh.classList.contains('bye')) return; sh.classList.add('bye'); setTimeout(function () { sh.remove(); }, 280); }
     sh.onclick = async function (e) {
-      if (e.target === sh) return sh.remove();
+      if (e.target === sh) return closeSh();
       var b = e.target.closest('[data-k]'); if (!b) return; var k = b.dataset.k;
-      if (k === 'x') return sh.remove();
-      if (k === 'grace') { var i = GRACE_OPTS.indexOf(graceMin()); ls.set('grace', String(GRACE_OPTS[(i + 1) % GRACE_OPTS.length])); sh.remove(); return openSettings(); }
+      if (k === 'x') return closeSh();
+      if (k === 'grace') { var i = GRACE_OPTS.indexOf(graceMin()); ls.set('grace', String(GRACE_OPTS[(i + 1) % GRACE_OPTS.length])); sh.remove(); return openSettings(true); }
       if (k === 'lock') {
         if (!sup) return;
         try {
           if (lockOn()) { await verify(); ls.del('lockid'); } else { await enableLock(); }
-          sh.remove(); openSettings();
+          sh.remove(); openSettings(true);
         } catch (er) { msg.textContent = 'Não foi possível alterar o bloqueio. Confira se o celular tem digital ou PIN configurado.'; }
       }
       if (k === 'notif') {
         try {
-          if (notifOn()) { ls.del('notif'); try { var r0 = await swReg(); if (r0 && r0.periodicSync) await r0.periodicSync.unregister('cf-lembretes'); } catch (er) { /* */ } sh.remove(); return openSettings(); }
+          if (notifOn()) { ls.del('notif'); try { var r0 = await swReg(); if (r0 && r0.periodicSync) await r0.periodicSync.unregister('cf-lembretes'); } catch (er) { /* */ } sh.remove(); return openSettings(true); }
           if (!('Notification' in window) || !navigator.serviceWorker) { msg.textContent = 'Este navegador não mostra notificações.'; return; }
           var perm = await Notification.requestPermission();
           if (perm !== 'granted') { msg.textContent = 'Permissão negada. Libere em Configurações do Android › Apps › Controle Financeiro › Notificações.'; return; }
@@ -275,7 +290,7 @@
           ls.set('nsync', okSync ? '1' : '0');
           if (window.cfLembretes) window.cfLembretes();
           if (reg.active) reg.active.postMessage({ t: 'teste' });
-          sh.remove(); openSettings();
+          sh.remove(); openSettings(true);
         } catch (er) { msg.textContent = 'Não foi possível ativar as notificações.'; }
         return;
       }
@@ -292,7 +307,7 @@
     var top = document.querySelector('.top');
     if (top) {
       var g = el('<button class="ib cfp-gear" type="button" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>');
-      g.onclick = openSettings; top.style.position = top.style.position || 'sticky'; top.appendChild(g);
+      g.onclick = function () { g.classList.remove('spin'); void g.offsetWidth; g.classList.add('spin'); setTimeout(function () { g.classList.remove('spin'); }, 700); openSettings(); }; top.style.position = top.style.position || 'sticky'; top.appendChild(g);
     }
   });
 

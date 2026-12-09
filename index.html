@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="theme-color" content="#f6f5fa"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><script src="config.js"></script><script src="shim.js"></script></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://sheets.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f5fa"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><script src="config.js"></script><script src="shim.js"></script></head><body>
 <title>Controle Financeiro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1101,6 +1101,42 @@ body.cyth .tabs, body.cyth nav.tabbar { background: rgba(255, 255, 255, .88); }
 .sald-r { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sald-r span { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .sald-r small { font-size: 12px; color: var(--muted); }
 .sald-r b { font: 700 16px var(--f-display); } .sald-r em { font-style: normal; font-size: 12px; color: var(--ink2); }
+
+/* card do mercado em tons claros, como o resto do app */
+.mcard { background: linear-gradient(150deg, #ffffff 0%, #f3efff 55%, #fff3e8 120%); color: var(--ink); box-shadow: 0 10px 28px -20px rgba(91, 75, 214, .45); }
+.mcard .cap { color: var(--ink2); } .mcard .big { color: var(--ink); }
+.mcard .bar { background: #ebe6fb; } .mcard .bar i { background: linear-gradient(90deg, #a99bff, #7b6cf6); }
+.mcard p { color: var(--ink2); } .mcard p b { color: var(--ink); }
+.mcard .msplit > .mtile, .mcard .msplit > div { background: rgba(255, 255, 255, .85); border: 1px solid #ece7fb; backdrop-filter: none; }
+.mcard .msplit > .mtile[aria-pressed="true"] { background: #fff; border-color: #7b6cf6; box-shadow: 0 0 0 2px rgba(123, 108, 246, .18); }
+.mcard .msplit .cap { color: var(--ink2); } .mcard .msplit b { color: var(--ink); } .mcard .msplit small { color: var(--muted); }
+.mcard .prog.dark .bar { background: #ebe6fb; } .mcard .prog.dark p { color: var(--ink2); }
+.tkline span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .tkline small { color: var(--muted); }
+.tked { padding: 0; font-size: 13px; }
+.tkdel { width: 26px; height: 26px; min-width: 26px; } .tkdel svg { width: 14px; height: 14px; }
+.tkx b { color: #23824d; }
+.tkadd { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed #d9d2f7; background: #faf8ff; color: #5b4bd6; border-radius: 14px; padding: 10px; font: 600 14px inherit; cursor: pointer; transition: background .2s, transform .15s; }
+.tkadd:active { transform: scale(.98); background: #f1edff; } .tkadd svg { width: 16px; height: 16px; }
+
+/* balão de ideia */
+.ibub { position: fixed; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); z-index: 60; display: flex; gap: 10px; align-items: flex-end; max-width: 520px; margin: 0 auto; animation: ibin .55s cubic-bezier(.2, .9, .25, 1.2) both; }
+.ibub.bye { animation: ibout .3s ease-in forwards; }
+.ibub-av { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #ffd27a, #ffb36b); box-shadow: 0 8px 18px -8px rgba(230, 140, 40, .7); animation: ibwob 2.4s ease-in-out .6s infinite; }
+.ibub-av svg { width: 24px; height: 24px; fill: none; stroke: #7a4300; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ibub-c { position: relative; flex: 1; min-width: 0; background: #fff; border-radius: 22px 22px 22px 6px; padding: 12px 14px 12px; box-shadow: 0 18px 40px -18px rgba(40, 30, 90, .45), 0 2px 6px rgba(40, 30, 90, .06); }
+.ibub-c::before { content: ""; position: absolute; left: -7px; bottom: 10px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); border-radius: 3px; }
+.ibub-k { color: var(--muted); font-size: 11.5px; font-weight: 700; } .ibub-c b { display: block; font-size: 15px; line-height: 1.25; margin: 2px 26px 4px 0; }
+.ibub-c p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink2); }
+.ibub-a { display: flex; gap: 8px; margin-top: 10px; }
+.ibub-a button { border: 0; border-radius: 999px; padding: 8px 14px; font: 700 13px inherit; cursor: pointer; background: #f1eef8; color: var(--ink); }
+.ibub-a button:first-child { background: #1c1b22; color: #fff; }
+.ibub-x { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--muted); }
+.ibub-x svg { width: 16px; height: 16px; }
+.ibub-c .ibub-x { right: 6px; top: 6px; }
+@keyframes ibin { from { opacity: 0; transform: translateY(26px) scale(.92); } }
+@keyframes ibout { to { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes ibwob { 0%, 100% { transform: rotate(0); } 8% { transform: rotate(-12deg); } 16% { transform: rotate(10deg); } 24% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .ibub, .ibub-av { animation: none; } }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -1806,14 +1842,18 @@ function viewInicio() {
   html += nxt.length ? '<div class="list">' + nxt.map(function (l) { return rowHtml(l, { due: true }); }).join('') + '</div>' : emptyHtml('Tudo pago em ' + MESL[p[1] - 1], 'Nenhuma conta pendente neste mês.');
   html += '</section>';
   /* blocos */
-  var np = nextPay(), real = Math.round((sum(mAll.filter(function (l) { return l.data <= T; }), function (l) { return l.receita; }) - sum(mAll.filter(function (l) { return !isPend(l); }), function (l) { return l.despesa; })) * 100) / 100;
+  var np = nextPay();
+  /* dinheiro na conta: o que entrou até hoje − o que saiu da conta. Compra no cartão só sai da conta quando a fatura é paga */
+  var saiuConta = function (l) { return !isPend(l) && (l.conta === 'Conta' || !/cart[aã]o/i.test(l.conta || '') || isCard(l)); };
+  var real = Math.round((sum(mAll.filter(function (l) { return l.data <= T && !isPend(l); }), function (l) { return l.receita; }) - sum(mAll.filter(saiuConta), function (l) { return l.despesa; })) * 100) / 100;
+  var guardado = sum(mAll.filter(function (l) { return l.tipo === 'Despesa' && !isPend(l) && /^(Poupan|Investimento|Reserva)/.test(l.cat || ''); }), function (l) { return l.despesa; });
   var dg = debtGroups(), gp = planPct(planB('reserva')) + planPct(planB('poupanca'));
   var tile = function (a, t, ic, lab, v, sm) { return '<button class="htile" data-a="' + a + '"' + (t ? ' data-t="' + t + '"' : '') + '><span class="ht-i"><svg class="i" viewBox="0 0 24 24"><path d="' + ic + '"/></svg></span><small>' + lab + '</small><b class="num">' + v + '</b><span class="ht-s">' + sm + '</span></button>'; };
   html += '<div class="htiles">' +
-    (cur ? tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Em conta hoje', (real < 0 ? '− ' : '') + kmoney(Math.abs(real)), 'recebido − pago') : tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Entrou no mês', kmoney(rec), money(des) + ' saiu')) +
+    (cur ? tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Em conta hoje', (real < 0 ? '− ' : '') + kmoney(Math.abs(real)), 'entrou − saiu da conta') : tile('tab', 'lanc', 'M3 7h18v12H3zM3 10h18M16 15h2', 'Entrou no mês', kmoney(rec), money(des) + ' saiu')) +
     tile('tab', 'relatorio', 'M12 7v5l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'Próximo salário', !np ? '—' : np.n === 0 ? 'Hoje' : np.n === 1 ? 'Amanhã' : np.n + ' dias', np ? (antMode() ? 'dia ' + dm(np.d) + ' · paga ' + MESL[+addMonths(np.d.slice(0, 7), 1).slice(5) - 1] : 'dia ' + +np.d.slice(8) + ' de ' + MESL[+np.d.slice(5, 7) - 1]) : '') +
     (dg.length ? tile('debts', '', 'M4 17l5-5 4 4 7-8M15 8h5v5', 'Quando quito', mesAno(dg[dg.length - 1].last), dg.length + (dg.length === 1 ? ' dívida' : ' dívidas')) : tile('tab', 'contas', 'M5 12l4 4 10-10', 'Dívidas', 'Nenhuma', 'tudo em dia')) +
-    tile('tab', 'relatorio', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z', 'Guardo por mês', kmoney(planBase() * gp / 100), pf(gp) + '% do salário') + '</div>';
+    tile('tab', 'relatorio', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z', 'Guardado em ' + MESL[p[1] - 1], kmoney(guardado), 'meta ' + kmoney(planBase() * gp / 100) + ' (' + pf(gp) + '%)') + '</div>';
   return html;
 }
 var DOW_L = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
@@ -2094,7 +2134,12 @@ function relSeg() {
   return '<div class="seg2" role="group" aria-label="Plano"><button data-a="period" data-p="plano" aria-pressed="' + (S.period !== 'proj') + '">Distribuição</button><button data-a="period" data-p="proj" aria-pressed="' + (S.period === 'proj') + '">Projeção</button></div>';
 }
 /* ---------- ticket alimentação x mercado ---------- */
-var TICKET = 492; /* vale-alimentação que cai todo dia 5 */
+var TICKET = 492; /* vale-alimentação que cai todo dia 5 (valor padrão; o app guarda reajustes e extras em Config › ticket) */
+var TKCFG = { hist: [], extras: [] };
+function ticketBase(m) { var v = TICKET; (TKCFG.hist || []).slice().sort(function (a, b) { return a.de < b.de ? -1 : 1; }).forEach(function (x) { if (x.de <= m) v = x.v; }); return v; }
+function ticketExtras(m) { return (TKCFG.extras || []).filter(function (x) { return x.m === m; }); }
+function ticketFor(m) { var b = ticketBase(m), ex = ticketExtras(m); return { base: b, extras: ex, total: r2(b + sum(ex, function (x) { return x.v; })) }; }
+function saveTicket() { var json = JSON.stringify(TKCFG), ref = db.collection('config').doc('ticket'); enqueue(function () { return ref.set({ json: json }); }); }
 function r2(n) { return Math.round(n * 100) / 100; }
 function mercadoBolso(m) {
   var g = 0, est = 0;
@@ -2106,7 +2151,49 @@ function mercadoBolso(m) {
   var acg = 0;
   items.forEach(function (l) { if (l.tipo === 'Despesa' && ym(l.ef || l.data) === m && /a[çc]ougue/i.test(l.sub || '')) acg += l.despesa || 0; });
   g = r2(g + acg); est = r2(est);
-  return { gasto: g, acougue: r2(acg), est: est, ticket: TICKET, bolso: Math.max(0, r2(g - TICKET)), sobra: Math.max(0, r2(TICKET - g)), bolsoPrev: Math.max(0, r2(g + est - TICKET)) };
+  var tf = ticketFor(m), TK = tf.total;
+  return { gasto: g, acougue: r2(acg), est: est, ticket: TK, tbase: tf.base, extras: tf.extras, bolso: Math.max(0, r2(g - TK)), sobra: Math.max(0, r2(TK - g)), bolsoPrev: Math.max(0, r2(g + est - TK)) };
+}
+function tktCard(p) {
+  var html = '';
+  var tk = mercadoBolso(S.month);
+  var tkEd = ME === GAB && S.view !== 'casal';
+  html += '<div class="tkt"><div class="tkh"><span class="cap">🎟️ Ticket de ' + MESL[p[1] - 1] + '</span><b class="num">' + money(tk.ticket) + '</b></div>' +
+    '<div class="tkr tkline"><span>Mensal · cai dia 5' + (tkEd ? ' <button class="link tked" data-a="tkval">alterar</button>' : '') + '</span><b class="num">' + money(tk.tbase) + '</b></div>' +
+    tk.extras.map(function (x) { return '<div class="tkr tkline tkx"><span>' + esc(x.d) + ' <small>' + dm(x.dt) + '</small>' + (tkEd ? ' <button class="ib tkdel" data-a="tkdel" data-id="' + x.id + '" aria-label="Remover ' + esc(x.d) + '">' + ico('x') + '</button>' : '') + '</span><b class="num">+ ' + money(x.v) + '</b></div>'; }).join('') +
+    (tkEd ? '<button class="tkadd" data-a="tkextra">' + ico('plus') + 'Lançar ticket extra</button>' : '') +
+    '<div class="tkr"><span>Gasto no mercado' + (tk.acougue > 0 ? ' <small>(com açougue ' + money(tk.acougue) + ')</small>' : '') + '</span><b class="num">− ' + money(tk.gasto) + '</b></div>' +
+    '<div class="tkbar"><i style="width:' + Math.min(100, Math.round(tk.gasto / tk.ticket * 100)) + '%"></i></div>' +
+    '<div class="tkr res ' + (tk.bolso > 0 ? 'bad' : 'good') + '"><span>' + (tk.bolso > 0 ? 'Sai do seu bolso' : 'Sobra no ticket') + '</span><b class="num">' + money(tk.bolso > 0 ? tk.bolso : tk.sobra) + '</b></div>' +
+    '<p class="note" style="margin:6px 0 0">' + (tk.est > 0 ? 'Se comprar o que falta (' + money(tk.est) + '), o bolso vai para ' + money(tk.bolsoPrev) + '. ' : '') + 'Entra sozinho em Plano › Mercado. Ração dos gatos não conta no ticket.</p></div>';
+  return html;
+}
+function tkSheetHtml(mode) {
+  if (mode === 'tkval') return '<div class="sheet-h"><h2>Valor do ticket</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div>' +
+    '<label class="field"><span>Novo valor mensal</span><input id="tk-v" inputmode="decimal" value="' + fmtInput(ticketBase(S.month)) + '"></label>' +
+    '<label class="field"><span>Vale a partir de</span><input id="tk-de" type="month" value="' + S.month + '"></label>' +
+    '<p class="note">Os meses anteriores continuam com o valor antigo.</p><button class="btn primary" data-a="tksave" style="width:100%">Salvar valor</button>';
+  return '<div class="sheet-h"><h2>Ticket extra</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div>' +
+    '<label class="field"><span>Descrição</span><input id="tk-d" maxlength="40" value="Ticket de Natal"></label>' +
+    '<div class="cy-two"><label class="field"><span>Valor</span><input id="tk-v" inputmode="decimal" placeholder="0,00"></label><label class="field"><span>Data</span><input id="tk-dt" type="date" value="' + (ym(T) === S.month ? T : S.month + '-01') + '"></label></div>' +
+    '<p class="note">Soma no ticket do mês da data e diminui o que sai do bolso no mercado.</p><button class="btn primary" data-a="tkxsave" style="width:100%">Lançar ticket extra</button>';
+}
+function tkAction(a, t) {
+  if (a === 'tkval' || a === 'tkextra') { openSheet(a); return true; }
+  if (a === 'tksave') {
+    var v = parseValor($('#tk-v').value), de = $('#tk-de').value || S.month;
+    if (!(v > 0)) { toast('Informe o valor do ticket.'); return true; }
+    TKCFG.hist = (TKCFG.hist || []).filter(function (x) { return x.de !== de; }); TKCFG.hist.push({ de: de, v: v });
+    saveTicket(); closeSheet(); render(); celebrate('Ticket atualizado', money(v) + ' a partir de ' + MESL[+de.slice(5) - 1] + '.'); return true;
+  }
+  if (a === 'tkxsave') {
+    var v2 = parseValor($('#tk-v').value), d = ($('#tk-d').value || 'Ticket extra').trim(), dt = $('#tk-dt').value || T;
+    if (!(v2 > 0)) { toast('Informe o valor do ticket extra.'); return true; }
+    TKCFG.extras = TKCFG.extras || []; TKCFG.extras.push({ id: 'tx' + Date.now().toString(36), m: ym(dt), dt: dt, v: v2, d: d });
+    saveTicket(); closeSheet(); render(); celebrate('Ticket lançado', d + ' · ' + money(v2)); return true;
+  }
+  if (a === 'tkdel') { TKCFG.extras = (TKCFG.extras || []).filter(function (x) { return x.id !== t.dataset.id; }); saveTicket(); render(); toast('Ticket extra removido.'); return true; }
+  return false;
 }
 /* ---------- plano: distribuição do salário em percentuais ---------- */
 var PLAN_BASE = 6200;
@@ -2137,6 +2224,7 @@ function onCfg(snap) {
     if (d.id === 'plano') PLANS[GAB] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
     else if (d.id.indexOf('plano:') === 0) PLANS[d.id.slice(6)] = { pct: o.pct || {}, base: o.base == null ? null : o.base };
     else if (d.id.indexOf('perfil:') === 0) PROFILE[d.id.slice(7)] = o;
+    else if (d.id === 'ticket') TKCFG = { hist: o.hist || [], extras: o.extras || [] };
     else if (d.id.indexOf('ciclo:') === 0) CYC[d.id.slice(6)] = { days: o.days || {}, set: o.set || {} };
   });
   PLAN = planForView();
@@ -2192,7 +2280,7 @@ function viewPlan() {
     '<div class="pls"><span><b>' + (livreV < 0 ? '− ' : '') + money(Math.abs(livreV)) + '</b> por mês</span><span><b>' + (livrePct < 0 ? '− ' : '') + pf(Math.abs(livrePct)) + '%</b> do salário</span></div>' +
     '<small class="' + (livreV < 0 ? 'bad' : 'flat') + '">' + (livreV < 0 ? 'Os percentuais somados passam do salário. Reduza algum deles.' : 'Lazer, restaurantes, compras e o que não for essencial. É o que sobra depois de todo o resto.') + '</small></div>';
   html += '</section><button class="btn ghost" data-a="preset" style="width:100%">Voltar para a sugestão de percentuais</button>';
-  html += '<p class="note">Aqui é um plano, não uma comparação com o que está lançado. Só a moradia vem dos lançamentos, porque é um valor fixo todo mês.' + (S.view === MAR ? '' : ' O mercado é automático: gasto do mês menos o ticket de ' + money(TICKET) + '.') + ' Sugestão para o resto: despesas fixas 10%, reserva 10% e poupança 5%; o gasto livre fica com o restante.</p>';
+  html += '<p class="note">Aqui é um plano, não uma comparação com o que está lançado. Só a moradia vem dos lançamentos, porque é um valor fixo todo mês.' + (S.view === MAR ? '' : ' O mercado é automático: gasto do mês menos o ticket de ' + money(ticketFor(S.month).total) + '.') + ' Sugestão para o resto: despesas fixas 10%, reserva 10% e poupança 5%; o gasto livre fica com o restante.</p>';
   return html;
 }
 function viewRel() {
@@ -2253,7 +2341,37 @@ function ideias() {
   var small = mi.filter(function (l) { return (l.cat || '').indexOf('Alimenta') === 0 && /Delivery|Lanches|Caf[eé]|Salgado/i.test(l.sub || '') });
   var ss = sum(small, function (l) { return l.despesa; });
   if (small.length >= 3 && ss >= 80) out.push({ c: 'b', t: 'Lanches e delivery somam ' + money(ss), x: small.length + ' compras neste mês. Cortar metade deixa ' + money(Math.round(ss / 2)) + ' livres, sem mexer nas contas fixas.', a: 'tab', d: 'lanc' });
-  return out.slice(0, 4);
+  /* mercado acima do ticket */
+  if (S.view !== MAR) { var mkb = mercadoBolso(m); if (mkb.bolso >= 50) out.push({ c: 'b', t: 'Mercado passou do ticket em ' + money(mkb.bolso), x: 'Esse valor sai do seu bolso. Comparar marcas na aba Preços ou trocar o mercado de algumas categorias ajuda a voltar para dentro do ticket.', a: 'tab', d: 'mercado' }); }
+  out.forEach(function (o) { o.k = o.c + ':' + o.t.replace(/[\d.,]|R\$/g, '').trim().slice(0, 40) + '|' + m; });
+  return out.filter(function (o) { return !ideaHidden(o.k); }).slice(0, 4);
+}
+function ideaHide() { try { return JSON.parse(lsGet('ideaHide') || '{}'); } catch (e) { return {}; } }
+function ideaHidden(k) { var hd = ideaHide(); return hd[k] && hd[k] > Date.now(); }
+function ideaMute(k, days) { var hd = ideaHide(), now = Date.now(); Object.keys(hd).forEach(function (x) { if (hd[x] < now) delete hd[x]; }); hd[k] = now + days * 864e5; lsSet('ideaHide', JSON.stringify(hd)); }
+/* balão de ideia que aparece durante a navegação */
+var BUB = { last: 0, shown: {}, cur: null, timer: 0 };
+function maybeBubble() {
+  if (REDUCED && false) return;
+  if (S.view !== ME || sheet || ['lanc', 'mercado', 'relatorio'].indexOf(S.tab) < 0 || $('.ibub') || loading) return;
+  if (Date.now() - BUB.last < 90000) return;
+  var li = ideias().filter(function (o) { return !BUB.shown[o.k]; });
+  if (!li.length) return;
+  var pref = li.filter(function (o) { return o.d === S.tab; }), o = (pref.length ? pref : li)[0];
+  BUB.last = Date.now(); BUB.shown[o.k] = 1; BUB.cur = o;
+  var bulb = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+  var el = document.createElement('div'); el.className = 'ibub ibub--' + o.c; el.setAttribute('role', 'status');
+  el.innerHTML = '<span class="ibub-av" aria-hidden="true">' + bulb + '</span><div class="ibub-c"><small class="ibub-k">Uma ideia</small><b>' + esc(o.t) + '</b><p>' + esc(o.x) + '</p><div class="ibub-a"><button data-a="ibgo">Ver</button><button data-a="ibno">Não mostrar mais</button></div></div><button class="ibub-x" data-a="ibx" aria-label="Fechar">' + ico('x') + '</button>';
+  document.body.appendChild(el);
+  clearTimeout(BUB.timer); BUB.timer = setTimeout(function () { closeBubble(); }, 15000);
+}
+function closeBubble() { var el = $('.ibub'); if (!el) return; clearTimeout(BUB.timer); el.classList.add('bye'); setTimeout(function () { el.remove(); }, 320); }
+function bubAction(a) {
+  var o = BUB.cur;
+  if (a === 'ibx') { closeBubble(); return true; }
+  if (a === 'ibno') { if (o) ideaMute(o.k, 30); closeBubble(); toast('Essa ideia não aparece mais este mês.'); return true; }
+  if (a === 'ibgo') { closeBubble(); if (o) { if (o.a === 'debts') openSheet('debts'); else { if (o.d === 'lanc') S.filter = 'todos'; S.tab = o.d || 'inicio'; lsSet('tab', S.tab); window.scrollTo(0, 0); render(); } } return true; }
+  return false;
 }
 function ideiasHtml() {
   var li = ideias(); if (!li.length) return '';
@@ -2632,6 +2750,7 @@ function openSheet(mode, id) {
   document.body.classList.add('lock');
   if (mode === 'perfis') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Perfis">' + perfisHtml() + '</div></div>';
   else if (mode === 'debts') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Quanto falta para quitar">' + debtsHtml() + '</div></div>';
+  else if (mode === 'tkval' || mode === 'tkextra') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Ticket">' + tkSheetHtml(mode) + '</div></div>';
   else if (mode === 'cday') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Registrar o dia">' + cyDayHtml(id) + '</div></div>';
   else if (mode === 'month') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Escolher mês">' + monthHtml() + '</div></div>';
   else el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + (mode === 'edit' ? 'Editar lançamento' : 'Novo lançamento') + '">' + formHtml(d, mode) + '</div></div>';
@@ -2888,8 +3007,10 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a;
   if (a === 'scrim') { if (e.target === t) closeSheet(); return; }
   if (/^cy/.test(a) && cyAction(a, t)) return;
+  if (/^tk/.test(a) && tkAction(a, t)) return;
+  if (/^ib(go|no|x)$/.test(a) && bubAction(a)) return;
   switch (a) {
-    case 'tab': { if (t.dataset.t === 'contas') { S.filter = 'pendentes'; S.cscope = S.cscope || 'mes'; t = { dataset: { t: 'lanc' } }; } var TB = tabList(), dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
+    case 'tab': { if (t.dataset.t === 'contas') { S.filter = 'pendentes'; S.cscope = S.cscope || 'mes'; t = { dataset: { t: 'lanc' } }; } var TB = tabList(), dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); closeBubble(); setTimeout(maybeBubble, 2200); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
     case 'perfis': openSheet('perfis'); break;
     case 'pview': switchView(t.dataset.e, t.querySelector('.av,.avduo') || t); break;
     case 'pfsave': saveProfile(); break;
@@ -3196,7 +3317,7 @@ function viewLista() {
   if (!list.length) {
     html += emptyHtml('Lista de ' + MESL[p[1] - 1] + ' vazia', 'Digite o nome do produto acima. Informe quantidade, preço e mercado ao tocar no item, ou na hora da compra.',
       '');
-    return html + impCard;
+    return html + tktCard(p) + impCard;
   }
   var nOpen = list.filter(function (x) { return !x.comprado; }).length, nDone = list.length - nOpen;
   var stF = function (x) { return S.mstat === 'todos' || (S.mstat === 'abertos') === !x.comprado; };
@@ -3220,12 +3341,7 @@ function viewLista() {
   html += '<div class="mcard"><div><span class="cap">Gasto no mercado em ' + MESL[p[1] - 1] + esc(fl) + '</span><div class="big num">' + money(total) + '</div></div>' +
     '<div class="msplit"><button type="button" class="mtile" data-a="mdesc" data-s="desc" aria-pressed="' + (S.mdesc === 'desc') + '"><span class="cap"><i class="sd d1"></i>Descontado</span><b class="num">' + money(dTot) + '</b><small>' + bDesc.length + (bDesc.length === 1 ? ' item' : ' itens') + ' no pagamento</small></button><button type="button" class="mtile" data-a="mdesc" data-s="acomp" aria-pressed="' + (S.mdesc === 'acomp') + '"><span class="cap"><i class="sd d2"></i>Só acompanho</span><b class="num">' + money(aTot) + '</b><small>' + bAcomp.length + (bAcomp.length === 1 ? ' item' : ' itens') + ' só aqui</small></button></div>' +
     '<div class="prog dark"><div class="bar"><i style="width:' + pc + '%"></i></div><p><b>' + bought.length + '</b> de ' + list.length + ' itens comprados' + (est > 0 ? ' · previsto <b>' + money(est) + '</b> nos que faltam' : '') + '</p></div></div>';
-  var tk = mercadoBolso(S.month);
-  html += '<div class="tkt"><div class="tkh"><span class="cap">🎟️ Ticket · cai todo dia 5</span><b class="num">' + money(tk.ticket) + '</b></div>' +
-    '<div class="tkr"><span>Gasto no mercado' + (tk.acougue > 0 ? ' <small>(com açougue ' + money(tk.acougue) + ')</small>' : '') + '</span><b class="num">− ' + money(tk.gasto) + '</b></div>' +
-    '<div class="tkbar"><i style="width:' + Math.min(100, Math.round(tk.gasto / tk.ticket * 100)) + '%"></i></div>' +
-    '<div class="tkr res ' + (tk.bolso > 0 ? 'bad' : 'good') + '"><span>' + (tk.bolso > 0 ? 'Sai do seu bolso' : 'Sobra no ticket') + '</span><b class="num">' + money(tk.bolso > 0 ? tk.bolso : tk.sobra) + '</b></div>' +
-    '<p class="note" style="margin:6px 0 0">' + (tk.est > 0 ? 'Se comprar o que falta (' + money(tk.est) + '), o bolso vai para ' + money(tk.bolsoPrev) + '. ' : '') + 'Esse valor já entra sozinho em Plano › Mercado. Ração dos gatos não conta no ticket.</p></div>';
+  html += tktCard(p);
   if (S.mstat === 'abertos' && !todo.length) html += emptyHtml('Nada em aberto', 'Todos os itens' + (S.msetor === 'todos' ? '' : ' deste setor') + ' já estão no carrinho.');
   if (showTodo && todo.length) {
     var bySet = {};
@@ -3664,7 +3780,9 @@ function docToRow(sc, id, d) {
     var v = d[c]; if (v === undefined || v === null) return '';
     if (sc.num && sc.num[c]) return typeof v === 'number' ? v : (parseNum(v) === null ? '' : parseNum(v));
     if (sc.bool && sc.bool[c]) return v ? 'TRUE' : 'FALSE';
-    return String(v);
+    var s = String(v);
+    /* texto que começa com = + @ viraria fórmula na planilha: o apóstrofo guarda como texto */
+    return /^[=+@\t\r]/.test(s) ? "'" + s : s;
   });
 }
 function makeSheetDb(mcp) {
