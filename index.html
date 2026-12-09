@@ -1154,6 +1154,13 @@ body.cyth .tabs, body.cyth nav.tabbar { background: rgba(255, 255, 255, .88); }
 .pj2 .pd, .pj2 .pv { display: flex; flex-direction: column; gap: 1px; } .pj2 .pv { text-align: right; }
 .pj2 small { font-size: 11.5px; color: var(--muted); } .pj2 b { font-size: 15px; }
 .tkbadge { display: inline-block; padding: 0 7px; border-radius: 99px; background: #e9f7ee; color: #1d6e40; font-size: 11.5px; font-weight: 700; }
+
+.tkbtn { width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; padding-left: 0; padding-right: 0; }
+.tkbtn small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 4px; }
+.tkr.res.bad.tkbtn { border-top: 1px dashed var(--line); padding-top: 8px; }
+.bslist { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.bsrow { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--surface); }
+.bsrow span { display: flex; flex-direction: column; min-width: 0; } .bsrow small { color: var(--muted); font-size: 12px; } .bsrow > b { white-space: nowrap; }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -2182,18 +2189,42 @@ function extraUsed(x) { return r2(sum(mitems.filter(function (it) { return (x.it
 function ticketFor(m) { var b = ticketBase(m), ex = ticketExtras(m); return { base: b, extras: ex, total: r2(b + sum(ex, function (x) { return x.v; })) }; }
 function saveTicket() { var json = JSON.stringify(TKCFG), ref = db.collection('config').doc('ticket'); enqueue(function () { return ref.set({ json: json }); }); }
 function r2(n) { return Math.round(n * 100) / 100; }
+function itemVal(x) { return r2((x.qtd == null ? 1 : x.qtd) * x.preco); }
+/* mercado x ticket do mês.
+   - itens ligados a um ticket extra usam só aquele ticket;
+   - itens marcados "Descontado" saem direto da conta (não usam ticket);
+   - o resto usa o ticket mensal, por ordem de compra: o que passa dele sai do bolso. */
 function mercadoBolso(m) {
-  var g = 0, est = 0;
+  var tf = ticketFor(m), est = 0, uso = [], direto = [];
   mitems.forEach(function (x) {
-    if (x.lista !== m || !(x.preco > 0) || setorOf(x) === 'Ração dos gatos') return;
-    var v = (x.qtd == null ? 1 : x.qtd) * x.preco;
-    if (x.comprado) g += v; else est += v;
+    if (x.lista !== m || !(x.preco > 0) || setorOf(x) === 'Ração dos gatos' && !x.desconta) return;
+    if (!x.comprado) { if (setorOf(x) !== 'Ração dos gatos') est += itemVal(x); return; }
+    if (x.desconta) { direto.push(x); return; }
+    if (setorOf(x) === 'Ração dos gatos') return;
+    uso.push(x);
   });
-  var acg = 0;
-  items.forEach(function (l) { if (l.tipo === 'Despesa' && ym(l.ef || l.data) === m && /a[çc]ougue/i.test(l.sub || '')) acg += l.despesa || 0; });
-  g = r2(g + acg); est = r2(est);
-  var tf = ticketFor(m), TK = tf.total;
-  return { gasto: g, acougue: r2(acg), est: est, ticket: TK, tbase: tf.base, extras: tf.extras, bolso: Math.max(0, r2(g - TK)), sobra: Math.max(0, r2(TK - g)), bolsoPrev: Math.max(0, r2(g + est - TK)) };
+  var acg = 0, acgItems = [];
+  items.forEach(function (l) { if (l.tipo === 'Despesa' && ym(l.ef || l.data) === m && /a[çc]ougue/i.test(l.sub || '')) { acg += l.despesa || 0; acgItems.push({ id: l.id, nome: l.desc, data: l.data, ord: 0, v: l.despesa || 0, lanc: true }); } });
+  var exIds = {}; tf.extras.forEach(function (x) { (x.itens || []).forEach(function (id) { exIds[id] = x; }); });
+  var base = uso.filter(function (x) { return !exIds[x.id]; }).map(function (x) { return { id: x.id, nome: x.nome, data: x.data || (m + '-01'), ord: +x.ord || 0, v: itemVal(x), mercado: x.mercado }; }).concat(acgItems)
+    .sort(function (a, b) { return (a.data || '') < (b.data || '') ? -1 : (a.data || '') > (b.data || '') ? 1 : a.ord - b.ord; });
+  var left = tf.base, bolsoItens = [];
+  base.forEach(function (x) { var fromT = Math.min(left, x.v); left = r2(left - fromT); var over = r2(x.v - fromT); if (over > 0.004) bolsoItens.push({ x: x, v: over, parcial: fromT > 0 }); });
+  var gBase = r2(sum(base, function (x) { return x.v; })), bolso = r2(sum(bolsoItens, function (o) { return o.v; })), sobra = Math.max(0, r2(tf.base - gBase));
+  var exInfo = tf.extras.map(function (x) {
+    var its = uso.filter(function (it) { return exIds[it.id] === x; }), used = r2(sum(its, itemVal)), over = Math.max(0, r2(used - x.v));
+    bolso = r2(bolso + over); sobra = r2(sobra + Math.max(0, x.v - used)); return { x: x, used: used, over: over };
+  });
+  var g = r2(gBase + sum(exInfo, function (e) { return e.used; }));
+  var dir = r2(sum(direto, itemVal));
+  return { gasto: g, acougue: r2(acg), est: r2(est), ticket: tf.total, tbase: tf.base, extras: tf.extras, exInfo: exInfo, bolso: bolso, sobra: sobra, bolsoPrev: Math.max(0, r2(bolso + Math.max(0, est - sobra))), bolsoItens: bolsoItens, direto: direto, diretoV: dir };
+}
+/* para o Plano: o maior valor que já saiu do bolso no mercado (margem de folga) */
+function mercadoPlan(m) {
+  var ms = {}; mitems.forEach(function (x) { if (x.lista && x.lista <= m) ms[x.lista] = 1; });
+  var best = { v: 0, m: m }; Object.keys(ms).forEach(function (mm) { var b = mercadoBolso(mm).bolso; if (b > best.v) best = { v: b, m: mm }; });
+  var cur = mercadoBolso(m).bolso; if (cur > best.v) best = { v: cur, m: m };
+  return best;
 }
 function tktCard(p) {
   var html = '';
@@ -2205,9 +2236,28 @@ function tktCard(p) {
     (tkEd ? '<button class="tkadd" data-a="tkextra">' + ico('plus') + 'Lançar ticket extra</button>' : '') +
     '<div class="tkr"><span>Gasto no mercado' + (tk.acougue > 0 ? ' <small>(com açougue ' + money(tk.acougue) + ')</small>' : '') + '</span><b class="num">− ' + money(tk.gasto) + '</b></div>' +
     '<div class="tkbar"><i style="width:' + Math.min(100, Math.round(tk.gasto / tk.ticket * 100)) + '%"></i></div>' +
-    '<div class="tkr res ' + (tk.bolso > 0 ? 'bad' : 'good') + '"><span>' + (tk.bolso > 0 ? 'Sai do seu bolso' : 'Sobra no ticket') + '</span><b class="num">' + money(tk.bolso > 0 ? tk.bolso : tk.sobra) + '</b></div>' +
+    (tk.bolso > 0 ? '<button class="tkr res bad tkbtn" data-a="mbolso"><span>Saiu do seu bolso <small>ver itens</small></span><b class="num">' + money(tk.bolso) + '</b></button>' + (tk.sobra > 0 ? '<div class="tkr"><span>Ainda resta nos tickets</span><b class="num">' + money(tk.sobra) + '</b></div>' : '')
+      : '<div class="tkr res good"><span>Sobra no ticket</span><b class="num">' + money(tk.sobra) + '</b></div>') +
+    (tk.diretoV > 0 ? '<button class="tkr tkbtn" data-a="mbolso"><span>Debitado direto da conta <small>' + tk.direto.length + (tk.direto.length === 1 ? ' item' : ' itens') + ', fora do ticket</small></span><b class="num">' + money(tk.diretoV) + '</b></button>' : '') +
     '<p class="note" style="margin:6px 0 0">' + (tk.est > 0 ? 'Se comprar o que falta (' + money(tk.est) + '), o bolso vai para ' + money(tk.bolsoPrev) + '. ' : '') + 'Entra sozinho em Plano › Mercado. Ração dos gatos não conta no ticket.</p></div>';
   return html;
+}
+function bolsoSheetHtml() {
+  var tk = mercadoBolso(S.month), mn = MESL[+S.month.slice(5) - 1];
+  var row = function (nome, sub, v) { return '<div class="bsrow"><span><b>' + esc(nome) + '</b><small>' + sub + '</small></span><b class="num">' + money(v) + '</b></div>'; };
+  var h = '<div class="sheet-h"><h2>Mercado do bolso em ' + mn + '</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div>';
+  h += '<p class="note" style="margin-top:0">O ticket mensal de ' + money(tk.tbase) + ' paga as compras pela ordem em que foram feitas. O que passa dele sai do seu bolso.</p>';
+  if (tk.bolsoItens.length) {
+    var byD = {}; tk.bolsoItens.forEach(function (o) { var d = o.x.data || ''; (byD[d] = byD[d] || []).push(o); });
+    Object.keys(byD).sort().forEach(function (d) {
+      var tot = r2(sum(byD[d], function (o) { return o.v; }));
+      h += '<div class="gh"><b>Compra de ' + (d ? dm(d) : 'sem data') + '</b><span>' + money(tot) + ' do bolso</span></div><div class="bslist">' + byD[d].map(function (o) { return row(o.x.nome, (o.parcial ? 'parte do item (o resto foi no ticket)' : 'item inteiro') + (o.x.mercado ? ' · ' + esc(o.x.mercado) : ''), o.v); }).join('') + '</div>';
+    });
+  }
+  tk.exInfo.filter(function (e) { return e.over > 0; }).forEach(function (e) { h += '<div class="gh"><b>' + esc(e.x.d) + ' passou</b><span>' + money(e.over) + ' do bolso</span></div>'; });
+  if (!tk.bolsoItens.length && !tk.exInfo.some(function (e) { return e.over > 0; })) h += emptyHtml('Nada saiu do bolso', 'Os tickets cobriram todas as compras de ' + mn + '.');
+  if (tk.direto.length) h += '<div class="gh"><b>Debitado direto da conta</b><span>' + money(tk.diretoV) + '</span></div><div class="bslist">' + tk.direto.map(function (x) { return row(x.nome, 'marcado como "Descontado"' + (x.mercado ? ' · ' + esc(x.mercado) : ''), itemVal(x)); }).join('') + '</div>';
+  return h;
 }
 function tkSheetHtml(mode) {
   if (mode === 'tkval') return '<div class="sheet-h"><h2>Valor do ticket</h2><button class="ib" data-a="close" aria-label="Fechar">' + ico('x') + '</button></div>' +
@@ -2287,11 +2337,11 @@ function setPct(b, v) {
 function viewPlan() {
   var m = S.month, base = planBase(), mor = moradiaFixa(m);
   var morPct = base > 0 ? mor.v / base * 100 : 0, usedPct = 0;
-  var mk = mercadoBolso(m); if (S.view !== GAB && S.view !== 'casal') mk = { gasto: 0, acougue: 0, est: 0, ticket: TICKET, bolso: 0, sobra: 0, bolsoPrev: 0 };
-  PLAN_DEF.forEach(function (b) { usedPct += b.id === 'mercado' ? (base > 0 ? mk.bolso / base * 100 : 0) : planPct(b); });
+  var mk = mercadoBolso(m), mkp = mercadoPlan(m); mk.planV = mkp.v; mk.planM = mkp.m; if (S.view !== GAB && S.view !== 'casal') mk = { gasto: 0, acougue: 0, est: 0, ticket: TICKET, bolso: 0, sobra: 0, bolsoPrev: 0, planV: 0, planM: m };
+  PLAN_DEF.forEach(function (b) { usedPct += b.id === 'mercado' ? (base > 0 ? mk.planV / base * 100 : 0) : planPct(b); });
   var livreV = Math.round((base - mor.v - base * usedPct / 100) * 100) / 100, livrePct = Math.round(livreV / base * 1000) / 10;
   var guardaPct = planPct(planB('reserva')) + planPct(planB('poupanca')), guardaV = Math.round(base * guardaPct / 100 * 100) / 100;
-  var segs = [{ n: 'Moradia', pc: morPct }].concat(PLAN_DEF.map(function (b) { return { n: b.nome, pc: b.id === 'mercado' ? (base > 0 ? mk.bolso / base * 100 : 0) : planPct(b) }; })).concat([{ n: 'Gasto livre', pc: Math.max(0, livrePct) }]);
+  var segs = [{ n: 'Moradia', pc: morPct }].concat(PLAN_DEF.map(function (b) { return { n: b.nome, pc: b.id === 'mercado' ? (base > 0 ? mk.planV / base * 100 : 0) : planPct(b) }; })).concat([{ n: 'Gasto livre', pc: Math.max(0, livrePct) }]);
   var html = relSeg();
   if (planRO()) html += '<div class="robanner">' + avatarView(S.view, 30) + '<span>' + (S.view === 'casal' ? '<b>Visão do casal</b>Soma dos dois perfis. Para mudar percentuais, abra o perfil de cada um.' : '<b>Plano ' + person(S.view).art + ' ' + esc(pShort(S.view)) + '</b>Só ' + (S.view === MAR ? 'ela' : 'ele') + ' pode alterar os percentuais.') + '</span></div>';
   html += '<div class="panel' + (planRO() ? ' plro' : '') + '"><div class="baserow"><div><span class="cap">Salário base da projeção</span><b class="num">' + money(base) + '</b></div>' +
@@ -2310,8 +2360,9 @@ function viewPlan() {
     if (b.id === 'mercado') {
       if (S.view !== GAB && S.view !== 'casal') return;
       html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>🛒 Mercado</span><span class="fixo">automático</span></div>' +
-        '<div class="pls"><span><b>' + money(mk.bolso) + '</b> do seu bolso</span><span><b>' + pf(Math.round((base > 0 ? mk.bolso / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
-        '<small class="flat">' + (mk.gasto > 0 ? 'Gasto no mercado ' + money(mk.gasto) + ' − ticket ' + money(mk.ticket) + (mk.sobra > 0 ? ': o ticket cobre tudo e ainda sobra ' + money(mk.sobra) + '.' : '.') : 'Ainda sem compras em ' + MES[+m.slice(5) - 1] + '.') + (mk.est > 0 ? ' Com o que falta comprar (' + money(mk.est) + ') iria para ' + money(mk.bolsoPrev) + '.' : '') + ' Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
+        '<div class="pls"><span><b>' + money(mk.planV) + '</b> reservados</span><span><b>' + pf(Math.round((base > 0 ? mk.planV / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
+        '<small class="flat">Maior valor que já saiu do bolso no mercado' + (mk.planV > 0 ? ' (' + MESL[+mk.planM.slice(5) - 1] + '/' + mk.planM.slice(0, 4) + ')' : '') + ', para sobrar folga. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(mk.bolso) + '.</small>' +
+        '<small class="flat">Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
       return;
     }
     html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>' + b.em + ' ' + esc(b.nome) + '</span><span class="stepper"><button data-a="ppct" data-id="' + b.id + '" data-d="-1" aria-label="Diminuir ' + esc(b.nome) + '">−</button><input class="pcti" data-id="' + b.id + '" inputmode="numeric" value="' + pc + '" aria-label="Percentual de ' + esc(b.nome) + '"><em>%</em><button data-a="ppct" data-id="' + b.id + '" data-d="1" aria-label="Aumentar ' + esc(b.nome) + '">+</button></span></div>' +
@@ -2791,6 +2842,7 @@ function openSheet(mode, id) {
   document.body.classList.add('lock');
   if (mode === 'perfis') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Perfis">' + perfisHtml() + '</div></div>';
   else if (mode === 'debts') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Quanto falta para quitar">' + debtsHtml() + '</div></div>';
+  else if (mode === 'mbolso') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Mercado que saiu do bolso">' + bolsoSheetHtml() + '</div></div>';
   else if (mode === 'tkval' || mode === 'tkextra') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Ticket">' + tkSheetHtml(mode) + '</div></div>';
   else if (mode === 'cday') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Registrar o dia">' + cyDayHtml(id) + '</div></div>';
   else if (mode === 'month') el.innerHTML = '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Escolher mês">' + monthHtml() + '</div></div>';
@@ -3049,6 +3101,7 @@ document.addEventListener('click', function (e) {
   if (a === 'scrim') { if (e.target === t) closeSheet(); return; }
   if (/^cy/.test(a) && cyAction(a, t)) return;
   if (/^tk/.test(a) && tkAction(a, t)) return;
+  if (a === 'mbolso') { openSheet('mbolso'); return; }
   if (/^ib(go|no|x)$/.test(a) && bubAction(a)) return;
   switch (a) {
     case 'tab': { if (t.dataset.t === 'contas') { S.filter = 'pendentes'; S.cscope = S.cscope || 'mes'; t = { dataset: { t: 'lanc' } }; } var TB = tabList(), dir = TB.indexOf(t.dataset.t) >= TB.indexOf(S.tab) ? 'r' : 'l'; if (t.dataset.t === S.tab) dir = ''; S.tab = t.dataset.t; lsSet('tab', S.tab); closeBubble(); setTimeout(maybeBubble, 2200); window.scrollTo(0, 0); render(); if (dir) tabAnim(dir); break; }
