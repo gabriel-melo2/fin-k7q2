@@ -1153,6 +1153,7 @@ body.cyth .tabs, body.cyth nav.tabbar { background: rgba(255, 255, 255, .88); }
 .pj2:last-child { border-bottom: 0; } .pj2 .pm { font-weight: 700; }
 .pj2 .pd, .pj2 .pv { display: flex; flex-direction: column; gap: 1px; } .pj2 .pv { text-align: right; }
 .pj2 small { font-size: 11.5px; color: var(--muted); } .pj2 b { font-size: 15px; }
+.tkbadge { display: inline-block; padding: 0 7px; border-radius: 99px; background: #e9f7ee; color: #1d6e40; font-size: 11.5px; font-weight: 700; }
 </style>
 
 <div id="splash" aria-hidden="true"><svg class="lgo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0FF"/><stop offset="1" stop-color="#9D8FFF"/></linearGradient><linearGradient id="lgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#FFA863"/></linearGradient></defs><g class="lc1"><rect x="150" y="128" width="200" height="132" rx="26" fill="url(#lgc1)" transform="rotate(-14 250 194)"/></g><g class="lc2"><rect x="168" y="150" width="200" height="132" rx="26" fill="url(#lgc2)" transform="rotate(7 268 216)"/></g><g class="lw"><rect x="132" y="226" width="248" height="164" rx="40" fill="#1C1B22"/><rect x="300" y="282" width="96" height="56" rx="28" fill="#2C2B36"/><circle class="ld" cx="328" cy="310" r="12" fill="#FFB36B"/></g></svg><b>Controle Financeiro</b></div>
@@ -2176,6 +2177,8 @@ var TICKET = 492; /* vale-alimentação que cai todo dia 5 (valor padrão; o app
 var TKCFG = { hist: [], extras: [] };
 function ticketBase(m) { var v = TICKET; (TKCFG.hist || []).slice().sort(function (a, b) { return a.de < b.de ? -1 : 1; }).forEach(function (x) { if (x.de <= m) v = x.v; }); return v; }
 function ticketExtras(m) { return (TKCFG.extras || []).filter(function (x) { return x.m === m; }); }
+function extraOf(id) { var r = null; (TKCFG.extras || []).forEach(function (x) { if ((x.itens || []).indexOf(id) >= 0) r = x; }); return r; }
+function extraUsed(x) { return r2(sum(mitems.filter(function (it) { return (x.itens || []).indexOf(it.id) >= 0 && it.preco > 0; }), function (it) { return (it.qtd == null ? 1 : it.qtd) * it.preco; })); }
 function ticketFor(m) { var b = ticketBase(m), ex = ticketExtras(m); return { base: b, extras: ex, total: r2(b + sum(ex, function (x) { return x.v; })) }; }
 function saveTicket() { var json = JSON.stringify(TKCFG), ref = db.collection('config').doc('ticket'); enqueue(function () { return ref.set({ json: json }); }); }
 function r2(n) { return Math.round(n * 100) / 100; }
@@ -2198,7 +2201,7 @@ function tktCard(p) {
   var tkEd = ME === GAB && S.view !== 'casal';
   html += '<div class="tkt"><div class="tkh"><span class="cap">🎟️ Ticket de ' + MESL[p[1] - 1] + '</span><b class="num">' + money(tk.ticket) + '</b></div>' +
     '<div class="tkr tkline"><span>Mensal · cai dia 5' + (tkEd ? ' <button class="link tked" data-a="tkval">alterar</button>' : '') + '</span><b class="num">' + money(tk.tbase) + '</b></div>' +
-    tk.extras.map(function (x) { return '<div class="tkr tkline tkx"><span>' + esc(x.d) + ' <small>' + dm(x.dt) + '</small>' + (tkEd ? ' <button class="ib tkdel" data-a="tkdel" data-id="' + x.id + '" aria-label="Remover ' + esc(x.d) + '">' + ico('x') + '</button>' : '') + '</span><b class="num">+ ' + money(x.v) + '</b></div>'; }).join('') +
+    tk.extras.map(function (x) { return '<div class="tkr tkline tkx"><span>' + esc(x.d) + ' <small>' + dm(x.dt) + ((x.itens || []).length ? ' · usado ' + money(extraUsed(x)) + ', resta ' + money(Math.max(0, r2(x.v - extraUsed(x)))) : '') + '</small>' + (tkEd ? ' <button class="ib tkdel" data-a="tkdel" data-id="' + x.id + '" aria-label="Remover ' + esc(x.d) + '">' + ico('x') + '</button>' : '') + '</span><b class="num">+ ' + money(x.v) + '</b></div>'; }).join('') +
     (tkEd ? '<button class="tkadd" data-a="tkextra">' + ico('plus') + 'Lançar ticket extra</button>' : '') +
     '<div class="tkr"><span>Gasto no mercado' + (tk.acougue > 0 ? ' <small>(com açougue ' + money(tk.acougue) + ')</small>' : '') + '</span><b class="num">− ' + money(tk.gasto) + '</b></div>' +
     '<div class="tkbar"><i style="width:' + Math.min(100, Math.round(tk.gasto / tk.ticket * 100)) + '%"></i></div>' +
@@ -3329,6 +3332,7 @@ function mRowHtml(x) {
   if (x.preco > 0) {
     line = (x.marca ? esc(x.marca) + ' · ' : '') + String(qtd).replace('.', ',') + ' ' + unitInfo(x.unidade).u + ' × ' + money(x.preco) + (unitInfo(x.unidade).u === 'un' ? '' : '/' + unitInfo(x.unidade).u) + (x.mercado ? ' · ' + esc(x.mercado) : '');
     side = '<span class="amt num">' + money(Math.round(qtd * x.preco * 100) / 100) + '</span>';
+    var exo = extraOf(x.id); if (exo) line += ' · <span class="tkbadge">🎁 ' + esc(exo.d) + '</span>';
     if (bought) {
       var pts = pricePoints(key, unitInfo(x.unidade).fam), idx = pts.map(function (p) { return p.id; }).indexOf(x.id);
       var pv = idx > 0 ? prevOf(pts, idx) : null;
