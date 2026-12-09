@@ -2361,7 +2361,7 @@ function viewPlan() {
       if (S.view !== GAB && S.view !== 'casal') return;
       html += '<div class="pl"><div class="plh"><span class="pn"><i class="dot" style="background:' + PLAN_COL[k + 1] + '"></i>🛒 Mercado</span><span class="fixo">automático</span></div>' +
         '<div class="pls"><span><b>' + money(mk.planV) + '</b> reservados</span><span><b>' + pf(Math.round((base > 0 ? mk.planV / base * 100 : 0) * 10) / 10) + '%</b> do salário</span></div>' +
-        '<small class="flat">Média do que saiu da conta no mercado, ração incluída' + (mk.planN ? ' em ' + mk.planN + (mk.planN === 1 ? ' mês' : ' meses') + ' com compras' : '') + '. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(r2(mk.bolso + (mk.diretoV || 0))) + '.</small>' +
+        '<small class="flat">Média do que saiu da conta no mercado (ração incluída)' + (mk.planN ? ' em ' + mk.planN + (mk.planN === 1 ? ' mês' : ' meses') + ' com compras' : '') + '. Em ' + MES[+m.slice(5) - 1] + ' saíram ' + money(r2(mk.bolso + (mk.diretoV || 0))) + '.</small>' +
         '<small class="flat">Muda sozinho conforme você lança as compras na aba Mercado.</small></div>';
       return;
     }
