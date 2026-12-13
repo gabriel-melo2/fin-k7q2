@@ -2954,18 +2954,38 @@ function formHtml(d, mode) {
 
 function anteciparHtml(o) {
   if (!o || o.tipo !== 'Despesa' || o.status !== 'Pendente') return '';
-  if (ym(o.data) > ym(T)) return '<div class="field"><button type="button" class="btn ghost" data-a="antecipar">Antecipar para este mês</button><small class="hint">Traz esta conta para ' + MESL[+T.slice(5, 7) - 1] + ' sem mexer nas outras do mesmo nome.</small></div>';
+  if (ym(o.data) > ym(T)) return '<div class="field"><span>Antecipar para ' + MESL[+T.slice(5, 7) - 1] + '</span><label class="fval" style="margin:6px 0"><span class="sr">Valor a antecipar</span><em>R$</em><input id="f-ant" inputmode="decimal" placeholder="0,00" value="' + esc(fmtInput(val(o))) + '"></label><button type="button" class="btn ghost" data-a="antecipar">Antecipar este valor</button><small class="hint">Valor total traz a conta inteira para ' + MESL[+T.slice(5, 7) - 1] + '. Valor menor separa só essa parte: ela passa a contar em ' + MESL[+T.slice(5, 7) - 1] + ' e o resto fica em ' + MESL[+o.data.slice(5, 7) - 1] + '.</small></div>';
   if (o.antecipadoDe) return '<div class="field"><button type="button" class="btn ghost" data-a="desantecipar">Voltar para ' + dueShort(o.antecipadoDe) + '</button><small class="hint">Esta conta foi antecipada de ' + dueShort(o.antecipadoDe) + '.</small></div>';
   return '';
 }
 function anteciparId(id, undo) {
   var l = byId[id]; if (!l) return;
-  var from = l.data, orig = l.antecipadoDe || null, nd, od2;
+  var from = l.data, orig = l.antecipadoDe || null, nd, od2, part = null;
   if (undo) { if (!orig) return; nd = orig; od2 = null; }
   else {
     if (!isPend(l) || ym(l.data) <= ym(T)) return;
     var tp = parts(T), dim = new Date(tp[0], tp[1], 0).getDate();
     nd = ym(T) + '-' + pad(Math.min(dim, Math.max(+l.data.slice(8), tp[2]))); od2 = orig || from;
+    var tot = val(l), inp = $('#f-ant'), x = inp ? parseValor(inp.value) : tot;
+    if (!isFinite(x) || x <= 0) { formErr('Informe quanto antecipar.'); return; }
+    if (x > tot + 0.001) { formErr('O valor passa do total da conta (' + money(tot) + ').'); return; }
+    if (x < tot - 0.001) part = { x: Math.round(x * 100) / 100, rest: Math.round((tot - x) * 100) / 100, tot: tot };
+  }
+  if (part) {
+    var nid = newId(), nord = nextOrd() + 1;
+    enqueue(function () {
+      return writeDoc(id, { despesa: part.rest, updatedAt: nowIso() }, false).then(function () {
+        return writeDoc(nid, { data: nd, desc: l.desc + ' (antecipado)', tipo: 'Despesa', cat: l.cat, sub: l.sub, conta: l.conta || 'Conta', status: 'Pendente', antecipadoDe: from, receita: null, despesa: part.x, ord: nord, updatedAt: nowIso(), dono: l.dono || ME }, true);
+      });
+    });
+    closeSheet();
+    navDir = -1; S.month = ym(nd); S.chartM = null;
+    toast(money(part.x) + ' antecipados para ' + MESL[+nd.slice(5, 7) - 1] + '. Restam ' + money(part.rest) + ' em ' + MESL[+from.slice(5, 7) - 1], 'Desfazer', function () {
+      enqueue(function () {
+        return writeDoc(id, { despesa: part.tot, updatedAt: nowIso() }, false).then(function () { return db.collection(COLL).doc(nid).delete(); });
+      });
+    });
+    render(); return;
   }
   enqueue(function () { return writeDoc(id, { data: nd, antecipadoDe: od2, updatedAt: nowIso() }, false); });
   closeSheet();
@@ -3143,7 +3163,7 @@ document.addEventListener('click', function (e) {
   }
 });
 document.addEventListener('input', function (e) {
-  if (e.target.id === 'f-valor' || e.target.id === 'pl-base') liveMoney(e.target, e);
+  if (e.target.id === 'f-valor' || e.target.id === 'pl-base' || e.target.id === 'f-ant') liveMoney(e.target, e);
   if (e.target.id === 'q') { S.q = e.target.value; var l = $('#lancList'); if (l) l.innerHTML = lancListHtml(); }
   if (e.target.id === 'f-desc' && sheet && sheet.mode === 'add') {
     var v = e.target.value.trim(), m = lastByDesc[v.toLowerCase()];
