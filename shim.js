@@ -32,24 +32,19 @@
     '.cfp-ov img{width:76px;height:76px;border-radius:24px;box-shadow:0 14px 34px rgba(60,50,120,.18)}',
     '.cfp-ov h2{margin:8px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}',
     '.cfp-ov p{margin:0;max-width:290px;color:#6e6b7b;font:500 15px/1.45 Inter,system-ui,sans-serif}',
-    '.cfp-fp{position:relative;width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:#1c1b22;display:grid;place-items:center;cursor:pointer;box-shadow:0 16px 36px rgba(60,50,120,.16),inset 0 0 0 1px rgba(28,27,34,.06);transition:background .3s,transform .2s,color .3s}',
-    '.cfp-fp:active{transform:scale(.94)}',
-    '.cfp-fp svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}',
-    '.cfp-fp::before,.cfp-fp::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #a99cff;animation:cfpring 2.6s ease-out infinite;z-index:-1}',
-    '.cfp-fp::after{animation-delay:1.3s;border-color:#ffb47a}',
-    '@keyframes cfpring{from{transform:scale(1);opacity:.9}to{transform:scale(1.85);opacity:0}}',
-    '.cfp-fp .ok{display:none}',
+    '.cfp-fp{position:relative;width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:#1c1b22;display:grid;place-items:center;box-shadow:0 16px 36px rgba(60,50,120,.12),inset 0 0 0 1px rgba(28,27,34,.06);transition:background .3s,color .3s;pointer-events:none}',
+        '.cfp-fp svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}',
+        '.cfp-fp .ok{display:none}',
     '.cfp-ov.cfp-yes .cfp-fp{background:#7b6cf6;color:#fff}.cfp-ov.cfp-yes .cfp-fp .fp{display:none}.cfp-ov.cfp-yes .cfp-fp .ok{display:block;stroke-width:2.6;stroke-dasharray:30;stroke-dashoffset:30;animation:cfpck .35s forwards}',
-    '.cfp-ov.cfp-yes .cfp-fp::before,.cfp-ov.cfp-yes .cfp-fp::after{animation:none;opacity:0}',
     '@keyframes cfpck{to{stroke-dashoffset:0}}',
     '.cfp-ov.cfp-no .cfp-fp{animation:cfpshake .45s;background:#ffe8e6;color:#c4362c}',
     '@keyframes cfpshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}',
-    '.cfp-bot{display:flex;flex-direction:column;align-items:center;gap:14px}',
+    '.cfp-bot{display:flex;flex-direction:column;align-items:center;gap:22px}',
     '.cfp-btn{border:0;border-radius:999px;padding:15px 26px;font:700 16px Manrope,system-ui,sans-serif;background:#1c1b22;color:#fff;cursor:pointer;box-shadow:0 14px 30px rgba(28,27,34,.22);display:inline-flex;align-items:center;gap:10px}',
     '.cfp-btn svg{background:#fff;border-radius:50%;padding:3px;width:24px;height:24px}',
     '.cfp-btn.alt{background:rgba(28,27,34,.06);color:#1c1b22;box-shadow:none;padding:11px 20px;font-size:14px}',
     '.cfp-ov small{color:#6e6b7b;min-height:18px;font:500 13px Inter,system-ui,sans-serif}',
-    '@media (prefers-reduced-motion:reduce){.cfp-ov,.cfp-ov::before,.cfp-ov::after,.cfp-fp::before,.cfp-fp::after{animation:none!important;transition:none!important}}',
+    '@media (prefers-reduced-motion:reduce){.cfp-ov,.cfp-ov::before,.cfp-ov::after,.cfp-fp{animation:none!important;transition:none!important}}',
     '.cfp-gear{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:5}',
     '.cfp-sheet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}',
     '.cfp-card{width:100%;max-width:520px;background:var(--surface,#fff);color:var(--ink,#111);border-radius:30px 30px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;font-family:Inter,system-ui,sans-serif}',
@@ -85,7 +80,7 @@
   }
   function greet() { var h = new Date().getHours(); return h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
   function leave(ov) { ov.classList.add('bye'); setTimeout(function () { ov.remove(); }, 560); }
-  var FP = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="fp"><path d="M7.5 5.6A7.5 7.5 0 0 1 19.5 11v1.5"/><path d="M4.5 9.5A7.6 7.6 0 0 1 5.6 7"/><path d="M4.5 13.5v-2a7.5 7.5 0 0 1 .2-1.8"/><path d="M8.5 19.5c-.9-1.6-1.5-3.6-1.5-6.5a5 5 0 0 1 10 0v1"/><path d="M12 12.5v1.5c0 2.6.8 4.6 2 6"/><path d="M9.5 13a2.5 2.5 0 0 1 5 0c0 2.8.6 4.8 1.6 6.4"/><path d="M17 16.5c.1 1 .4 1.9.8 2.7"/></g><path class="ok" d="M6 12.5l4 4 8-9"/></svg>';
+  var FP = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="fp"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g><path class="ok" d="M6 12.5l4 4 8-9"/></svg>';
 
   /* ---------- login Google ---------- */
   var tok = null, tokExp = 0, tc = null, gisP = null;
@@ -208,9 +203,9 @@
     if (!lockOn() || locking) return locking;
     if (!awayTooLong()) { seen(); return Promise.resolve(); }
     locking = new Promise(function (res) {
-      var ov = el('<div class="cfp-ov" style="z-index:10000">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + greet() + '</h2><p>Use a digital para abrir suas finanças.</p></div><div class="cfp-bot"><button class="cfp-fp" type="button" aria-label="Desbloquear com digital">' + FP + '</button><small>Toque para desbloquear</small><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button></div></div>');
+      var ov = el('<div class="cfp-ov" style="z-index:10000">' + clockHtml() + '<div class="cfp-mid">' + LOGO_SVG + '<h2>' + greet() + '</h2><p>Confirme que é você para abrir suas finanças.</p></div><div class="cfp-bot"><div class="cfp-fp" aria-hidden="true">' + FP + '</div><button class="cfp-btn cfp-go" type="button">Desbloquear</button><small>O celular vai pedir a sua digital ou o PIN.</small><button class="cfp-btn alt" type="button" hidden>Desativar bloqueio</button></div></div>');
       tickClock(ov);
-      var b = ov.querySelector('.cfp-fp'), off = ov.querySelector('.alt'), sm = ov.querySelector('small'), fails = 0;
+      var b = ov.querySelector('.cfp-go'), off = ov.querySelector('.alt'), sm = ov.querySelector('small'), fails = 0;
       function go() {
         sm.textContent = 'Aguardando a digital…'; ov.classList.remove('cfp-no');
         verify().then(function () {
@@ -218,7 +213,7 @@
           try { navigator.vibrate && navigator.vibrate(18); } catch (e) { /* */ }
           seen(); setTimeout(function () { leave(ov); locking = null; res(); }, 520);
         }).catch(function () {
-          fails++; void ov.offsetWidth; ov.classList.add('cfp-no'); sm.textContent = 'Não consegui validar. Toque para tentar de novo.';
+          fails++; void ov.offsetWidth; ov.classList.add('cfp-no'); sm.textContent = 'Não consegui validar. Toque em Desbloquear para tentar de novo.';
           if (fails >= 2) { off.hidden = false; }
         });
       }
