@@ -1496,7 +1496,7 @@ function isCard(l) { return /cart[aã]o de cr[eé]dito/i.test((l.sub || '') + ' 
 function cardBank(l) { var t = (l.desc || '') + ' ' + (l.conta || ''); return /santander/i.test(t) ? 'santander' : /nubank/i.test(t) ? 'nubank' : /neon/i.test(t) ? 'neon' : /inter/i.test(t) ? 'inter' : null; }
 function bankOf(l) {
   var d = l.desc || '';
-  if (/financiamento|entrada (do )?apartamento/i.test(d)) return 'caixa';
+  if (/financiamento|entrada (do )?apartamento|caixa/i.test(d)) return 'caixa';
   if (isCard(l)) return cardBank(l);
   if (/consignado|empr[eé]stimo/i.test(d) || (isDebt(l) && !isCard(l))) return 'inter';
   return null;
